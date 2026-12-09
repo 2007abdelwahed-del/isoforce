@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IsoForce — مدرب القوة الأيزومترية | خطة 4 أسابيع</title>
+  <meta name="claude:search" content="IsoForce is an Arabic, right-to-left training app for isometric strength exercises. It offers a 4-week plan of 12 sessions with an interactive calendar, an automatic hold timer and reminder settings. Dark blue mobile-first design. Similar to a home workout planner or fitness timer app." />
+  <meta name="description" content="IsoForce مدرب القوة الأيزومترية: خطة تدريبية متدرجة لمدة 4 أسابيع (12 جلسة) لتقوية العضلات والأوتار وخفض ضغط الدم عبر تمارين الثبات، مع تقويم تفاعلي ومؤقت تلقائي وإشعارات تذكيرية." />
+  <meta name="keywords" content="تمارين أيزومترية, IsoForce, مدرب القوة الأيزومترية, تمارين الثبات, جدول تمارين منزلي, لياقة بدنية" />
+  <meta property="og:title" content="IsoForce — مدرب القوة الأيزومترية" />
+  <meta property="og:description" content="خطة 4 أسابيع للتمارين الأيزومترية مع مؤقت ذكي وتقويم تفاعلي وصور توضيحية للوضعيات." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.55);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+      min-height: 100vh;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .topbar-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #0b1120;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #082f49;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #022c22;
+    }
+
+    .btn-outline {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-undo {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 8px 12px;
+      font-size: 0.84rem;
+    }
+
+    .btn-back {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card.completed {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), rgba(17, 24, 39, 0.96));
+      border-color: var(--green-border);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Auth Page */
+    .auth-hero {
+      text-align: center;
+      padding: 24px 12px 18px;
+    }
+
+    .auth-hero h1 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin: 10px 0 6px;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 6px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-2);
+      color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .alert-info {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+    }
+
+    .alert-green {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: #a7f3d0;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: var(--bg);
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--green));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-dow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 1.08;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      padding: 2px;
+    }
+
+    .cal-day.empty {
+      border: none;
+      background: transparent;
+      cursor: default;
+    }
+
+    .cal-day.today {
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .cal-day.scheduled {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--primary);
+      color: #e0f2fe;
+    }
+
+    .cal-day.done {
+      background: var(--green);
+      border-color: #34d399;
+      color: #022c22;
+    }
+
+    .cal-day.rest {
+      background: rgba(30, 41, 59, 0.45);
+      color: #64748b;
+    }
+
+    .cal-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      margin-top: 2px;
+      line-height: 1;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Session & Exercise Lists */
+    .session-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .session-row:hover {
+      border-color: var(--primary);
+    }
+
+    .session-row.done {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .badge-blue {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+    }
+
+    .badge-green {
+      background: var(--green);
+      color: #022c22;
+    }
+
+    .set-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .set-pill {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .set-pill.done {
+      background: var(--green);
+      border-color: #34d399;
+      color: #022c22;
+    }
+
+    /* Single Static High-Contrast Illustration Box */
+    .pose-box {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .pose-box svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .pose-caption {
+      color: #0f172a;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-top: 6px;
+      background: #f1f5f9;
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    /* Timer Display */
+    .timer-panel {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .timer-panel.prep {
+      border-color: var(--amber);
+    }
+
+    .timer-panel.work {
+      border-color: var(--primary);
+    }
+
+    .timer-panel.rest {
+      border-color: var(--green);
+    }
+
+    .timer-phase {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .timer-digits {
+      font-size: 4rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .safety-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .safety-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    /* Toast Notification */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 1000; }
+    .modal-backdrop.show { display: flex; }
+    .modal-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; max-width: 420px; width: 100%; box-shadow: var(--shadow); }
+    .modal-box p { margin-bottom: 16px; line-height: 1.8; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-start; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--primary);
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 9999;
+      transition: transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ==================== PAGE 1: AUTH / ACCOUNT ==================== -->
+    <section id="page-auth" class="page active">
+      <div class="auth-hero">
+        <span class="brand-badge">ISOFORCE</span>
+        <h1>مدرب القوة الأيزومترية</h1>
+        <p class="muted">خطة 4 أسابيع (12 جلسة) لبناء القوة وتقوية الأوتار وخفض ضغط الدم عبر تمارين الثبات</p>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tab-register" onclick="switchAuthTab('register')">إنشاء حساب جديد</button>
+          <button type="button" class="tab-btn" id="tab-login" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+        </div>
+
+        <div id="auth-error" class="alert-box alert-danger"></div>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+          <div class="form-group" id="group-name">
+            <label for="auth-name">الاسم الكامل</label>
+            <input type="text" id="auth-name" class="form-control" placeholder="مثال: أحمد محمد" />
+          </div>
+
+          <div class="form-group">
+            <label for="auth-email">البريد الإلكتروني أو اسم المستخدم</label>
+            <input type="text" id="auth-email" class="form-control" placeholder="name@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="auth-pass">كلمة المرور</label>
+            <input type="password" id="auth-pass" class="form-control" placeholder="••••••" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="auth-submit-btn">إنشاء الحساب وبدء الخطة</button>
+        </form>
+
+        <div style="margin-top: 14px; text-align: center;">
+          <button type="button" class="btn btn-outline btn-block" onclick="loginDemoAccount()">دخول سريع بحساب تجريبي محفوظ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: HOME & CALENDAR ==================== -->
+    <section id="page-home" class="page">
+      <div class="topbar">
+        <div class="topbar-title">
+          <span class="brand-badge">IsoForce</span>
+          <span id="user-greeting">مرحباً</span>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-outline" style="padding: 8px 12px; font-size: 0.85rem;" onclick="navigateTo('page-notifications')">🔔 التذكير</button>
+          <button type="button" class="btn btn-danger-ghost" onclick="logoutUser()">خروج</button>
+        </div>
+      </div>
+
+      <div id="home-reminder-banner" class="alert-box alert-info"></div>
+
+      <!-- Progress Summary -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-weight: 800; font-size: 1.05rem;">تقدمك في خطة الـ 4 أسابيع</div>
+            <div class="muted" id="progress-subtitle">0 من 12 جلسة مكتملة</div>
+          </div>
+          <span class="badge badge-blue" id="progress-percent">0%</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-fill" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Calendar -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <div>
+            <h2 style="font-size: 1.05rem; font-weight: 800;">📅 التقويم التفاعلي للخطة</h2>
+            <p class="muted" style="font-size: 0.82rem;">اضغط على أي يوم في التقويم لتحديده كيوم البدء، أو اضغط على يوم جلسة لفتحها</p>
+          </div>
+          <button type="button" class="btn btn-primary" style="padding: 8px 12px; font-size: 0.82rem;" onclick="setPlanStartDate(getTodayISO())">ابدأ من اليوم تلقائياً</button>
+        </div>
+
+        <div class="cal-header">
+          <button type="button" class="btn btn-outline" style="padding: 6px 12px;" onclick="changeCalMonth(-1)">‹ السابق</button>
+          <strong id="cal-month-label" style="font-size: 1rem;"></strong>
+          <button type="button" class="btn btn-outline" style="padding: 6px 12px;" onclick="changeCalMonth(1)">التالي ›</button>
+        </div>
+
+        <div class="cal-grid" id="cal-grid"></div>
+
+        <div class="legend">
+          <span><i class="dot" style="background: rgba(56,189,248,0.45); border: 1px solid #38bdf8;"></i> يوم تمرين مجدول</span>
+          <span><i class="dot" style="background: #10b981;"></i> جلسة مكتملة (أخضر)</span>
+          <span><i class="dot" style="background: #1e293b;"></i> يوم راحة واستشفاء</span>
+        </div>
+      </div>
+
+      <!-- 12 Sessions List -->
+      <div class="card">
+        <h2 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 12px;">📋 جدول الجلسات التدريبية (12 جلسة)</h2>
+        <div id="sessions-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: SESSION DETAILS ==================== -->
+    <section id="page-session" class="page">
+      <div class="topbar">
+        <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
+        <div class="topbar-title" id="session-top-title">الجلسة التدريبية</div>
+        <div style="width: 68px;"></div>
+      </div>
+
+      <div class="card" id="session-header-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
+          <div>
+            <span class="badge badge-blue" id="session-week-badge">الأسبوع 1</span>
+            <h2 id="session-title" style="font-size: 1.2rem; margin: 6px 0 4px;">الجلسة 1</h2>
+            <p class="muted" id="session-meta">مدة الثبات: 15 ثانية • 2 مجموعات • راحة 60 ثانية</p>
+          </div>
+          <div id="session-undo-container"></div>
+        </div>
+      </div>
+
+      <div id="exercises-list"></div>
+    </section>
+
+    <!-- ==================== PAGE 4: SINGLE EXERCISE & TIMER ==================== -->
+    <section id="page-exercise" class="page">
+      <div class="topbar">
+        <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
+        <div class="topbar-title" id="ex-top-title">أداء التمرين</div>
+        <button type="button" class="btn btn-outline" style="padding: 7px 10px; font-size: 0.82rem;" id="sound-toggle-btn" onclick="toggleSound()">🔊 الصوت</button>
+      </div>
+
+      <div class="card" id="ex-main-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h2 id="ex-title" style="font-size: 1.25rem; font-weight: 900;">ثبات الضغط</h2>
+            <p class="muted" id="ex-muscles">العضلات: الصدر، الكتف الأمامي، الترايسبس</p>
+          </div>
+          <span class="badge badge-blue" id="ex-set-badge">المجموعة 1 من 2</span>
+        </div>
+
+        <!-- Single Static High-Contrast Illustration on Pure White Background -->
+        <div class="pose-box">
+          <div id="ex-svg-container"></div>
+          <div class="pose-caption" id="ex-pose-caption">الوضعية الصحيحة للثبات</div>
+        </div>
+
+        <!-- Finite Countdown Timer -->
+        <div class="timer-panel prep" id="timer-panel">
+          <div class="timer-phase" id="timer-phase-label">جاهز للبدء — اضغط ابدأ المؤقت</div>
+          <div class="timer-digits" id="timer-digits">00:15</div>
+          <div class="muted" id="timer-sub-hint">يبدأ المؤقت بـ 5 ثوانٍ للاستعداد واتخاذ الوضعية ثم يعد تنازلياً</div>
+
+          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px;">
+            <button type="button" class="btn btn-primary" id="btn-timer-start" onclick="startOrResumeTimer()">▶ ابدأ المؤقت</button>
+            <button type="button" class="btn btn-outline" id="btn-timer-pause" onclick="pauseTimer()" style="display:none;">⏸ إيقاف مؤقت</button>
+            <button type="button" class="btn btn-outline" onclick="resetExerciseTimer()">↺ إعادة ضبط</button>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+          <button type="button" class="btn btn-green btn-block" id="btn-complete-set-manual" onclick="completeCurrentSet(false)">✓ إنهاء هذه المجموعة يدوياً</button>
+          <button type="button" class="btn btn-undo btn-block" id="btn-undo-current-set" onclick="undoCurrentSet()" style="display:none;">إلغاء إنهاء هذه المجموعة ↺</button>
+        </div>
+
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
+          <strong style="font-size: 0.92rem; color: var(--primary);">طريقة الأداء الصحيحة:</strong>
+          <p id="ex-instructions" style="font-size: 0.9rem; margin: 6px 0 10px; color: #e2e8f0;"></p>
+          <div class="alert-box alert-info show" style="margin-bottom: 0;" id="ex-beginner"></div>
+        </div>
+
+        <div class="safety-strip">
+          <div class="safety-item">🌬️ استمر في الزفير<br><span class="muted" style="font-size:0.7rem;">لا تكتم نفسك</span></div>
+          <div class="safety-item">⚡ جهد 5–6 / 10<br><span class="muted" style="font-size:0.7rem;">مجهود متوسط</span></div>
+          <div class="safety-item">🛑 ألم المفصل<br><span class="muted" style="font-size:0.7rem;">توقف فوراً</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: AUTOMATIC REST & NEXT STEP ==================== -->
+    <section id="page-rest" class="page">
+      <div class="topbar">
+        <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
+        <div class="topbar-title">فترة الراحة والاستشفاء</div>
+        <div style="width: 68px;"></div>
+      </div>
+
+      <div class="card completed">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div>
+            <strong style="color: #6ee7b7; font-size: 1rem;" id="rest-completed-msg">✓ تم إكمال المجموعة بنجاح!</strong>
+            <p class="muted" style="font-size: 0.82rem;">تحولت حالتها إلى اللون الأخضر تلقائياً</p>
+          </div>
+          <button type="button" class="btn btn-undo" onclick="undoLastCompletedFromRest()">إلغاء الإنهاء ↺</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="timer-panel rest">
+          <div class="timer-phase" style="color: #6ee7b7;">⏳ وقت الراحة المحدد</div>
+          <div class="timer-digits" id="rest-digits">01:00</div>
+          <p class="muted" id="rest-next-info" style="font-size: 0.95rem; color: #f8fafc; font-weight: 700; margin-top: 8px;"></p>
+
+          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px;">
+            <button type="button" class="btn btn-primary" onclick="proceedFromRest()">الانتقال للتالي الآن ←</button>
+            <button type="button" class="btn btn-outline" onclick="goBack()">العودة لقائمة التمارين</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: REMINDER NOTIFICATIONS ==================== -->
+    <section id="page-notifications" class="page">
+      <div class="topbar">
+        <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
+        <div class="topbar-title">🔔 الإشعارات التذكيرية</div>
+        <div style="width: 68px;"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">إعدادات التذكير بموعد الجلسات</h2>
+        <p class="muted" style="margin-bottom: 16px;">فعّل التذكير اليومي ليقوم التطبيق بتنبيهك صوتياً وبإشعار على هاتفك في أيام التمرين المجدولة.</p>
+
+        <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; background: var(--bg); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);">
+          <label for="notif-enabled" style="margin: 0; cursor: pointer;">تفعيل التذكير بمواعيد التمرين</label>
+          <input type="checkbox" id="notif-enabled" style="width: 22px; height: 22px; accent-color: #10b981;" />
+        </div>
+
+        <div class="form-group">
+          <label for="notif-time">وقت التذكير المفضل</label>
+          <input type="time" id="notif-time" class="form-control" value="18:00" />
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" onclick="saveNotificationSettings()">💾 حفظ إعدادات التذكير</button>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
+          <button type="button" class="btn btn-outline" onclick="requestBrowserNotification()">السماح بإشعارات الهاتف</button>
+          <button type="button" class="btn btn-outline" onclick="triggerTestNotification()">🔔 تجربة الإشعار الآن</button>
+        </div>
+
+        <div id="notif-status-box" class="alert-box alert-info show" style="margin-top: 14px; margin-bottom: 0;"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <p id="confirm-msg"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="confirm-yes">متابعة</button>
+        <button type="button" class="btn btn-undo" id="confirm-no">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==================== DATA & CONSTANTS ==================== */
+    const STORAGE_USERS_KEY = "isoforce_users_db_v1";
+    const STORAGE_CURRENT_KEY = "isoforce_current_user_v1";
+
+    const EXERCISES = [
+      {
+        id: "pushup",
+        name: "1. ثبات الضغط (Push-Up Hold)",
+        shortName: "ثبات الضغط",
+        muscles: "الصدر، الكتف الأمامي، الترايسبس، عضلات الجذع",
+        caption: "الوضعية الصحيحة: الجسم مستقيم تماماً والصدر على بُعد قبضة يد من الأرض",
+        instructions: "اتخذ وضعية تمرين الضغط، انزل بصدرك حتى يصبح على بُعد قبضة يد من الأرض مع ثني المرفقين بزاوية 90 درجة تقريباً. حافظ على استقامة الرأس والظهر والحوض كخط واحد مستقيم دون تقوس أسفل الظهر، واستمر في الزفير بهدوء.",
+        beginner: "بديل المبتدئين: ضع ركبتيك على الأرض أو اسند يديك على حافة طاولة/سرير ثابت لتخفيف الحمل مع الحفاظ على استقامة الجذع.",
+        svg: `
+          <svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="190" fill="#ffffff"/>
+            <!-- Ground Line -->
+            <line x1="20" y1="155" x2="340" y2="155" stroke="#0f172a" stroke-width="3"/>
+            <!-- Alignment Guide -->
+            <line x1="65" y1="115" x2="295" y2="92" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,4"/>
+            <text x="180" y="75" fill="#0284c7" font-size="12" font-weight="bold" text-anchor="middle">جسم مستقيم 180° — الصدر قريب من الأرض</text>
+            <!-- Feet / Toes -->
+            <line x1="65" y1="155" x2="65" y2="132" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+            <!-- Legs -->
+            <line x1="65" y1="132" x2="155" y2="122" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
+            <!-- Torso -->
+            <line x1="155" y1="122" x2="255" y2="112" stroke="#0f172a" stroke-width="15" stroke-linecap="round"/>
+            <!-- Head -->
+            <circle cx="282" cy="107" r="14" fill="#0f172a"/>
+            <!-- Bent Arms (90 deg hold) -->
+            <polyline points="245,114 232,135 252,155" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Hand -->
+            <line x1="246" y1="155" x2="262" y2="155" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+            <!-- Height Marker -->
+            <line x1="215" y1="120" x2="215" y2="153" stroke="#dc2626" stroke-width="2"/>
+            <text x="208" y="142" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="end">قبضة يد</text>
+          </svg>
+        `
+      },
+      {
+        id: "squat",
+        name: "2. ثبات الطعن المنقسم (Split Squat Hold)",
+        shortName: "ثبات الطعن المنقسم",
+        muscles: "عضلات الفخذ الأمامية والخلفية، الأرداف، التوازن",
+        caption: "الوضعية الصحيحة: الجذع عمودي وكلتا الركبتين بزاوية 90 درجة",
+        instructions: "خذ خطوة واسعة للأمام، وانزل بحوضك عمودياً لأسفل حتى تشكل الركبة الأمامية زاوية 90 درجة (فوق الكاحل مباشرة) وتقترب الركبة الخلفية من الأرض دون لمسها. أبقِ صدرك مرفوعاً وظهرك مستقيماً، وكرر لكل رجل.",
+        beginner: "بديل المبتدئين: قلل عمق النزول قليلاً أو ضع أطراف أصابع يدك على حائط بجانبك للمساعدة في الثبات والتوازن.",
+        svg: `
+          <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="200" fill="#ffffff"/>
+            <line x1="25" y1="175" x2="335" y2="175" stroke="#0f172a" stroke-width="3"/>
+            <!-- Vertical Torso Guide -->
+            <line x1="175" y1="25" x2="175" y2="125" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <!-- Head -->
+            <circle cx="175" cy="40" r="14" fill="#0f172a"/>
+            <!-- Torso -->
+            <line x1="175" y1="56" x2="175" y2="112" stroke="#0f172a" stroke-width="15" stroke-linecap="round"/>
+            <!-- Hands on hips -->
+            <polyline points="175,68 193,90 178,108" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Front Leg (90 deg) -->
+            <polyline points="175,112 242,112 242,173" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="242" y1="173" x2="262" y2="173" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+            <!-- Back Leg (90 deg, knee hovering) -->
+            <polyline points="175,112 175,158 112,158" fill="none" stroke="#334155" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="112" y1="158" x2="105" y2="173" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+            <!-- Angle Labels -->
+            <text x="255" y="106" fill="#dc2626" font-size="12" font-weight="bold">90°</text>
+            <text x="155" y="152" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="end">90°</text>
+            <text x="180" y="192" fill="#0284c7" font-size="11" font-weight="bold" text-anchor="middle">الركبة الخلفية مرتفعة عن الأرض بـ 3 سم</text>
+          </svg>
+        `
+      },
+      {
+        id: "hang",
+        name: "3. التعلق الثابت (Dead Hang)",
+        shortName: "التعلق الثابت",
+        muscles: "عضلات الساعدين وقوة القبضة، الظهر العريض (اللاتس)، الكتفين",
+        caption: "الوضعية الصحيحة: ذراعان مفرودتان بالكامل والكتفان مشدودتان للأسفل",
+        instructions: "أمسك العقلة بقبضة محكمة بعرض الكتفين، اترك جسمك يتدلى باستقامة مع شد عضلات البطن والأرداف قليلاً لمنع تأرجح الجسم، واسحب كتفيك للأسفل بعيداً عن أذنيك.",
+        beginner: "بديل المبتدئين: استخدم عقلة منخفضة بحيث تلامس أطراف أصابع قدميك الأرض لتخفيف 20% إلى 40% من وزن الجسم.",
+        svg: `
+          <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="210" fill="#ffffff"/>
+            <!-- Pull-up Bar -->
+            <line x1="60" y1="22" x2="300" y2="22" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+            <line x1="75" y1="10" x2="75" y2="22" stroke="#64748b" stroke-width="4"/>
+            <line x1="285" y1="10" x2="285" y2="22" stroke="#64748b" stroke-width="4"/>
+            <!-- Arms extended straight -->
+            <line x1="152" y1="22" x2="162" y2="72" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+            <line x1="208" y1="22" x2="198" y2="72" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+            <!-- Head -->
+            <circle cx="180" cy="60" r="13" fill="#0f172a"/>
+            <!-- Torso -->
+            <line x1="180" y1="74" x2="180" y2="132" stroke="#0f172a" stroke-width="18" stroke-linecap="round"/>
+            <!-- Legs straight -->
+            <line x1="173" y1="132" x2="173" y2="192" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+            <line x1="187" y1="132" x2="187" y2="192" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+            <!-- Guidance -->
+            <text x="235" y="52" fill="#0284c7" font-size="11" font-weight="bold">ذراعان مفرودتان</text>
+            <text x="235" y="95" fill="#dc2626" font-size="11" font-weight="bold">كتفان مشدودتان للأسفل</text>
+          </svg>
+        `
+      },
+      {
+        id: "hollow",
+        name: "4. وضعية الجسم المشدود (Hollow Body Hold)",
+        shortName: "وضعية الجسم المشدود",
+        muscles: "عضلات البطن العميقة، عضلات الجذع الأساسية (Core)",
+        caption: "الوضعية الصحيحة: أسفل الظهر ملتصق بالأرض تماماً مع رفع الكتفين والساقين",
+        instructions: "استلقِ على ظهرك، اضغط بأسفل ظهرك بقوة على الأرض بحيث لا توجد أي فجوة تحت خصرك. ارفع رأسك وكتفيك قليلاً للأعلى، وارفع ساقيك مفرودتين ومضمومتين بزاوية منخفضة مع مد الذراعين للخلف أو بجانب الجسم.",
+        beginner: "بديل المبتدئين: اثنِ ركبتيك بزاوية 90 درجة باتجاه الصدر وضع ذراعيك ممدودتين بجانب جسمك مع إبقاء أسفل الظهر ملتصقاً بالأرض.",
+        svg: `
+          <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="180" fill="#ffffff"/>
+            <!-- Floor -->
+            <line x1="20" y1="145" x2="340" y2="145" stroke="#0f172a" stroke-width="3"/>
+            <!-- Lower back contact highlight -->
+            <line x1="150" y1="142" x2="215" y2="142" stroke="#dc2626" stroke-width="5"/>
+            <text x="182" y="166" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">أسفل الظهر ملتصق بالأرض تماماً</text>
+            <!-- Curved Hollow Body -->
+            <path d="M 105 112 Q 180 152 255 104" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round"/>
+            <!-- Head -->
+            <circle cx="92" cy="105" r="13" fill="#0f172a"/>
+            <!-- Arms extended back -->
+            <line x1="95" y1="110" x2="48" y2="95" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+            <!-- Legs extended -->
+            <line x1="255" y1="104" x2="318" y2="84" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+            <text x="180" y="65" fill="#0284c7" font-size="12" font-weight="bold" text-anchor="middle">شكل قوس خفيف مشدود (Banana Shape)</text>
+          </svg>
+        `
+      },
+      {
+        id: "wallsit",
+        name: "5. الجلوس على الحائط (Wall Sit)",
+        shortName: "الجلوس على الحائط",
+        muscles: "عضلات الفخذ الأمامية (الكوادريسبس)، الأرداف",
+        caption: "الوضعية الصحيحة: الظهر مسنود بالكامل على الحائط والركبتان بزاوية 90 درجة",
+        instructions: "أسند ظهرك ورأسك بالكامل إلى حائط مستوٍ، تقدم بقدميك للأمام وانزل بجسمك حتى يصبح الفخذان موازيين تماماً للأرض وتشكل الركبتان زاوية قائمة (90°). ضع يديك على خصرك أو بجانبك ولا تضغط بهما على فخذيك.",
+        beginner: "بديل المبتدئين: انزل بزاوية منفرجة (أعلى قليلاً من مستوى الركبة) وزد عمق النزول تدريجياً كل أسبوع.",
+        svg: `
+          <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="200" fill="#ffffff"/>
+            <!-- Wall & Floor -->
+            <line x1="95" y1="20" x2="95" y2="175" stroke="#0f172a" stroke-width="5"/>
+            <line x1="80" y1="175" x2="310" y2="175" stroke="#0f172a" stroke-width="3"/>
+            <!-- Head -->
+            <circle cx="112" cy="48" r="14" fill="#0f172a"/>
+            <!-- Back flat against wall -->
+            <line x1="110" y1="64" x2="110" y2="118" stroke="#0f172a" stroke-width="15" stroke-linecap="round"/>
+            <!-- Thighs horizontal (90 deg at hip & knee) -->
+            <line x1="110" y1="118" x2="188" y2="118" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>
+            <!-- Shins vertical -->
+            <line x1="188" y1="118" x2="188" y2="173" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>
+            <!-- Foot -->
+            <line x1="188" y1="173" x2="210" y2="173" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+            <!-- Arm resting by side -->
+            <line x1="112" y1="74" x2="132" y2="112" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+            <!-- Angle Indicators -->
+            <text x="125" y="108" fill="#dc2626" font-size="12" font-weight="bold">90°</text>
+            <text x="198" y="114" fill="#dc2626" font-size="12" font-weight="bold">90°</text>
+            <text x="235" y="80" fill="#0284c7" font-size="11" font-weight="bold">الفخذان موازيان للأرض</text>
+          </svg>
+        `
+      },
+      {
+        id: "lsit",
+        name: "6. الجلوس على شكل حرف L (L-Sit)",
+        shortName: "الجلوس على شكل حرف L",
+        muscles: "عضلات البطن السفلية، عضلات الفخذ، الكتفين، الترايسبس",
+        caption: "الوضعية الصحيحة: الجسم مرفوع بالكامل على اليدين والساقان ممدودتان بزاوية 90 درجة",
+        instructions: "ضع يديك على الأرض أو على كرسيين متينين متقابلين، ادفع بكتفيك بقوة للأسفل لترفع حوضك وجسمك بالكامل في الهواء، ثم مد ساقيك للأمام مستقيمتين ومضمومتين لتشكّل حرف L.",
+        beginner: "بديل المبتدئين (Tuck L-Sit): ارفع جسمك بيديك واثنِ ركبتيك باتجاه صدرك بدلاً من فرد الساقين للأمام.",
+        svg: `
+          <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="200" fill="#ffffff"/>
+            <!-- Floor -->
+            <line x1="30" y1="175" x2="330" y2="175" stroke="#0f172a" stroke-width="3"/>
+            <!-- Support Blocks / Parallettes -->
+            <rect x="122" y="145" width="36" height="30" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <!-- Head -->
+            <circle cx="135" cy="46" r="14" fill="#0f172a"/>
+            <!-- Vertical Torso -->
+            <line x1="135" y1="62" x2="135" y2="122" stroke="#0f172a" stroke-width="15" stroke-linecap="round"/>
+            <!-- Straight Supporting Arms -->
+            <line x1="140" y1="72" x2="140" y2="145" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+            <!-- Extended Horizontal Legs (L shape) -->
+            <line x1="135" y1="122" x2="245" y2="122" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
+            <!-- Feet -->
+            <line x1="245" y1="122" x2="252" y2="108" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+            <!-- L-Angle Highlight -->
+            <text x="155" y="112" fill="#dc2626" font-size="13" font-weight="bold">زاوية 90° (حرف L)</text>
+            <text x="235" y="158" fill="#0284c7" font-size="11" font-weight="bold">الحوض مرفوع بالكامل</text>
+          </svg>
+        `
+      }
+    ];
+
+    const ARABIC_MONTHS = [
+      "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+      "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+    ];
+
+    const ARABIC_DAYS_SHORT = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
+
+    /* ==================== STATE MANAGEMENT ==================== */
+    let currentUserEmail = null;
+    let currentUserData = null;
+    let authMode = "register";
+    let navHistory = ["page-auth"];
+    let activeSessionIdx = 0;
+    let activeExerciseIdx = 0;
+    let activeSetIdx = 0;
+    let calViewYear = new Date().getFullYear();
+    let calViewMonth = new Date().getMonth();
+
+    // Timer state
+    let timerInterval = null;
+    let timerPhase = "idle"; // idle | prep | work
+    let timerRemaining = 0;
+    let soundEnabled = true;
+
+    // Rest timer state
+    let restInterval = null;
+    let restRemaining = 0;
+    let lastCompletedInfo = null; // { sessionIdx, exIdx, setIdx }
+
+    /* ==================== HELPERS ==================== */
+    function getUsersDB() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveUsersDB(db) {
+      try {
+        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(db));
+      } catch (e) {}
+    }
+
+    function saveCurrentUser() {
+      if (!currentUserEmail || !currentUserData) return;
+      const db = getUsersDB();
+      db[currentUserEmail] = currentUserData;
+      saveUsersDB(db);
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      return formatDateISO(d);
+    }
+
+    function formatDateISO(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDaysISO(isoStr, daysToAdd) {
+      const parts = isoStr.split("-").map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      d.setDate(d.getDate() + daysToAdd);
+      return formatDateISO(d);
+    }
+
+    function formatArabicDate(isoStr) {
+      if (!isoStr) return "";
+      const parts = isoStr.split("-").map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const dayName = ARABIC_DAYS_SHORT[d.getDay()];
+      return `${dayName} ${parts[2]} ${ARABIC_MONTHS[parts[1] - 1]} ${parts[0]}`;
+    }
+
+    function askConfirm(msg, onYes) {
+      const m = document.getElementById("confirm-modal");
+      document.getElementById("confirm-msg").textContent = msg;
+      const close = () => m.classList.remove("show");
+      document.getElementById("confirm-yes").onclick = () => { close(); onYes(); };
+      document.getElementById("confirm-no").onclick = close;
+      m.classList.add("show");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => {
+        el.classList.remove("show");
+      }, 3200);
+    }
+
+    /* ==================== WEB AUDIO API (SAFE) ==================== */
+    function playBeep(freq = 660, duration = 0.16, type = "sine") {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!window._isoCtx) window._isoCtx = new AudioCtx();
+        const ctx = window._isoCtx;
+        if (ctx.state === "suspended") ctx.resume();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSuccessChime() {
+      playBeep(523.25, 0.14);
+      setTimeout(() => playBeep(659.25, 0.14), 130);
+      setTimeout(() => playBeep(783.99, 0.28), 260);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("sound-toggle-btn").textContent = soundEnabled ? "🔊 الصوت" : "🔇 صامت";
+      showToast(soundEnabled ? "تم تفعيل التنبيهات الصوتية" : "تم كتم الصوت");
+    }
+
+    /* ==================== PLAN GENERATION (4 WEEKS / 12 SESSIONS) ==================== */
+    function generateTwelveSessions(startDateISO) {
+      // 4 weeks, 3 sessions per week (Day offsets: 0, 2, 4 in each 7-day week)
+      const weekConfigs = [
+        { week: 1, holdSec: 15, sets: 2, restSec: 60 },
+        { week: 2, holdSec: 25, sets: 2, restSec: 60 },
+        { week: 3, holdSec: 40, sets: 3, restSec: 75 },
+        { week: 4, holdSec: 60, sets: 3, restSec: 90 }
+      ];
+
+      const sessions = [];
+      let sessionNumber = 1;
+
+      weekConfigs.forEach((cfg, wIdx) => {
+        const dayOffsets = [0, 2, 4];
+        dayOffsets.forEach((offset) => {
+          const totalOffset = wIdx * 7 + offset;
+          const dateISO = addDaysISO(startDateISO, totalOffset);
+          const progressMap = {};
+          EXERCISES.forEach((ex) => {
+            progressMap[ex.id] = Array(cfg.sets).fill(false);
+          });
+
+          sessions.push({
+            id: sessionNumber,
+            week: cfg.week,
+            date: dateISO,
+            holdSec: cfg.holdSec,
+            sets: cfg.sets,
+            restSec: cfg.restSec,
+            progress: progressMap
+          });
+          sessionNumber++;
+        });
+      });
+
+      return sessions;
+    }
+
+    function isExerciseCompleted(session, exId) {
+      const arr = session.progress[exId] || [];
+      return arr.length > 0 && arr.every(Boolean);
+    }
+
+    function isSessionCompleted(session) {
+      return EXERCISES.every((ex) => isExerciseCompleted(session, ex.id));
+    }
+
+    /* ==================== NAVIGATION & BACK BUTTON ==================== */
+    function navigateTo(pageId, pushState = true) {
+      stopAllTimers();
+      if (!currentUserData && pageId !== "page-auth") pageId = "page-auth";
+
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add("active");
+
+      if (pushState && navHistory[navHistory.length - 1] !== pageId) {
+        navHistory.push(pageId);
+        try {
+          history.pushState({ pageId }, "", `#${pageId}`);
+        } catch (e) {}
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (pageId === "page-home") renderHomePage();
+      if (pageId === "page-session") renderSessionPage();
+      if (pageId === "page-exercise") renderExercisePage();
+      if (pageId === "page-rest") renderRestPage();
+      if (pageId === "page-notifications") renderNotificationsPage();
+    }
+
+    function goBack() {
+      stopAllTimers();
+      if (navHistory.length > 1) {
+        navHistory.pop();
+        const prevPage = navHistory[navHistory.length - 1];
+        navigateTo(prevPage, false);
+      } else {
+        navigateTo(currentUserEmail ? "page-home" : "page-auth", false);
+      }
+    }
+
+    window.addEventListener("popstate", (e) => {
+      if (e.state && e.state.pageId) {
+        navigateTo(e.state.pageId, false);
+      } else if (navHistory.length > 1) {
+        goBack();
+      }
+    });
+
+    function stopAllTimers() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      if (restInterval) {
+        clearInterval(restInterval);
+        restInterval = null;
+      }
+    }
+
+    /* ==================== AUTHENTICATION ==================== */
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("tab-register").classList.toggle("active", mode === "register");
+      document.getElementById("tab-login").classList.toggle("active", mode === "login");
+      document.getElementById("group-name").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("auth-submit-btn").textContent =
+        mode === "register" ? "إنشاء الحساب وبدء الخطة" : "تسجيل الدخول ومتابعة التقدم";
+      document.getElementById("auth-error").classList.remove("show");
+    }
+
+    async function hashPass(p) {
+      try {
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("isoforce:" + p));
+          return Array.from(new Uint8Array(buf)).map((x) => x.toString(16).padStart(2, "0")).join("");
+        }
+      } catch (err) {}
+      return "plain:" + p;
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("auth-name").value.trim();
+      const email = document.getElementById("auth-email").value.trim().toLowerCase();
+      const pass = document.getElementById("auth-pass").value.trim();
+      const errBox = document.getElementById("auth-error");
+
+      if (!email || !pass) {
+        errBox.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور.";
+        errBox.classList.add("show");
+        return;
+      }
+
+      const db = getUsersDB();
+
+      if (authMode === "register") {
+        if (db[email]) {
+          errBox.textContent = "هذا الحساب مسجل بالفعل، انتقل إلى تبويب تسجيل الدخول.";
+          errBox.classList.add("show");
+          return;
+        }
+        const today = getTodayISO();
+        db[email] = {
+          name: name || email.split("@")[0],
+          email,
+          passHash: await hashPass(pass),
+          startDate: today,
+          sessions: generateTwelveSessions(today),
+          notifications: { enabled: true, time: "18:00", lastNotifiedDate: "" }
+        };
+        saveUsersDB(db);
+        setLoggedInUser(email);
+        showToast("تم إنشاء حسابك وتجهيز خطة الـ 4 أسابيع!");
+      } else {
+        const u = db[email];
+        const h = await hashPass(pass);
+        const okLogin = u && (u.passHash ? u.passHash === h : u.pass === pass);
+        if (okLogin && !u.passHash) {
+          u.passHash = h;
+          delete u.pass;
+          saveUsersDB(db);
+        }
+        if (!okLogin) {
+          errBox.textContent = "بيانات الدخول غير صحيحة. تأكد من البريد وكلمة المرور.";
+          errBox.classList.add("show");
+          return;
+        }
+        setLoggedInUser(email);
+        showToast("مرحباً بعودتك! تم استرجاع تقدمك.");
+      }
+    }
+
+    async function loginDemoAccount() {
+      const db = getUsersDB();
+      const demoEmail = "demo@isoforce.app";
+      if (!db[demoEmail]) {
+        const today = getTodayISO();
+        db[demoEmail] = {
+          name: "متدرب IsoForce",
+          email: demoEmail,
+          passHash: await hashPass("1234"),
+          startDate: today,
+          sessions: generateTwelveSessions(today),
+          notifications: { enabled: true, time: "18:00", lastNotifiedDate: "" }
+        };
+        saveUsersDB(db);
+      }
+      setLoggedInUser(demoEmail);
+      showToast("تم الدخول بالحساب التجريبي!");
+    }
+
+    function setLoggedInUser(email) {
+      const db = getUsersDB();
+      currentUserEmail = email;
+      currentUserData = db[email];
+      try {
+        localStorage.setItem(STORAGE_CURRENT_KEY, email);
+      } catch (e) {}
+
+      const parts = (currentUserData.startDate || getTodayISO()).split("-").map(Number);
+      calViewYear = parts[0];
+      calViewMonth = parts[1] - 1;
+
+      navHistory = ["page-home"];
+      navigateTo("page-home", true);
+    }
+
+    function logoutUser() {
+      stopAllTimers();
+      currentUserEmail = null;
+      currentUserData = null;
+      try {
+        localStorage.removeItem(STORAGE_CURRENT_KEY);
+      } catch (e) {}
+      navHistory = ["page-auth"];
+      navigateTo("page-auth", false);
+    }
+
+    /* ==================== HOME & CALENDAR RENDERING ==================== */
+    function setPlanStartDate(newStartISO) {
+      if (!currentUserData || currentUserData.startDate === newStartISO) return;
+      const hasAnyProgress = currentUserData.sessions.some((s) =>
+        Object.values(s.progress).some((arr) => arr.some(Boolean))
+      );
+      const msg = hasAnyProgress
+        ? "تغيير يوم البدء سيعيد توزيع الجدول من التاريخ الجديد ويصفّر التقدم السابق. هل تريد المتابعة؟"
+        : `سيتم ضبط يوم البدء على ${formatArabicDate(newStartISO)} وإعادة توزيع الجلسات. هل تريد المتابعة؟`;
+      askConfirm(msg, () => applyPlanStartDate(newStartISO));
+    }
+
+    function applyPlanStartDate(newStartISO) {
+      currentUserData.startDate = newStartISO;
+      currentUserData.sessions = generateTwelveSessions(newStartISO);
+      saveCurrentUser();
+
+      const parts = newStartISO.split("-").map(Number);
+      calViewYear = parts[0];
+      calViewMonth = parts[1] - 1;
+
+      renderHomePage();
+      showToast(`تم ضبط يوم البدء: ${formatArabicDate(newStartISO)}`);
+    }
+
+    function changeCalMonth(delta) {
+      calViewMonth += delta;
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear--;
+      } else if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear++;
+      }
+      renderCalendar();
+    }
+
+    function renderHomePage() {
+      if (!currentUserData) return;
+      document.getElementById("user-greeting").textContent = `أهلاً، ${currentUserData.name}`;
+
+      // Progress calculation
+      const totalSessions = currentUserData.sessions.length;
+      const completedCount = currentUserData.sessions.filter(isSessionCompleted).length;
+      const pct = Math.round((completedCount / totalSessions) * 100);
+
+      document.getElementById("progress-subtitle").textContent =
+        `${completedCount} من ${totalSessions} جلسة مكتملة • تاريخ البدء: ${formatArabicDate(currentUserData.startDate)}`;
+      document.getElementById("progress-percent").textContent = `${pct}%`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+
+      // Reminder banner check
+      const todayISO = getTodayISO();
+      const todaySessionIdx = currentUserData.sessions.findIndex((s) => s.date === todayISO);
+      const banner = document.getElementById("home-reminder-banner");
+
+      if (todaySessionIdx !== -1) {
+        const s = currentUserData.sessions[todaySessionIdx];
+        if (isSessionCompleted(s)) {
+          banner.className = "alert-box alert-green show";
+          banner.innerHTML = `🎉 أحسنت! أنهيت <strong>الجلسة ${s.id}</strong> المقررة لليوم بالكامل.`;
+        } else {
+          banner.className = "alert-box alert-info show";
+          banner.innerHTML = `⏰ تذكير اليوم: لديك <strong>الجلسة ${s.id} (الأسبوع ${s.week})</strong> بمدة ثبات ${s.holdSec} ثانية. <button type="button" class="btn btn-primary" style="padding: 5px 12px; font-size: 0.8rem; margin-right: 8px;" onclick="openSession(${todaySessionIdx})">ابدأ الجلسة الآن</button>`;
+        }
+      } else {
+        banner.classList.remove("show");
+      }
+
+      renderCalendar();
+      renderSessionsList();
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById("cal-grid");
+      document.getElementById("cal-month-label").textContent = `${ARABIC_MONTHS[calViewMonth]} ${calViewYear}`;
+
+      let html = "";
+      ARABIC_DAYS_SHORT.forEach((d) => {
+        html += `<div class="cal-dow">${d}</div>`;
+      });
+
+      const firstDayOfMonth = new Date(calViewYear, calViewMonth, 1).getDay();
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+      const todayISO = getTodayISO();
+
+      // Map sessions by date
+      const sessionByDate = {};
+      currentUserData.sessions.forEach((s, idx) => {
+        sessionByDate[s.date] = { session: s, idx };
+      });
+
+      const planStart = currentUserData.startDate;
+      const planEnd = currentUserData.sessions[currentUserData.sessions.length - 1].date;
+
+      for (let i = 0; i < firstDayOfMonth; i++) {
+        html += `<div class="cal-day empty"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${calViewYear}-${String(calViewMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const entry = sessionByDate[iso];
+        let cls = "cal-day";
+        let tag = "";
+
+        if (iso === todayISO) cls += " today";
+
+        if (entry) {
+          const done = isSessionCompleted(entry.session);
+          cls += done ? " done" : " scheduled";
+          tag = done ? `✓ ج${entry.session.id}` : `جلسة ${entry.session.id}`;
+          html += `<button type="button" class="${cls}" onclick="openSession(${entry.idx})">
+            <span>${day}</span>
+            <span class="cal-tag">${tag}</span>
+          </button>`;
+        } else {
+          if (iso >= planStart && iso <= planEnd) {
+            cls += " rest";
+            tag = "راحة";
+          }
+          html += `<button type="button" class="${cls}" onclick="setPlanStartDate('${iso}')">
+            <span>${day}</span>
+            <span class="cal-tag">${tag}</span>
+          </button>`;
+        }
+      }
+
+      grid.innerHTML = html;
+    }
+
+    function renderSessionsList() {
+      const container = document.getElementById("sessions-list");
+      let html = "";
+
+      currentUserData.sessions.forEach((s, idx) => {
+        const done = isSessionCompleted(s);
+        const completedExCount = EXERCISES.filter((ex) => isExerciseCompleted(s, ex.id)).length;
+
+        html += `
+          <div class="session-row ${done ? "done" : ""}" onclick="openSession(${idx})">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong>الجلسة ${s.id}</strong>
+                <span class="badge ${done ? "badge-green" : "badge-blue"}">الأسبوع ${s.week}</span>
+                ${done ? `<span class="badge badge-green">مكتملة ✓</span>` : ""}
+              </div>
+              <div class="muted" style="font-size: 0.83rem; margin-top: 4px;">
+                📅 ${formatArabicDate(s.date)} • ثبات ${s.holdSec}ث × ${s.sets} مجموعات
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-weight:800; font-size:0.88rem; color:${done ? "#34d399" : "#94a3b8"};">
+                ${completedExCount}/${EXERCISES.length}
+              </span>
+              ${done ? `<button type="button" class="btn btn-undo" onclick="event.stopPropagation(); undoSession(${idx})">إلغاء ↺</button>` : `<span style="color:var(--primary); font-weight:900;">←</span>`}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function openSession(idx) {
+      activeSessionIdx = idx;
+      navigateTo("page-session", true);
+    }
+
+    function undoSession(idx) {
+      const s = currentUserData.sessions[idx];
+      EXERCISES.forEach((ex) => {
+        s.progress[ex.id] = Array(s.sets).fill(false);
+      });
+      saveCurrentUser();
+      renderHomePage();
+      showToast(`تم إلغاء إنهاء الجلسة ${s.id}`);
+    }
+
+    /* ==================== SESSION PAGE ==================== */
+    function renderSessionPage() {
+      const s = currentUserData.sessions[activeSessionIdx];
+      if (!s) return;
+
+      const done = isSessionCompleted(s);
+      document.getElementById("session-top-title").textContent = `الجلسة ${s.id} — الأسبوع ${s.week}`;
+      document.getElementById("session-week-badge").textContent = `الأسبوع ${s.week} من 4`;
+      document.getElementById("session-title").textContent = `الجلسة ${s.id} (${formatArabicDate(s.date)})`;
+      document.getElementById("session-meta").textContent =
+        `مدة الثبات المطلوبة: ${s.holdSec} ثانية • عدد المجموعات: ${s.sets} • الراحة: ${s.restSec} ثانية`;
+
+      const headerCard = document.getElementById("session-header-card");
+      headerCard.classList.toggle("completed", done);
+
+      const undoWrap = document.getElementById("session-undo-container");
+      undoWrap.innerHTML = done
+        ? `<button type="button" class="btn btn-undo" onclick="undoCurrentSessionInPage()">إلغاء إنهاء الجلسة ↺</button>`
+        : "";
+
+      const listEl = document.getElementById("exercises-list");
+      let html = "";
+
+      EXERCISES.forEach((ex, exIdx) => {
+        const setsArr = s.progress[ex.id];
+        const exDone = setsArr.every(Boolean);
+
+        let pillsHtml = "";
+        setsArr.forEach((isSetDone, sIdx) => {
+          pillsHtml += `<span class="set-pill ${isSetDone ? "done" : ""}">
+            ${isSetDone ? "✓ " : ""}المجموعة ${sIdx + 1} (${s.holdSec}ث)
+          </span>`;
+        });
+
+        html += `
+          <div class="card ${exDone ? "completed" : ""}" style="cursor:pointer;" onclick="openExercise(${exIdx})">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div>
+                <h3 style="font-size:1.05rem; font-weight:800; color:${exDone ? "#6ee7b7" : "#f8fafc"};">
+                  ${exDone ? "✓ " : ""}${ex.name}
+                </h3>
+                <p class="muted" style="font-size:0.82rem; margin-top:2px;">${ex.muscles}</p>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                ${setsArr.some(Boolean) ? `<button type="button" class="btn btn-undo" onclick="event.stopPropagation(); undoExercise(${exIdx})">إلغاء الإنهاء ↺</button>` : ""}
+                <span class="btn btn-primary" style="padding:7px 12px; font-size:0.82rem;">ابدأ ←</span>
+              </div>
+            </div>
+            <div class="set-pills">${pillsHtml}</div>
+          </div>
+        `;
+      });
+
+      listEl.innerHTML = html;
+    }
+
+    function undoCurrentSessionInPage() {
+      const s = currentUserData.sessions[activeSessionIdx];
+      EXERCISES.forEach((ex) => {
+        s.progress[ex.id] = Array(s.sets).fill(false);
+      });
+      saveCurrentUser();
+      renderSessionPage();
+      showToast("تم التراجع عن إنهاء الجلسة");
+    }
+
+    function undoExercise(exIdx) {
+      const s = currentUserData.sessions[activeSessionIdx];
+      const ex = EXERCISES[exIdx];
+      s.progress[ex.id] = Array(s.sets).fill(false);
+      saveCurrentUser();
+      renderSessionPage();
+      showToast(`تم إلغاء إنهاء ${ex.shortName}`);
+    }
+
+    function openExercise(exIdx, specificSetIdx = null) {
+      activeExerciseIdx = exIdx;
+      const s = currentUserData.sessions[activeSessionIdx];
+      const ex = EXERCISES[exIdx];
+      const setsArr = s.progress[ex.id];
+
+      if (specificSetIdx !== null) {
+        activeSetIdx = specificSetIdx;
+      } else {
+        const firstIncomplete = setsArr.findIndex((v) => !v);
+        activeSetIdx = firstIncomplete === -1 ? 0 : firstIncomplete;
+      }
+
+      navigateTo("page-exercise", true);
+    }
+
+    /* ==================== EXERCISE & FINITE TIMER PAGE ==================== */
+    function renderExercisePage() {
+      const s = currentUserData.sessions[activeSessionIdx];
+      const ex = EXERCISES[activeExerciseIdx];
+      const isSetDone = s.progress[ex.id][activeSetIdx];
+
+      document.getElementById("ex-top-title").textContent = `الجلسة ${s.id} • تمرين ${activeExerciseIdx + 1}/${EXERCISES.length}`;
+      document.getElementById("ex-title").textContent = ex.name;
+      document.getElementById("ex-muscles").textContent = `العضلات المستهدفة: ${ex.muscles}`;
+      document.getElementById("ex-set-badge").textContent = `المجموعة ${activeSetIdx + 1} من ${s.sets}`;
+      document.getElementById("ex-set-badge").className = isSetDone ? "badge badge-green" : "badge badge-blue";
+
+      document.getElementById("ex-main-card").classList.toggle("completed", isSetDone);
+      document.getElementById("ex-svg-container").innerHTML = ex.svg;
+      document.getElementById("ex-pose-caption").textContent = ex.caption;
+      document.getElementById("ex-instructions").textContent = ex.instructions;
+      document.getElementById("ex-beginner").textContent = ex.beginner;
+
+      document.getElementById("btn-undo-current-set").style.display = isSetDone ? "inline-flex" : "none";
+
+      resetExerciseTimer();
+    }
+
+    function formatMMSS(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function resetExerciseTimer() {
+      stopAllTimers();
+      const s = currentUserData.sessions[activeSessionIdx];
+      timerPhase = "idle";
+      timerRemaining = s.holdSec;
+
+      const panel = document.getElementById("timer-panel");
+      panel.className = "timer-panel prep";
+      document.getElementById("timer-phase-label").textContent = `الهدف المحدد للجلسة: ${s.holdSec} ثانية`;
+      document.getElementById("timer-digits").textContent = formatMMSS(s.holdSec);
+      document.getElementById("timer-sub-hint").textContent = "عند الضغط على ابدأ: 5 ثوانٍ للاستعداد ثم العد التنازلي للثبات";
+
+      document.getElementById("btn-timer-start").style.display = "inline-flex";
+      document.getElementById("btn-timer-start").textContent = "▶ ابدأ المؤقت";
+      document.getElementById("btn-timer-pause").style.display = "none";
+    }
+
+    function startOrResumeTimer() {
+      if (timerInterval) return;
+      const s = currentUserData.sessions[activeSessionIdx];
+      const panel = document.getElementById("timer-panel");
+
+      if (timerPhase === "idle") {
+        timerPhase = "prep";
+        timerRemaining = 5;
+        panel.className = "timer-panel prep";
+        document.getElementById("timer-phase-label").textContent = "⏳ استعد واتخذ الوضعية الصحيحة...";
+        document.getElementById("timer-digits").textContent = formatMMSS(timerRemaining);
+        document.getElementById("timer-sub-hint").textContent = "سيبدأ عدّ الثبات تلقائياً بعد 5 ثوانٍ";
+        playBeep(440, 0.12);
+      } else {
+        document.getElementById("timer-phase-label").textContent =
+          timerPhase === "prep" ? "⏳ استعد واتخذ الوضعية الصحيحة..." : "🔥 اثبت الآن — استمر في الزفير ببطء!";
+      }
+
+      document.getElementById("btn-timer-start").style.display = "none";
+      document.getElementById("btn-timer-pause").style.display = "inline-flex";
+
+      timerInterval = setInterval(() => {
+        timerRemaining--;
+
+        if (timerPhase === "prep") {
+          if (timerRemaining > 0) {
+            document.getElementById("timer-digits").textContent = formatMMSS(timerRemaining);
+            if (timerRemaining <= 3) playBeep(520, 0.1);
+          } else {
+            // Switch to active hold phase
+            timerPhase = "work";
+            timerRemaining = s.holdSec;
+            panel.className = "timer-panel work";
+            document.getElementById("timer-phase-label").textContent = "🔥 اثبت الآن — استمر في الزفير ببطء!";
+            document.getElementById("timer-digits").textContent = formatMMSS(timerRemaining);
+            document.getElementById("timer-sub-hint").textContent = "حافظ على شد العضلات وتجنب كتم النفس";
+            playBeep(880, 0.25);
+          }
+        } else if (timerPhase === "work") {
+          if (timerRemaining > 0) {
+            document.getElementById("timer-digits").textContent = formatMMSS(timerRemaining);
+            if (timerRemaining === Math.floor(s.holdSec / 2)) {
+              document.getElementById("timer-sub-hint").textContent = "🌬️ منتصف الوقت — واصل التنفس بهدوء";
+              playBeep(600, 0.1);
+            }
+            if (timerRemaining <= 3) {
+              playBeep(660, 0.1);
+            }
+          } else {
+            // Timer finished automatically!
+            stopAllTimers();
+            playSuccessChime();
+            completeCurrentSet(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      document.getElementById("btn-timer-start").style.display = "inline-flex";
+      document.getElementById("btn-timer-start").textContent = "▶ متابعة المؤقت";
+      document.getElementById("btn-timer-pause").style.display = "none";
+      document.getElementById("timer-phase-label").textContent = "⏸ المؤقت متوقف مؤقتاً";
+    }
+
+    function completeCurrentSet(autoTriggered) {
+      stopAllTimers();
+      const s = currentUserData.sessions[activeSessionIdx];
+      const ex = EXERCISES[activeExerciseIdx];
+
+      s.progress[ex.id][activeSetIdx] = true;
+      lastCompletedInfo = {
+        sessionIdx: activeSessionIdx,
+        exIdx: activeExerciseIdx,
+        setIdx: activeSetIdx
+      };
+      saveCurrentUser();
+
+      // Check if whole session is now complete
+      if (isSessionCompleted(s)) {
+        showToast(`🎉 مبروك! أنهيت الجلسة ${s.id} بالكامل وتحولت للأخضر!`);
+        navHistory = ["page-home", "page-session"];
+        navigateTo("page-session", false);
+        return;
+      }
+
+      // Otherwise exit automatically to Rest Page!
+      navHistory = ["page-home", "page-session"];
+      navigateTo("page-rest", true);
+    }
+
+    function undoCurrentSet() {
+      const s = currentUserData.sessions[activeSessionIdx];
+      const ex = EXERCISES[activeExerciseIdx];
+      s.progress[ex.id][activeSetIdx] = false;
+      saveCurrentUser();
+      renderExercisePage();
+      showToast("تم إلغاء إنهاء هذه المجموعة");
+    }
+
+    /* ==================== REST PAGE & AUTO TRANSITION ==================== */
+    function getNextStepTarget() {
+      const s = currentUserData.sessions[activeSessionIdx];
+      const ex = EXERCISES[activeExerciseIdx];
+      const setsArr = s.progress[ex.id];
+
+      // 1. Check next uncompleted set in current exercise
+      for (let i = activeSetIdx + 1; i < setsArr.length; i++) {
+        if (!setsArr[i]) {
+          return { exIdx: activeExerciseIdx, setIdx: i, isNewExercise: false };
+        }
+      }
+      const anyRemainingInCurrent = setsArr.findIndex((v) => !v);
+      if (anyRemainingInCurrent !== -1) {
+        return { exIdx: activeExerciseIdx, setIdx: anyRemainingInCurrent, isNewExercise: false };
+      }
+
+      // 2. Check next exercise in session
+      for (let eIdx = activeExerciseIdx + 1; eIdx < EXERCISES.length; eIdx++) {
+        const nextEx = EXERCISES[eIdx];
+        const nextSet = s.progress[nextEx.id].findIndex((v) => !v);
+        if (nextSet !== -1) {
+          return { exIdx: eIdx, setIdx: nextSet, isNewExercise: true };
+        }
+      }
+
+      // 3. Wrap around to any earlier uncompleted exercise
+      for (let eIdx = 0; eIdx < EXERCISES.length; eIdx++) {
+        const nextEx = EXERCISES[eIdx];
+        const nextSet = s.progress[nextEx.id].findIndex((v) => !v);
+        if (nextSet !== -1) {
+          return { exIdx: eIdx, setIdx: nextSet, isNewExercise: true };
+        }
+      }
+
+      return null;
+    }
+
+    function renderRestPage() {
+      stopAllTimers();
+      const s = currentUserData.sessions[activeSessionIdx];
+      const completedEx = EXERCISES[activeExerciseIdx];
+
+      document.getElementById("rest-completed-msg").textContent =
+        `✓ تم إكمال المجموعة ${activeSetIdx + 1} من (${completedEx.shortName}) بنجاح!`;
+
+      const nextTarget = getNextStepTarget();
+      const nextInfoEl = document.getElementById("rest-next-info");
+
+      if (!nextTarget) {
+        nextInfoEl.textContent = "أنهيت جميع تمارين الجلسة!";
+      } else if (nextTarget.isNewExercise) {
+        const nextExObj = EXERCISES[nextTarget.exIdx];
+        nextInfoEl.textContent = `الخطوة التالية: الانتقال إلى التمرين التالي ← ${nextExObj.name} (المجموعة ${nextTarget.setIdx + 1})`;
+      } else {
+        nextInfoEl.textContent = `الخطوة التالية: المجموعة ${nextTarget.setIdx + 1} من ${s.sets} لنفس التمرين (${completedEx.shortName})`;
+      }
+
+      restRemaining = s.restSec;
+      document.getElementById("rest-digits").textContent = formatMMSS(restRemaining);
+
+      restInterval = setInterval(() => {
+        restRemaining--;
+        if (restRemaining > 0) {
+          document.getElementById("rest-digits").textContent = formatMMSS(restRemaining);
+          if (restRemaining <= 3) playBeep(550, 0.1);
+        } else {
+          stopAllTimers();
+          playBeep(820, 0.22);
+          proceedFromRest();
+        }
+      }, 1000);
+    }
+
+    function proceedFromRest() {
+      stopAllTimers();
+      const nextTarget = getNextStepTarget();
+      if (!nextTarget) {
+        navigateTo("page-session", false);
+        return;
+      }
+      activeExerciseIdx = nextTarget.exIdx;
+      activeSetIdx = nextTarget.setIdx;
+      navHistory = ["page-home", "page-session"];
+      navigateTo("page-exercise", true);
+    }
+
+    function undoLastCompletedFromRest() {
+      stopAllTimers();
+      if (lastCompletedInfo) {
+        const { sessionIdx, exIdx, setIdx } = lastCompletedInfo;
+        const s = currentUserData.sessions[sessionIdx];
+        const ex = EXERCISES[exIdx];
+        s.progress[ex.id][setIdx] = false;
+        saveCurrentUser();
+        activeSessionIdx = sessionIdx;
+        activeExerciseIdx = exIdx;
+        activeSetIdx = setIdx;
+        showToast("تم إلغاء الإنهاء والعودة للتمرين");
+        navHistory = ["page-home", "page-session"];
+        navigateTo("page-exercise", true);
+      } else {
+        goBack();
+      }
+    }
+
+    /* ==================== NOTIFICATIONS PAGE ==================== */
+    function renderNotificationsPage() {
+      if (!currentUserData) return;
+      const cfg = currentUserData.notifications || { enabled: true, time: "18:00" };
+      document.getElementById("notif-enabled").checked = !!cfg.enabled;
+      document.getElementById("notif-time").value = cfg.time || "18:00";
+
+      const perm = ("Notification" in window) ? Notification.permission : "unsupported";
+      const statusBox = document.getElementById("notif-status-box");
+      if (perm === "granted") {
+        statusBox.textContent = "✅ إشعارات المتصفح/الهاتف مفعّلة ومسموح بها.";
+      } else if (perm === "denied") {
+        statusBox.textContent = "⚠️ الإشعارات محظورة من إعدادات المتصفح؛ سيعمل التذكير الصوتي وداخل التطبيق.";
+      } else {
+        statusBox.textContent = "ℹ️ اضغط على (السماح بإشعارات الهاتف) لتلقي تنبيهات نظام التشغيل.";
+      }
+    }
+
+    function saveNotificationSettings() {
+      if (!currentUserData) return;
+      const enabled = document.getElementById("notif-enabled").checked;
+      const time = document.getElementById("notif-time").value || "18:00";
+      currentUserData.notifications = {
+        ...currentUserData.notifications,
+        enabled,
+        time
+      };
+      saveCurrentUser();
+      showToast(`تم حفظ التذكير اليومي الساعة ${time}`);
+    }
+
+    function requestBrowserNotification() {
+      if (!("Notification" in window)) {
+        showToast("متصفحك لا يدعم إشعارات النظام، سيعمل التنبيه داخل التطبيق.");
+        return;
+      }
+      try {
+        Promise.resolve(Notification.requestPermission())
+          .then(() => renderNotificationsPage())
+          .catch(() => showToast("تعذّر طلب إذن الإشعارات هنا، سيعمل التنبيه داخل التطبيق."));
+      } catch (e) {
+        showToast("تعذّر طلب إذن الإشعارات هنا، سيعمل التنبيه داخل التطبيق.");
+      }
+    }
+
+    function triggerTestNotification() {
+      playSuccessChime();
+      const msg = "🔔 IsoForce: حان موعد جلستك الأيزومترية! ثبات 15–60 ثانية لبناء القوة.";
+      showToast(msg);
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification("IsoForce — مدرب القوة الأيزومترية", { body: msg });
+        } catch (e) {}
+      }
+    }
+
+    // Background reminder check every 30 seconds while open
+    setInterval(() => {
+      if (!currentUserData || !currentUserData.notifications || !currentUserData.notifications.enabled) return;
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const todayISO = getTodayISO();
+
+      if (
+        hhmm === currentUserData.notifications.time &&
+        currentUserData.notifications.lastNotifiedDate !== todayISO
+      ) {
+        const todaySession = currentUserData.sessions.find((s) => s.date === todayISO && !isSessionCompleted(s));
+        if (todaySession) {
+          currentUserData.notifications.lastNotifiedDate = todayISO;
+          saveCurrentUser();
+          triggerTestNotification();
+        }
+      }
+    }, 30000);
+
+    /* ==================== INITIALIZE APP ==================== */
+    (function initApp() {
+      let savedEmail = null;
+      try {
+        savedEmail = localStorage.getItem(STORAGE_CURRENT_KEY);
+      } catch (e) {}
+
+      const db = getUsersDB();
+      if (savedEmail && db[savedEmail]) {
+        setLoggedInUser(savedEmail);
+      } else {
+        navigateTo("page-auth", false);
+      }
+    })();
+  </script>
+</body>
+</html>
