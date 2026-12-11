@@ -2,34 +2,114 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IsoForce — مدرب القوة الأيزومترية | خطة 4 أسابيع</title>
-  <meta name="claude:search" content="IsoForce is an Arabic, right-to-left training app for isometric strength exercises. It offers a 4-week plan of 12 sessions with an interactive calendar, an automatic hold timer and reminder settings. Dark blue mobile-first design. Similar to a home workout planner or fitness timer app." />
-  <meta name="description" content="IsoForce مدرب القوة الأيزومترية: خطة تدريبية متدرجة لمدة 4 أسابيع (12 جلسة) لتقوية العضلات والأوتار وخفض ضغط الدم عبر تمارين الثبات، مع تقويم تفاعلي ومؤقت تلقائي وإشعارات تذكيرية." />
-  <meta name="keywords" content="تمارين أيزومترية, IsoForce, مدرب القوة الأيزومترية, تمارين الثبات, جدول تمارين منزلي, لياقة بدنية" />
-  <meta property="og:title" content="IsoForce — مدرب القوة الأيزومترية" />
-  <meta property="og:description" content="خطة 4 أسابيع للتمارين الأيزومترية مع مؤقت ذكي وتقويم تفاعلي وصور توضيحية للوضعيات." />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IsoForce — مدرب القوة الأيزومترية والمقاييس البدنية</title>
+  <meta name="description" content="IsoForce مدرب القوة الأيزومترية: خطة تدريبية متدرجة لمدة 4 أسابيع (12 جلسة) مع تقويم تفاعلي، مؤقت دائري ذكي، متابعة المقاييس البدنية، الأسئلة اليومية، والنظام الغذائي المناسب." />
+  <meta name="theme-color" content="#f1f5f9" id="meta-theme-color" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
+    /* ==================== DAY MODE (DEFAULT) & NIGHT MODE VARIABLES ==================== */
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #334155;
+      --bg: #f1f5f9;
+      --bg-gradient: radial-gradient(circle at 50% -10%, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.06) 45%, #f1f5f9 80%);
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-inset: #f1f5f9;
+      --topbar-bg: rgba(255, 255, 255, 0.9);
+      --bottomnav-bg: rgba(255, 255, 255, 0.95);
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.45);
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --primary: #0284c7;
+      --primary-2: #0369a1;
+      --indigo: #4f46e5;
+      --green: #059669;
+      --green-light: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-border: rgba(5, 150, 105, 0.45);
+      --amber: #d97706;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --danger: #dc2626;
+      --danger-bg: rgba(239, 68, 68, 0.1);
+      --ring-track: rgba(15, 23, 42, 0.1);
+      --shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
+      --glow-primary: 0 8px 22px -4px rgba(2, 132, 199, 0.32);
+      --glow-green: 0 8px 22px -4px rgba(5, 150, 105, 0.32);
+
+      --badge-blue-bg: rgba(2, 132, 199, 0.12);
+      --badge-blue-text: #0369a1;
+      --badge-indigo-bg: rgba(79, 70, 229, 0.12);
+      --badge-indigo-text: #4338ca;
+      --badge-green-bg: #059669;
+      --badge-green-text: #ffffff;
+      --badge-amber-bg: rgba(217, 119, 6, 0.15);
+      --badge-amber-text: #b45309;
+      --badge-red-bg: rgba(220, 38, 38, 0.13);
+      --badge-red-text: #b91c1c;
+
+      --alert-info-bg: rgba(2, 132, 199, 0.1);
+      --alert-info-border: rgba(2, 132, 199, 0.35);
+      --alert-info-text: #0369a1;
+      --alert-danger-bg: rgba(220, 38, 38, 0.1);
+      --alert-danger-border: rgba(220, 38, 38, 0.35);
+      --alert-danger-text: #b91c1c;
+
+      --radius: 20px;
+      --radius-sm: 14px;
+    }
+
+    body.dark-theme {
+      --bg: #060913;
+      --bg-gradient: radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.08) 40%, #060913 78%);
+      --surface: rgba(15, 23, 42, 0.8);
+      --surface-solid: #0f172a;
+      --surface-2: rgba(30, 41, 59, 0.85);
+      --surface-inset: rgba(6, 9, 19, 0.72);
+      --topbar-bg: rgba(6, 9, 19, 0.85);
+      --bottomnav-bg: rgba(8, 12, 24, 0.93);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.45);
       --text: #f8fafc;
+      --text-secondary: #e2e8f0;
       --text-muted: #94a3b8;
       --primary: #38bdf8;
-      --primary-dark: #0284c7;
+      --primary-2: #0ea5e9;
+      --indigo: #818cf8;
       --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.14);
-      --green-border: rgba(16, 185, 129, 0.55);
+      --green-light: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.15);
+      --green-border: rgba(16, 185, 129, 0.5);
       --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-bg: rgba(245, 158, 11, 0.15);
       --danger: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.14);
-      --radius: 16px;
-      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --ring-track: rgba(148, 163, 184, 0.15);
+      --shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.6);
+      --glow-primary: 0 8px 25px -4px rgba(56, 189, 248, 0.4);
+      --glow-green: 0 8px 25px -4px rgba(16, 185, 129, 0.4);
+
+      --badge-blue-bg: rgba(56, 189, 248, 0.18);
+      --badge-blue-text: #7dd3fc;
+      --badge-indigo-bg: rgba(129, 140, 248, 0.2);
+      --badge-indigo-text: #c7d2fe;
+      --badge-green-bg: #10b981;
+      --badge-green-text: #022c22;
+      --badge-amber-bg: rgba(245, 158, 11, 0.2);
+      --badge-amber-text: #fcd34d;
+      --badge-red-bg: rgba(239, 68, 68, 0.22);
+      --badge-red-text: #fca5a5;
+
+      --alert-info-bg: rgba(56, 189, 248, 0.12);
+      --alert-info-border: rgba(56, 189, 248, 0.38);
+      --alert-info-text: #bae6fd;
+      --alert-danger-bg: rgba(239, 68, 68, 0.15);
+      --alert-danger-border: rgba(239, 68, 68, 0.45);
+      --alert-danger-text: #fecaca;
     }
 
     * {
@@ -40,92 +120,184 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      font-family: "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
       background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .app-container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 16px 16px 48px;
+      padding: 14px 16px 108px;
       min-height: 100vh;
+      position: relative;
     }
 
+    body.auth-mode .app-container {
+      padding-bottom: 36px;
+    }
+
+    /* Page Transitions */
     .page {
       display: none;
-      animation: fadeIn 0.22s ease-out;
+      animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .page.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    /* Top Navigation Bar */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(14, 165, 233, 0); }
+    }
+
+    /* Sticky Glass Topbar */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0 18px;
+      gap: 8px;
+      padding: 12px 14px;
+      margin: -14px -16px 18px;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
     }
 
     .topbar-title {
-      font-size: 1.15rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--text);
       display: flex;
       align-items: center;
       gap: 8px;
+      text-align: center;
     }
 
     .brand-badge {
-      background: linear-gradient(135deg, var(--primary), #6366f1);
-      color: #0b1120;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      color: #ffffff;
       font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      letter-spacing: 0.5px;
+      padding: 2px 10px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      letter-spacing: 0.6px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
     }
 
+    .theme-toggle-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       border: none;
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
       padding: 12px 18px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+      position: relative;
+      overflow: hidden;
     }
 
-    .btn:active {
-      transform: scale(0.97);
+    .btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.5);
+      box-shadow: none !important;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #082f49;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: var(--glow-primary);
     }
 
-    .btn-green {
-      background: var(--green);
-      color: #022c22;
+    .btn-accent {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: var(--glow-green);
+    }
+
+    .btn-start-today {
+      background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+      color: #ffffff;
+      font-weight: 800;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px -4px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn-workout-cta {
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #059669, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 10px 28px -5px rgba(5, 150, 105, 0.4);
+      animation: pulseGlow 2.4s infinite;
+    }
+
+    .btn-workout-cta:disabled {
+      background: var(--surface-inset);
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      animation: none;
     }
 
     .btn-outline {
@@ -134,67 +306,106 @@
       border: 1px solid var(--border);
     }
 
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
     .btn-undo {
-      background: rgba(245, 158, 11, 0.15);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: var(--amber-bg);
+      color: var(--badge-amber-text);
+      border: 1px solid rgba(217, 119, 6, 0.4);
       padding: 7px 12px;
       font-size: 0.82rem;
       border-radius: 10px;
     }
 
     .btn-danger-ghost {
-      background: transparent;
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 8px 12px;
-      font-size: 0.84rem;
+      background: var(--danger-bg);
+      color: var(--badge-red-text);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      padding: 8px 13px;
+      font-size: 0.85rem;
     }
 
     .btn-back {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 11px;
-      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
       font-weight: 700;
+    }
+
+    .btn-back:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .btn-block {
       width: 100%;
     }
 
+    /* Glass Cards */
     .card {
       background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+    }
+
+    .card.interactive:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
     }
 
     .card.completed {
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), rgba(17, 24, 39, 0.96));
+      background: linear-gradient(165deg, var(--green-bg), var(--surface));
       border-color: var(--green-border);
     }
 
     .muted {
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     /* Auth Page */
     .auth-hero {
       text-align: center;
-      padding: 24px 12px 18px;
+      padding: 20px 10px 18px;
+    }
+
+    .auth-logo-orb {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.2));
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      box-shadow: var(--glow-primary);
     }
 
     .auth-hero h1 {
-      font-size: 1.75rem;
+      font-size: 1.8rem;
       font-weight: 900;
-      margin: 10px 0 6px;
-      background: linear-gradient(90deg, #38bdf8, #34d399);
+      margin: 8px 0 6px;
+      background: linear-gradient(90deg, #0284c7, #4f46e5, #059669);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.dark-theme .auth-hero h1 {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -202,28 +413,35 @@
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--bg);
-      padding: 6px;
-      border-radius: 12px;
+      gap: 6px;
+      background: var(--surface-inset);
+      padding: 5px;
+      border-radius: 14px;
       margin-bottom: 18px;
       border: 1px solid var(--border);
     }
 
+    .tabs-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
     .tab-btn {
-      padding: 10px;
+      padding: 10px 6px;
       border: none;
-      border-radius: 9px;
+      border-radius: 10px;
       background: transparent;
       color: var(--text-muted);
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 0.84rem;
       font-family: inherit;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .tab-btn.active {
-      background: var(--surface-2);
+      background: var(--surface-solid);
       color: var(--primary);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
     }
 
     .form-group {
@@ -232,76 +450,73 @@
 
     .form-group label {
       display: block;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 800;
       margin-bottom: 6px;
-      color: #cbd5e1;
+      color: var(--text-secondary);
     }
 
     .form-control {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 11px;
+      padding: 11px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-inset);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-family: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .form-control:focus {
       outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
     }
 
     .alert-box {
       padding: 12px 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       font-size: 0.88rem;
       margin-bottom: 14px;
       display: none;
     }
 
-    .alert-box.show {
-      display: block;
-    }
-
-    .alert-danger {
-      background: var(--danger-bg);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-    }
-
-    .alert-info {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #bae6fd;
-    }
-
-    .alert-green {
-      background: var(--green-bg);
-      border: 1px solid var(--green-border);
-      color: #a7f3d0;
-    }
+    .alert-box.show { display: block; }
+    .alert-danger { background: var(--alert-danger-bg); border: 1px solid var(--alert-danger-border); color: var(--alert-danger-text); }
+    .alert-info { background: var(--alert-info-bg); border: 1px solid var(--alert-info-border); color: var(--alert-info-text); }
+    .alert-green { background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); }
 
     /* Progress Bar */
     .progress-wrap {
-      background: var(--bg);
-      height: 12px;
+      background: var(--surface-inset);
+      height: 11px;
       border-radius: 999px;
       overflow: hidden;
       border: 1px solid var(--border);
-      margin: 10px 0;
+      margin: 10px 0 4px;
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--green));
+      background: linear-gradient(90deg, #0284c7, #6366f1, #10b981);
       width: 0%;
-      transition: width 0.35s ease;
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Calendar */
+    .cal-top-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
     .cal-header {
       display: flex;
       align-items: center;
@@ -317,27 +532,38 @@
     }
 
     .cal-dow {
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 800;
       color: var(--text-muted);
       padding-bottom: 6px;
     }
 
     .cal-day {
-      aspect-ratio: 1 / 1.08;
-      border-radius: 11px;
+      aspect-ratio: 1 / 1.12;
+      border-radius: 13px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-inset);
       color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 800;
+      font-family: inherit;
       cursor: pointer;
       position: relative;
       padding: 2px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .cal-day:hover:not(.empty) {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .cal-day:active:not(.empty) {
+      transform: scale(0.93);
     }
 
     .cal-day.empty {
@@ -347,29 +573,33 @@
     }
 
     .cal-day.today {
-      border-color: var(--primary);
-      box-shadow: inset 0 0 0 1px var(--primary);
+      border: 2px solid var(--indigo);
+      box-shadow: 0 0 10px rgba(79, 70, 229, 0.25);
     }
 
     .cal-day.scheduled {
-      background: rgba(56, 189, 248, 0.16);
+      background: linear-gradient(160deg, rgba(2, 132, 199, 0.16), rgba(99, 102, 241, 0.12));
       border-color: var(--primary);
+      color: var(--primary-2);
+    }
+
+    body.dark-theme .cal-day.scheduled {
       color: #e0f2fe;
     }
 
     .cal-day.done {
-      background: var(--green);
+      background: linear-gradient(145deg, #10b981, #059669);
       border-color: #34d399;
-      color: #022c22;
+      color: #ffffff;
     }
 
     .cal-day.rest {
-      background: rgba(30, 41, 59, 0.45);
-      color: #64748b;
+      background: var(--surface-2);
+      color: var(--text-muted);
     }
 
     .cal-tag {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 800;
       margin-top: 2px;
       line-height: 1;
@@ -379,7 +609,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       margin-top: 12px;
       padding-top: 10px;
@@ -395,27 +625,28 @@
     .dot {
       width: 10px;
       height: 10px;
-      border-radius: 3px;
+      border-radius: 4px;
       display: inline-block;
     }
 
-    /* Session & Exercise Lists */
+    /* Session & Exercise Rows */
     .session-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 14px;
-      border-radius: 13px;
-      background: var(--bg);
+      border-radius: 15px;
+      background: var(--surface-inset);
       border: 1px solid var(--border);
       margin-bottom: 10px;
       cursor: pointer;
-      transition: border-color 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
     .session-row:hover {
       border-color: var(--primary);
+      transform: translateX(-3px);
     }
 
     .session-row.done {
@@ -424,22 +655,20 @@
     }
 
     .badge {
-      display: inline-block;
-      padding: 3px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
     }
 
-    .badge-blue {
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
-    }
-
-    .badge-green {
-      background: var(--green);
-      color: #022c22;
-    }
+    .badge-blue { background: var(--badge-blue-bg); color: var(--badge-blue-text); }
+    .badge-indigo { background: var(--badge-indigo-bg); color: var(--badge-indigo-text); }
+    .badge-green { background: var(--badge-green-bg); color: var(--badge-green-text); }
+    .badge-amber { background: var(--badge-amber-bg); color: var(--badge-amber-text); }
+    .badge-red { background: var(--badge-red-bg); color: var(--badge-red-text); }
 
     .set-pills {
       display: flex;
@@ -450,33 +679,34 @@
 
     .set-pill {
       padding: 5px 11px;
-      border-radius: 8px;
-      font-size: 0.8rem;
+      border-radius: 9px;
+      font-size: 0.78rem;
       font-weight: 700;
-      background: var(--bg);
+      background: var(--surface-inset);
       border: 1px solid var(--border);
       color: var(--text-muted);
     }
 
     .set-pill.done {
       background: var(--green);
-      border-color: #34d399;
-      color: #022c22;
+      border-color: var(--green-light);
+      color: #ffffff;
     }
 
-    /* Single Static High-Contrast Illustration Box */
+    /* Posture Illustration */
     .pose-box {
       background: #ffffff;
-      border: 2px solid #cbd5e1;
-      border-radius: 14px;
+      border: 2px solid var(--border);
+      border-radius: 16px;
       padding: 12px;
       margin: 14px 0;
       text-align: center;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
     }
 
     .pose-box svg {
       width: 100%;
-      max-width: 340px;
+      max-width: 330px;
       height: auto;
       display: block;
       margin: 0 auto;
@@ -484,90 +714,429 @@
 
     .pose-caption {
       color: #0f172a;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       margin-top: 6px;
       background: #f1f5f9;
-      padding: 5px 10px;
-      border-radius: 8px;
+      padding: 5px 12px;
+      border-radius: 9px;
       display: inline-block;
     }
 
-    /* Timer Display */
+    /* Circular SVG Timer */
     .timer-panel {
-      background: var(--bg);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 16px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 14px;
       text-align: center;
       margin: 14px 0;
+      transition: border-color 0.3s ease;
     }
 
-    .timer-panel.prep {
-      border-color: var(--amber);
+    .timer-panel.prep { border-color: rgba(217, 119, 6, 0.55); }
+    .timer-panel.work { border-color: rgba(2, 132, 199, 0.65); }
+    .timer-panel.rest { border-color: rgba(5, 150, 105, 0.65); }
+
+    .ring-wrap {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      margin: 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .timer-panel.work {
-      border-color: var(--primary);
+    .ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
     }
 
-    .timer-panel.rest {
-      border-color: var(--green);
+    .ring-bg {
+      fill: none;
+      stroke: var(--ring-track);
+      stroke-width: 10;
     }
 
-    .timer-phase {
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-bottom: 4px;
+    .ring-progress {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 502.65;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.35s linear, stroke 0.3s ease;
+    }
+
+    .timer-panel.prep .ring-progress { stroke: var(--amber); }
+    .timer-panel.work .ring-progress { stroke: var(--primary); }
+    .timer-panel.rest .ring-progress { stroke: var(--green); }
+
+    .timer-center-text {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .timer-digits {
-      font-size: 4rem;
+      font-size: 2.85rem;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-      margin: 6px 0;
+      line-height: 1.05;
+      letter-spacing: 1px;
+      color: var(--text);
+    }
+
+    .timer-phase {
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-bottom: 4px;
     }
 
     .safety-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 12px;
+      gap: 8px;
+      margin-top: 14px;
       text-align: center;
     }
 
     .safety-item {
-      background: var(--surface-2);
+      background: var(--surface-inset);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 8px 6px;
       font-size: 0.76rem;
       font-weight: 700;
-      color: #e2e8f0;
+      color: var(--text-secondary);
     }
 
-    /* Toast Notification */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 1000; }
+    /* Physical Metrics & Nutrition Grid */
+    .vitals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .vital-kpi {
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .vital-kpi-val {
+      font-size: 1.4rem;
+      font-weight: 900;
+      margin: 4px 0;
+      color: var(--text);
+    }
+
+    .chart-box {
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .chart-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chart-tab {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chart-tab.active {
+      background: var(--badge-blue-bg);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Diet & Daily Questions Styling */
+    .macro-bar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 440px) {
+      .macro-bar-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .macro-pill {
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .macro-pill strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 2px 0;
+    }
+
+    .meal-card {
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .meal-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .choice-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-chip {
+      flex: 1;
+      min-width: 90px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-inset);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .choice-chip.selected {
+      background: var(--badge-blue-bg);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Profile & Achievements */
+    .profile-header-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      color: #ffffff;
+      font-size: 1.7rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--glow-primary);
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 420px) {
+      .achievements-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ach-card {
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      opacity: 0.62;
+      transition: all 0.25s ease;
+    }
+
+    .ach-card.unlocked {
+      opacity: 1;
+      background: linear-gradient(155deg, var(--badge-blue-bg), var(--green-bg));
+      border-color: var(--green-border);
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.25);
+    }
+
+    .ach-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .ach-card.unlocked .ach-icon {
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      color: #ffffff;
+      border: none;
+    }
+
+    /* Fixed Bottom Navigation Bar (3 Items) — Balanced Active Indicator */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: var(--bottomnav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    body.auth-mode .bottom-nav {
+      display: none;
+    }
+
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 6px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2.2;
+      transition: transform 0.2s ease;
+    }
+
+    /* Active State: ONLY the currently selected tab lights up in blue */
+    .nav-item.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 6px 18px -4px rgba(2, 132, 199, 0.52);
+      font-weight: 800;
+    }
+
+    .nav-item.active svg {
+      transform: translateY(-1px) scale(1.06);
+    }
+
+    .nav-item:not(.active):hover {
+      color: var(--primary);
+      background: var(--surface-inset);
+    }
+
+    .nav-item:active {
+      transform: scale(0.94);
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1200;
+    }
+
     .modal-backdrop.show { display: flex; }
-    .modal-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; max-width: 420px; width: 100%; box-shadow: var(--shadow); }
-    .modal-box p { margin-bottom: 16px; line-height: 1.8; }
+
+    .modal-box {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 22px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      animation: pageEnter 0.2s ease;
+    }
+
+    .modal-box p { margin-bottom: 16px; line-height: 1.75; }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-start; }
+
     .toast {
       position: fixed;
-      bottom: 20px;
+      top: 18px;
       left: 50%;
-      transform: translateX(-50%) translateY(120%);
-      background: #0f172a;
-      color: #f8fafc;
+      transform: translateX(-50%) translateY(-150%);
+      background: var(--surface-solid);
+      color: var(--text);
       border: 1px solid var(--primary);
       padding: 12px 18px;
-      border-radius: 12px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
-      font-size: 0.9rem;
-      font-weight: 700;
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+      font-size: 0.88rem;
+      font-weight: 800;
       z-index: 9999;
-      transition: transform 0.25s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       max-width: 92vw;
       text-align: center;
     }
@@ -577,15 +1146,20 @@
     }
   </style>
 </head>
-<body>
+<body class="auth-mode">
   <div class="app-container">
 
-    <!-- ==================== PAGE 1: AUTH / ACCOUNT ==================== -->
+    <!-- ==================== PAGE 1: AUTH / LOGIN ==================== -->
     <section id="page-auth" class="page active">
+      <div style="display: flex; justify-content: flex-end; margin-bottom: 4px;">
+        <button type="button" class="theme-toggle-btn" data-theme-btn onclick="toggleTheme()">🌙 الوضع الليلي</button>
+      </div>
+
       <div class="auth-hero">
+        <div class="auth-logo-orb">⚡</div>
         <span class="brand-badge">ISOFORCE</span>
         <h1>مدرب القوة الأيزومترية</h1>
-        <p class="muted">خطة 4 أسابيع (12 جلسة) لبناء القوة وتقوية الأوتار وخفض ضغط الدم عبر تمارين الثبات</p>
+        <p class="muted">نظام متكامل لتمارين الثبات (4 أسابيع)، المقاييس البدنية، وضبط النظام الغذائي اليومي</p>
       </div>
 
       <div class="card">
@@ -599,7 +1173,7 @@
         <form id="auth-form" onsubmit="handleAuthSubmit(event)">
           <div class="form-group" id="group-name">
             <label for="auth-name">الاسم الكامل</label>
-            <input type="text" id="auth-name" class="form-control" placeholder="مثال: أحمد محمد" />
+            <input type="text" id="auth-name" class="form-control" placeholder="مثال: عبدالواحد" />
           </div>
 
           <div class="form-group">
@@ -612,36 +1186,34 @@
             <input type="password" id="auth-pass" class="form-control" placeholder="••••••" required />
           </div>
 
-          <button type="submit" class="btn btn-primary btn-block" id="auth-submit-btn">إنشاء الحساب وبدء الخطة</button>
+          <button type="submit" class="btn btn-primary btn-block" id="auth-submit-btn">إنشاء الحساب والدخول للتطبيق</button>
         </form>
 
         <div style="margin-top: 14px; text-align: center;">
-          <button type="button" class="btn btn-outline btn-block" onclick="loginDemoAccount()">دخول سريع بحساب تجريبي محفوظ</button>
+          <button type="button" class="btn btn-outline btn-block" onclick="loginDemoAccount()">🚀 دخول سريع بحساب تجريبي</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 2: HOME & CALENDAR ==================== -->
+    <!-- ==================== PAGE 2: MAIN HOME & CALENDAR ==================== -->
     <section id="page-home" class="page">
       <div class="topbar">
         <div class="topbar-title">
           <span class="brand-badge">IsoForce</span>
-          <span id="user-greeting">مرحباً</span>
+          <span id="user-greeting">أهلاً</span>
         </div>
-        <div style="display: flex; gap: 8px;">
-          <button type="button" class="btn btn-outline" style="padding: 8px 12px; font-size: 0.85rem;" onclick="navigateTo('page-notifications')">🔔 التذكير</button>
-          <button type="button" class="btn btn-danger-ghost" onclick="logoutUser()">خروج</button>
+        <div style="display: flex; gap: 6px; align-items: center;">
+          <button type="button" class="theme-toggle-btn" data-theme-btn onclick="toggleTheme()">🌙 ليلي</button>
+          <button type="button" class="btn btn-outline" style="padding: 7px 10px; font-size: 0.82rem;" onclick="navigateTo('page-notifications')">🔔</button>
         </div>
       </div>
 
-      <div id="home-reminder-banner" class="alert-box alert-info"></div>
-
-      <!-- Progress Summary -->
+      <!-- Progress Overview -->
       <div class="card">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
           <div>
-            <div style="font-weight: 800; font-size: 1.05rem;">تقدمك في خطة الـ 4 أسابيع</div>
-            <div class="muted" id="progress-subtitle">0 من 12 جلسة مكتملة</div>
+            <div style="font-weight: 800; font-size: 1rem;">📊 تقدم خطة الـ 4 أسابيع</div>
+            <div class="muted" id="progress-subtitle" style="font-size: 0.82rem;">لم يتم اختيار جدول بعد</div>
           </div>
           <span class="badge badge-blue" id="progress-percent">0%</span>
         </div>
@@ -650,51 +1222,101 @@
         </div>
       </div>
 
-      <!-- Interactive Calendar -->
+      <!-- Interactive Calendar with "ابدأ من اليوم" ABOVE and "ابدأ تمرين اليوم" BELOW -->
       <div class="card">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+        <div class="cal-top-action">
           <div>
-            <h2 style="font-size: 1.05rem; font-weight: 800;">📅 التقويم التفاعلي للخطة</h2>
-            <p class="muted" style="font-size: 0.82rem;">اضغط على أي يوم في التقويم لتحديده كيوم البدء، أو اضغط على يوم جلسة لفتحها</p>
+            <h2 style="font-size: 1.05rem; font-weight: 900;">📅 التقويم التفاعلي</h2>
+            <p class="muted" style="font-size: 0.78rem;">اضغط على أي يوم لعرض أنشطته أو تحديده كبداية</p>
           </div>
-          <button type="button" class="btn btn-primary" style="padding: 8px 12px; font-size: 0.82rem;" onclick="setPlanStartDate(getTodayISO())">ابدأ من اليوم تلقائياً</button>
+          <button type="button" class="btn btn-start-today" onclick="startFromToday()">🚀 ابدأ من اليوم</button>
         </div>
 
         <div class="cal-header">
-          <button type="button" class="btn btn-outline" style="padding: 6px 12px;" onclick="changeCalMonth(-1)">‹ السابق</button>
+          <button type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.84rem;" onclick="changeCalMonth(-1)">‹ السابق</button>
           <strong id="cal-month-label" style="font-size: 1rem;"></strong>
-          <button type="button" class="btn btn-outline" style="padding: 6px 12px;" onclick="changeCalMonth(1)">التالي ›</button>
+          <button type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.84rem;" onclick="changeCalMonth(1)">التالي ›</button>
         </div>
 
         <div class="cal-grid" id="cal-grid"></div>
 
         <div class="legend">
-          <span><i class="dot" style="background: rgba(56,189,248,0.45); border: 1px solid #38bdf8;"></i> يوم تمرين مجدول</span>
-          <span><i class="dot" style="background: #10b981;"></i> جلسة مكتملة (أخضر)</span>
-          <span><i class="dot" style="background: #1e293b;"></i> يوم راحة واستشفاء</span>
+          <span><i class="dot" style="background: rgba(2,132,199,0.55); border: 1px solid #0284c7;"></i> يوم تمرين</span>
+          <span><i class="dot" style="background: #10b981;"></i> مكتمل</span>
+          <span><i class="dot" style="background: #94a3b8;"></i> راحة</span>
+        </div>
+
+        <!-- Primary Action Button BELOW Calendar: Active only after choosing a schedule -->
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
+          <button type="button" class="btn btn-workout-cta" id="btn-start-today-workout" disabled onclick="handleStartTodayWorkout()">
+            🔒 ابدأ تمرين اليوم
+          </button>
+          <p class="muted" id="cta-helper-text" style="text-align: center; font-size: 0.78rem; margin-top: 6px;">
+            اختر يوم البدء من التقويم أو اضغط (ابدأ من اليوم) بالأعلى لتفعيل الزر
+          </p>
         </div>
       </div>
 
-      <!-- 12 Sessions List -->
+      <!-- Quick Navigation Card to Full 12-Session Plan -->
+      <div class="card interactive" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between;" onclick="navigateTo('page-all-sessions')">
+        <div>
+          <strong style="font-size: 0.98rem;">📋 استعراض جميع الجلسات (12 جلسة)</strong>
+          <p class="muted" style="font-size: 0.8rem;">عرض الأسابيع الأربعة بالتفصيل والتنقل بين الجلسات</p>
+        </div>
+        <span class="btn btn-outline" style="padding: 7px 12px; font-size: 0.84rem;">عرض ←</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: SELECTED DAY ACTIVITIES ==================== -->
+    <section id="page-day-details" class="page">
+      <div class="topbar">
+        <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
+        <div class="topbar-title" id="day-page-title">أنشطة اليوم</div>
+        <button type="button" class="theme-toggle-btn" data-theme-btn onclick="toggleTheme()">🌙 ليلي</button>
+      </div>
+
+      <div class="card" id="day-hero-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <span class="badge badge-indigo" id="day-date-badge">التاريخ</span>
+            <h2 id="day-heading" style="font-size: 1.2rem; font-weight: 900; margin-top: 6px;">تفاصيل اليوم</h2>
+          </div>
+          <span class="badge badge-blue" id="day-status-badge">الحالة</span>
+        </div>
+        <p class="muted" id="day-description" style="margin-top: 8px;"></p>
+      </div>
+
+      <div id="day-dynamic-content"></div>
+    </section>
+
+    <!-- ==================== PAGE 4: ALL 12 SESSIONS OVERVIEW ==================== -->
+    <section id="page-all-sessions" class="page">
+      <div class="topbar">
+        <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
+        <div class="topbar-title">جدول الـ 12 جلسة</div>
+        <button type="button" class="theme-toggle-btn" data-theme-btn onclick="toggleTheme()">🌙 ليلي</button>
+      </div>
+
       <div class="card">
-        <h2 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 12px;">📋 جدول الجلسات التدريبية (12 جلسة)</h2>
+        <h2 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 4px;">خطة الـ 4 أسابيع المتدرجة</h2>
+        <p class="muted" style="font-size: 0.82rem; margin-bottom: 14px;">اضغط على أي جلسة لفتح تمارينها الستة والبدء فوراً</p>
         <div id="sessions-list"></div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 3: SESSION DETAILS ==================== -->
+    <!-- ==================== PAGE 5: SESSION DETAILS ==================== -->
     <section id="page-session" class="page">
       <div class="topbar">
         <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
         <div class="topbar-title" id="session-top-title">الجلسة التدريبية</div>
-        <div style="width: 68px;"></div>
+        <button type="button" class="theme-toggle-btn" data-theme-btn onclick="toggleTheme()">🌙 ليلي</button>
       </div>
 
       <div class="card" id="session-header-card">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
           <div>
             <span class="badge badge-blue" id="session-week-badge">الأسبوع 1</span>
-            <h2 id="session-title" style="font-size: 1.2rem; margin: 6px 0 4px;">الجلسة 1</h2>
+            <h2 id="session-title" style="font-size: 1.2rem; font-weight: 900; margin: 6px 0 4px;">الجلسة 1</h2>
             <p class="muted" id="session-meta">مدة الثبات: 15 ثانية • 2 مجموعات • راحة 60 ثانية</p>
           </div>
           <div id="session-undo-container"></div>
@@ -704,7 +1326,7 @@
       <div id="exercises-list"></div>
     </section>
 
-    <!-- ==================== PAGE 4: SINGLE EXERCISE & TIMER ==================== -->
+    <!-- ==================== PAGE 6: EXERCISE & CIRCULAR TIMER ==================== -->
     <section id="page-exercise" class="page">
       <div class="topbar">
         <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
@@ -715,63 +1337,73 @@
       <div class="card" id="ex-main-card">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
           <div>
-            <h2 id="ex-title" style="font-size: 1.25rem; font-weight: 900;">ثبات الضغط</h2>
-            <p class="muted" id="ex-muscles">العضلات: الصدر، الكتف الأمامي، الترايسبس</p>
+            <h2 id="ex-title" style="font-size: 1.2rem; font-weight: 900;">ثبات الضغط</h2>
+            <p class="muted" id="ex-muscles" style="font-size: 0.82rem;">العضلات المستهدفة</p>
           </div>
           <span class="badge badge-blue" id="ex-set-badge">المجموعة 1 من 2</span>
         </div>
 
-        <!-- Single Static High-Contrast Illustration on Pure White Background -->
         <div class="pose-box">
           <div id="ex-svg-container"></div>
           <div class="pose-caption" id="ex-pose-caption">الوضعية الصحيحة للثبات</div>
         </div>
 
-        <!-- Finite Countdown Timer -->
+        <!-- Circular Progress Timer -->
         <div class="timer-panel prep" id="timer-panel">
-          <div class="timer-phase" id="timer-phase-label">جاهز للبدء — اضغط ابدأ المؤقت</div>
-          <div class="timer-digits" id="timer-digits">00:15</div>
-          <div class="muted" id="timer-sub-hint">يبدأ المؤقت بـ 5 ثوانٍ للاستعداد واتخاذ الوضعية ثم يعد تنازلياً</div>
+          <div class="timer-phase" id="timer-phase-label">جاهز للبدء</div>
 
-          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px;">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 180 180">
+              <circle class="ring-bg" cx="90" cy="90" r="80" />
+              <circle class="ring-progress" id="ex-ring-circle" cx="90" cy="90" r="80" />
+            </svg>
+            <div class="timer-center-text">
+              <div class="timer-digits" id="timer-digits">00:15</div>
+              <span class="muted" style="font-size: 0.72rem;" id="timer-ring-sub">ثانية</span>
+            </div>
+          </div>
+
+          <div class="muted" id="timer-sub-hint" style="font-size: 0.82rem;">عند الضغط على ابدأ: 5 ثوانٍ للاستعداد ثم العد التنازلي للثبات</div>
+
+          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px;">
             <button type="button" class="btn btn-primary" id="btn-timer-start" onclick="startOrResumeTimer()">▶ ابدأ المؤقت</button>
             <button type="button" class="btn btn-outline" id="btn-timer-pause" onclick="pauseTimer()" style="display:none;">⏸ إيقاف مؤقت</button>
-            <button type="button" class="btn btn-outline" onclick="resetExerciseTimer()">↺ إعادة ضبط</button>
+            <button type="button" class="btn btn-outline" onclick="resetExerciseTimer()">↺ إعادة</button>
           </div>
         </div>
 
         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
-          <button type="button" class="btn btn-green btn-block" id="btn-complete-set-manual" onclick="completeCurrentSet(false)">✓ إنهاء هذه المجموعة يدوياً</button>
+          <button type="button" class="btn btn-accent btn-block" id="btn-complete-set-manual" onclick="completeCurrentSet(false)">✓ إنهاء هذه المجموعة يدوياً</button>
           <button type="button" class="btn btn-undo btn-block" id="btn-undo-current-set" onclick="undoCurrentSet()" style="display:none;">إلغاء إنهاء هذه المجموعة ↺</button>
         </div>
 
         <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
-          <strong style="font-size: 0.92rem; color: var(--primary);">طريقة الأداء الصحيحة:</strong>
-          <p id="ex-instructions" style="font-size: 0.9rem; margin: 6px 0 10px; color: #e2e8f0;"></p>
-          <div class="alert-box alert-info show" style="margin-bottom: 0;" id="ex-beginner"></div>
+          <strong style="font-size: 0.9rem; color: var(--primary);">طريقة الأداء الصحيحة:</strong>
+          <p id="ex-instructions" style="font-size: 0.88rem; margin: 6px 0 10px; color: var(--text-secondary);"></p>
+          <div class="alert-box alert-info show" style="margin-bottom: 0; font-size: 0.82rem;" id="ex-beginner"></div>
         </div>
 
         <div class="safety-strip">
-          <div class="safety-item">🌬️ استمر في الزفير<br><span class="muted" style="font-size:0.7rem;">لا تكتم نفسك</span></div>
-          <div class="safety-item">⚡ جهد 5–6 / 10<br><span class="muted" style="font-size:0.7rem;">مجهود متوسط</span></div>
-          <div class="safety-item">🛑 ألم المفصل<br><span class="muted" style="font-size:0.7rem;">توقف فوراً</span></div>
+          <div class="safety-item">🌬️ استمر في الزفير<br><span class="muted" style="font-size:0.68rem;">لا تكتم نفسك</span></div>
+          <div class="safety-item">⚡ جهد 5–6 / 10<br><span class="muted" style="font-size:0.68rem;">مجهود متوسط</span></div>
+          <div class="safety-item">🛑 ألم المفصل<br><span class="muted" style="font-size:0.68rem;">توقف فوراً</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 5: AUTOMATIC REST & NEXT STEP ==================== -->
+    <!-- ==================== PAGE 7: AUTOMATIC REST ==================== -->
     <section id="page-rest" class="page">
       <div class="topbar">
         <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
         <div class="topbar-title">فترة الراحة والاستشفاء</div>
-        <div style="width: 68px;"></div>
+        <button type="button" class="theme-toggle-btn" data-theme-btn onclick="toggleTheme()">🌙 ليلي</button>
       </div>
 
       <div class="card completed">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
           <div>
-            <strong style="color: #6ee7b7; font-size: 1rem;" id="rest-completed-msg">✓ تم إكمال المجموعة بنجاح!</strong>
-            <p class="muted" style="font-size: 0.82rem;">تحولت حالتها إلى اللون الأخضر تلقائياً</p>
+            <strong style="color: var(--green); font-size: 0.98rem;" id="rest-completed-msg">✓ تم إكمال المجموعة بنجاح!</strong>
+            <p class="muted" style="font-size: 0.8rem;">تم حفظ التقدم تلقائياً</p>
           </div>
           <button type="button" class="btn btn-undo" onclick="undoLastCompletedFromRest()">إلغاء الإنهاء ↺</button>
         </div>
@@ -779,33 +1411,401 @@
 
       <div class="card">
         <div class="timer-panel rest">
-          <div class="timer-phase" style="color: #6ee7b7;">⏳ وقت الراحة المحدد</div>
-          <div class="timer-digits" id="rest-digits">01:00</div>
-          <p class="muted" id="rest-next-info" style="font-size: 0.95rem; color: #f8fafc; font-weight: 700; margin-top: 8px;"></p>
+          <div class="timer-phase" style="color: var(--green);">⏳ وقت الراحة المحدد</div>
 
-          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px;">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 180 180">
+              <circle class="ring-bg" cx="90" cy="90" r="80" />
+              <circle class="ring-progress" id="rest-ring-circle" cx="90" cy="90" r="80" />
+            </svg>
+            <div class="timer-center-text">
+              <div class="timer-digits" id="rest-digits">01:00</div>
+              <span class="muted" style="font-size: 0.72rem;">راحة</span>
+            </div>
+          </div>
+
+          <p id="rest-next-info" style="font-size: 0.92rem; color: var(--text); font-weight: 700; margin-top: 8px;"></p>
+
+          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px;">
             <button type="button" class="btn btn-primary" onclick="proceedFromRest()">الانتقال للتالي الآن ←</button>
-            <button type="button" class="btn btn-outline" onclick="goBack()">العودة لقائمة التمارين</button>
+            <button type="button" class="btn btn-outline" onclick="goBack()">قائمة التمارين</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 6: REMINDER NOTIFICATIONS ==================== -->
+    <!-- ==================== PAGE 8: PHYSICAL METRICS, DAILY QUESTIONS & DIET (CENTER NAV) ==================== -->
+    <section id="page-vitals" class="page">
+      <div class="topbar">
+        <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
+        <div class="topbar-title">📏 المقاييس البدنية والغذاء</div>
+        <button type="button" class="theme-toggle-btn" data-theme-btn onclick="toggleTheme()">🌙 ليلي</button>
+      </div>
+
+      <!-- 3 Sub-Tabs: Physical Metrics | Daily Questions | Diet Plan -->
+      <div class="tabs tabs-3">
+        <button type="button" class="tab-btn active" id="subtab-metrics" onclick="switchPhysicalSubTab('metrics')">📏 المقاييس البدنية</button>
+        <button type="button" class="tab-btn" id="subtab-questions" onclick="switchPhysicalSubTab('questions')">📝 الأسئلة اليومية</button>
+        <button type="button" class="tab-btn" id="subtab-diet" onclick="switchPhysicalSubTab('diet')">🥗 النظام الغذائي</button>
+      </div>
+
+      <!-- SUB-VIEW 1: PHYSICAL BODY METRICS (DIRECT INPUT + LIVE SUMMARY) -->
+      <div id="subview-metrics">
+        <!-- Direct Measurement Entry Form right at the top (Clean & Empty for User Input) -->
+        <div class="card">
+          <div style="margin-bottom: 12px;">
+            <h2 style="font-size: 1.05rem; font-weight: 900;">✍️ أدخل مقاييسك البدنية</h2>
+            <p class="muted" style="font-size: 0.8rem;">اكتب أرقامك مباشرة في الحقول الفارغة أدناه ثم اضغط حفظ</p>
+          </div>
+
+          <form onsubmit="saveVitalEntry(event, true)">
+            <div class="form-group">
+              <label for="inline-vital-date">تاريخ القياس</label>
+              <input type="date" id="inline-vital-date" class="form-control" required />
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div class="form-group">
+                <label for="inline-vital-weight">الوزن (كجم)</label>
+                <input type="number" step="0.1" id="inline-vital-weight" class="form-control" placeholder="أدخل الوزن" min="25" max="250" />
+              </div>
+              <div class="form-group">
+                <label for="inline-vital-bodyfat">نسبة الدهون % (اختياري)</label>
+                <input type="number" step="0.1" id="inline-vital-bodyfat" class="form-control" placeholder="أدخل النسبة" min="3" max="65" />
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div class="form-group">
+                <label for="inline-vital-waist">محيط الخصر (سم)</label>
+                <input type="number" step="0.5" id="inline-vital-waist" class="form-control" placeholder="أدخل الخصر" min="40" max="200" />
+              </div>
+              <div class="form-group">
+                <label for="inline-vital-chest">محيط الصدر (سم)</label>
+                <input type="number" step="0.5" id="inline-vital-chest" class="form-control" placeholder="أدخل الصدر" min="50" max="200" />
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div class="form-group">
+                <label for="inline-vital-arm">محيط الذراع (سم)</label>
+                <input type="number" step="0.5" id="inline-vital-arm" class="form-control" placeholder="أدخل الذراع" min="15" max="80" />
+              </div>
+              <div class="form-group">
+                <label for="inline-vital-thigh">محيط الفخذ (سم)</label>
+                <input type="number" step="0.5" id="inline-vital-thigh" class="form-control" placeholder="أدخل الفخذ" min="25" max="110" />
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div class="form-group">
+                <label for="inline-vital-neck">محيط الرقبة (سم)</label>
+                <input type="number" step="0.5" id="inline-vital-neck" class="form-control" placeholder="أدخل الرقبة" min="20" max="70" />
+              </div>
+              <div class="form-group">
+                <label for="inline-vital-maxhold">أقصى ثبات (ثانية)</label>
+                <input type="number" id="inline-vital-maxhold" class="form-control" placeholder="أدخل الثواني" min="1" max="600" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inline-vital-notes">ملاحظات (اختياري)</label>
+              <input type="text" id="inline-vital-notes" class="form-control" placeholder="أضف ملاحظة إن وجدت" />
+            </div>
+
+            <button type="submit" class="btn btn-accent btn-block">💾 حفظ مقاييسي البدنية</button>
+          </form>
+        </div>
+
+        <!-- KPI Summary & Chart -->
+        <div class="card">
+          <div style="margin-bottom: 12px;">
+            <h2 style="font-size: 1.05rem; font-weight: 900;">📊 ملخص قياساتك المسجلة</h2>
+            <p class="muted" style="font-size: 0.8rem;">تظهر هنا أرقامك بعد حفظها لمتابعة التطور</p>
+          </div>
+
+          <div class="vitals-grid" id="vitals-kpi-grid"></div>
+
+          <!-- Interactive SVG Chart -->
+          <div class="chart-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
+              <strong style="font-size: 0.88rem;">📈 منحنى تطور المقاييس البدنية</strong>
+              <div class="chart-tabs">
+                <button type="button" class="chart-tab active" id="ctab-weight" onclick="switchVitalChart('weight')">الوزن (كجم)</button>
+                <button type="button" class="chart-tab" id="ctab-torso" onclick="switchVitalChart('torso')">الخصر والصدر</button>
+                <button type="button" class="chart-tab" id="ctab-limbs" onclick="switchVitalChart('limbs')">الذراع والفخذ</button>
+                <button type="button" class="chart-tab" id="ctab-bodyfat" onclick="switchVitalChart('bodyfat')">نسبة الدهون %</button>
+              </div>
+            </div>
+            <div id="vitals-chart-container"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 12px;">🗂️ سجل قياساتك السابقة</h3>
+          <div id="vitals-history-list"></div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 2: DAILY CHECK-IN QUESTIONS FOR DIET ADJUSTMENT -->
+      <div id="subview-questions" style="display: none;">
+        <div class="card">
+          <h2 style="font-size: 1.05rem; font-weight: 900; margin-bottom: 4px;">📝 الأسئلة اليومية لضبط النظام الغذائي</h2>
+          <p class="muted" style="font-size: 0.82rem; margin-bottom: 14px;">أجب عن هذه الأسئلة السريعة ليقوم التطبيق بضبط السعرات والوجبات المناسبة ليومك تلقائياً</p>
+
+          <form onsubmit="saveDailyCheckin(event)">
+            <div class="form-group">
+              <label for="dq-date">تاريخ اليوم</label>
+              <input type="date" id="dq-date" class="form-control" onchange="loadDailyCheckinForDate(this.value)" required />
+            </div>
+
+            <div class="form-group">
+              <label>1. ما هو هدفك الأساسي حالياً؟</label>
+              <div class="choice-chips" id="chips-goal">
+                <button type="button" class="choice-chip" data-val="cut" onclick="selectChoiceChip('goal', 'cut')">🔥 تنشيف وخسارة دهون</button>
+                <button type="button" class="choice-chip selected" data-val="maintain" onclick="selectChoiceChip('goal', 'maintain')">⚖️ ثبات وشد الجسم</button>
+                <button type="button" class="choice-chip" data-val="bulk" onclick="selectChoiceChip('goal', 'bulk')">💪 زيادة عضل ووزن</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>2. كيف كان مستوى نشاطك وحركتك اليوم؟</label>
+              <div class="choice-chips" id="chips-activity">
+                <button type="button" class="choice-chip" data-val="low" onclick="selectChoiceChip('activity', 'low')">🪑 خفيف (جلوس/مذاكرة)</button>
+                <button type="button" class="choice-chip selected" data-val="moderate" onclick="selectChoiceChip('activity', 'moderate')">🚶 متوسط + تمرين</button>
+                <button type="button" class="choice-chip" data-val="high" onclick="selectChoiceChip('activity', 'high')">⚡ عالي ومجهود كبير</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>3. كم ساعة نمت الليلة الماضية؟</label>
+              <div class="choice-chips" id="chips-sleep">
+                <button type="button" class="choice-chip" data-val="short" onclick="selectChoiceChip('sleep', 'short')">😴 أقل من 6 ساعات</button>
+                <button type="button" class="choice-chip selected" data-val="normal" onclick="selectChoiceChip('sleep', 'normal')">🌙 6 – 7 ساعات</button>
+                <button type="button" class="choice-chip" data-val="good" onclick="selectChoiceChip('sleep', 'good')">✨ 7 – 9 ساعات</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>4. كيف تصف شهيتك ومستوى الجوع اليوم؟</label>
+              <div class="choice-chips" id="chips-hunger">
+                <button type="button" class="choice-chip" data-val="low" onclick="selectChoiceChip('hunger', 'low')">🍃 شهية منخفضة</button>
+                <button type="button" class="choice-chip selected" data-val="balanced" onclick="selectChoiceChip('hunger', 'balanced')">👌 متوازنة</button>
+                <button type="button" class="choice-chip" data-val="high" onclick="selectChoiceChip('hunger', 'high')">🍽️ جوع مرتفع</button>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div class="form-group">
+                <label for="dq-meals">5. عدد الوجبات المفضل</label>
+                <select id="dq-meals" class="form-control">
+                  <option value="2">وجبتان رئيسيتان + سناك</option>
+                  <option value="3" selected>3 وجبات متوازنة</option>
+                  <option value="4">4 وجبات صغيرة</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="dq-water">6. أكواب الماء اليوم</label>
+                <input type="number" id="dq-water" class="form-control" placeholder="أدخل عدد الأكواب" min="0" max="30" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>7. هل التزمت بالأكل الصحي اليوم؟</label>
+              <div class="choice-chips" id="chips-adherence">
+                <button type="button" class="choice-chip selected" data-val="full" onclick="selectChoiceChip('adherence', 'full')">✅ التزمت بالكامل</button>
+                <button type="button" class="choice-chip" data-val="partial" onclick="selectChoiceChip('adherence', 'partial')">⚠️ التزمت جزئياً</button>
+                <button type="button" class="choice-chip" data-val="off" onclick="selectChoiceChip('adherence', 'off')">❌ خارج النظام اليوم</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">💾 حفظ إجابات اليوم وتحديث النظام الغذائي</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 0.98rem; font-weight: 800; margin-bottom: 10px;">📅 سجل المتابعة اليومية</h3>
+          <div id="daily-checkins-list"></div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 3: PERSONALIZED NUTRITION PLAN -->
+      <div id="subview-diet" style="display: none;">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <div>
+              <h2 style="font-size: 1.05rem; font-weight: 900;">🥗 نظامك الغذائي المناسب اليوم</h2>
+              <p class="muted" style="font-size: 0.8rem;" id="diet-basis-subtitle">محسوب بناءً على وزنك وطولك وإجاباتك اليومية</p>
+            </div>
+            <span class="badge badge-green" id="diet-goal-badge">ثبات وشد الجسم</span>
+          </div>
+
+          <div class="macro-bar-grid" id="diet-macros-grid"></div>
+
+          <div class="alert-box alert-info show" id="diet-smart-tip" style="margin-top: 10px; margin-bottom: 0; font-size: 0.84rem;"></div>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 style="font-size: 1rem; font-weight: 900;">🍽️ جدول الوجبات المقترح لك</h3>
+            <button type="button" class="btn btn-outline" style="padding: 6px 11px; font-size: 0.78rem;" onclick="switchPhysicalSubTab('questions')">تعديل الهدف ✏️</button>
+          </div>
+          <div id="diet-meals-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 9: ADD NEW PHYSICAL MEASUREMENT (FROM DAY DETAILS) ==================== -->
+    <section id="page-vital-form" class="page">
+      <div class="topbar">
+        <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
+        <div class="topbar-title">تسجيل قياس بدني</div>
+        <button type="button" class="theme-toggle-btn" data-theme-btn onclick="toggleTheme()">🌙 ليلي</button>
+      </div>
+
+      <div class="card">
+        <form onsubmit="saveVitalEntry(event, false)">
+          <div class="form-group">
+            <label for="vital-date">تاريخ القياس</label>
+            <input type="date" id="vital-date" class="form-control" required />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label for="vital-weight">الوزن (كجم)</label>
+              <input type="number" step="0.1" id="vital-weight" class="form-control" placeholder="أدخل الوزن" min="25" max="250" />
+            </div>
+            <div class="form-group">
+              <label for="vital-bodyfat">نسبة الدهون % (اختياري)</label>
+              <input type="number" step="0.1" id="vital-bodyfat" class="form-control" placeholder="أدخل النسبة" min="3" max="65" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label for="vital-waist">محيط الخصر / البطن (سم)</label>
+              <input type="number" step="0.5" id="vital-waist" class="form-control" placeholder="أدخل الخصر" min="40" max="200" />
+            </div>
+            <div class="form-group">
+              <label for="vital-chest">محيط الصدر (سم)</label>
+              <input type="number" step="0.5" id="vital-chest" class="form-control" placeholder="أدخل الصدر" min="50" max="200" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label for="vital-arm">محيط الذراع / البايسبس (سم)</label>
+              <input type="number" step="0.5" id="vital-arm" class="form-control" placeholder="أدخل الذراع" min="15" max="80" />
+            </div>
+            <div class="form-group">
+              <label for="vital-thigh">محيط الفخذ (سم)</label>
+              <input type="number" step="0.5" id="vital-thigh" class="form-control" placeholder="أدخل الفخذ" min="25" max="110" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label for="vital-neck">محيط الرقبة (سم)</label>
+              <input type="number" step="0.5" id="vital-neck" class="form-control" placeholder="أدخل الرقبة" min="20" max="70" />
+            </div>
+            <div class="form-group">
+              <label for="vital-maxhold">أقصى ثبات بلانك/ضغط (ثانية)</label>
+              <input type="number" id="vital-maxhold" class="form-control" placeholder="أدخل الثواني" min="1" max="600" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="vital-notes">ملاحظات (اختياري)</label>
+            <input type="text" id="vital-notes" class="form-control" placeholder="أضف ملاحظة إن وجدت" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">💾 حفظ القياس البدني</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 10: PROFILE & ACHIEVEMENTS (3RD NAV) ==================== -->
+    <section id="page-profile" class="page">
+      <div class="topbar">
+        <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
+        <div class="topbar-title">🏆 ملفي والإنجازات</div>
+        <button type="button" class="btn btn-danger-ghost" onclick="logoutUser()">خروج</button>
+      </div>
+
+      <div class="card">
+        <div class="profile-header-card">
+          <div class="avatar-circle" id="profile-avatar">ع</div>
+          <div style="flex: 1;">
+            <h2 id="profile-name" style="font-size: 1.2rem; font-weight: 900;">المستخدم</h2>
+            <p class="muted" id="profile-email" style="font-size: 0.82rem;">email@example.com</p>
+            <div style="margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;" onclick="navigateTo('page-profile-edit')">✏️ تعديل الطول والهدف</button>
+              <button type="button" class="theme-toggle-btn" data-theme-btn onclick="toggleTheme()">🌙 ليلي</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Stats Grid -->
+      <div class="vitals-grid" id="profile-stats-grid"></div>
+
+      <!-- Achievements Showcase -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 900;">🎖️ الإنجازات والأوسمة المحققة</h3>
+            <p class="muted" style="font-size: 0.8rem;">تُفتح الأوسمة تلقائياً مع استمرارك في التمرين ومتابعة جسمك</p>
+          </div>
+          <span class="badge badge-green" id="achievements-count-badge">0 / 8</span>
+        </div>
+        <div class="achievements-grid" id="achievements-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 11: EDIT PROFILE ==================== -->
+    <section id="page-profile-edit" class="page">
+      <div class="topbar">
+        <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
+        <div class="topbar-title">تعديل البيانات البدنية</div>
+        <button type="button" class="theme-toggle-btn" data-theme-btn onclick="toggleTheme()">🌙 ليلي</button>
+      </div>
+
+      <div class="card">
+        <form onsubmit="saveProfileEdits(event)">
+          <div class="form-group">
+            <label for="edit-name">الاسم الكامل</label>
+            <input type="text" id="edit-name" class="form-control" required />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label for="edit-height">الطول (سم)</label>
+              <input type="number" id="edit-height" class="form-control" placeholder="أدخل الطول بالسنتيمتر" min="100" max="240" />
+            </div>
+            <div class="form-group">
+              <label for="edit-target-weight">الوزن المستهدف (كجم)</label>
+              <input type="number" step="0.1" id="edit-target-weight" class="form-control" placeholder="أدخل الوزن المستهدف" min="30" max="220" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">💾 حفظ التعديلات</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 12: NOTIFICATIONS ==================== -->
     <section id="page-notifications" class="page">
       <div class="topbar">
         <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
         <div class="topbar-title">🔔 الإشعارات التذكيرية</div>
-        <div style="width: 68px;"></div>
+        <button type="button" class="theme-toggle-btn" data-theme-btn onclick="toggleTheme()">🌙 ليلي</button>
       </div>
 
       <div class="card">
-        <h2 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">إعدادات التذكير بموعد الجلسات</h2>
-        <p class="muted" style="margin-bottom: 16px;">فعّل التذكير اليومي ليقوم التطبيق بتنبيهك صوتياً وبإشعار على هاتفك في أيام التمرين المجدولة.</p>
+        <h2 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 6px;">إعدادات التذكير بموعد الجلسات</h2>
+        <p class="muted" style="margin-bottom: 16px;">فعّل التذكير اليومي ليقوم التطبيق بتنبيهك صوتياً وبإشعار في أيام التمرين المجدولة.</p>
 
-        <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; background: var(--bg); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);">
+        <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; background: var(--surface-inset); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);">
           <label for="notif-enabled" style="margin: 0; cursor: pointer;">تفعيل التذكير بمواعيد التمرين</label>
-          <input type="checkbox" id="notif-enabled" style="width: 22px; height: 22px; accent-color: #10b981;" />
+          <input type="checkbox" id="notif-enabled" style="width: 22px; height: 22px; accent-color: #059669;" />
         </div>
 
         <div class="form-group">
@@ -826,7 +1826,28 @@
 
   </div>
 
+  <!-- ==================== FIXED BOTTOM NAVIGATION BAR (3 ITEMS) ==================== -->
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item active" id="nav-btn-home" onclick="navigateTo('page-home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>الرئيسية</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav-btn-vitals" onclick="navigateTo('page-vitals')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 4v16M18 4v16M6 12h12M3 7v10M21 7v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>المقاييس البدنية</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav-btn-profile" onclick="navigateTo('page-profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>ملفي والإنجازات</span>
+      </button>
+    </div>
+  </nav>
+
   <div id="toast" class="toast"></div>
+
   <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <p id="confirm-msg"></p>
@@ -839,8 +1860,10 @@
 
   <script>
     /* ==================== DATA & CONSTANTS ==================== */
-    const STORAGE_USERS_KEY = "isoforce_users_db_v1";
-    const STORAGE_CURRENT_KEY = "isoforce_current_user_v1";
+    const STORAGE_USERS_KEY = "isoforce_users_db_v3";
+    const STORAGE_CURRENT_KEY = "isoforce_current_user_v3";
+    const STORAGE_THEME_KEY = "isoforce_theme_mode_v3";
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 80;
 
     const EXERCISES = [
       {
@@ -854,24 +1877,15 @@
         svg: `
           <svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
             <rect width="360" height="190" fill="#ffffff"/>
-            <!-- Ground Line -->
             <line x1="20" y1="155" x2="340" y2="155" stroke="#0f172a" stroke-width="3"/>
-            <!-- Alignment Guide -->
             <line x1="65" y1="115" x2="295" y2="92" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,4"/>
             <text x="180" y="75" fill="#0284c7" font-size="12" font-weight="bold" text-anchor="middle">جسم مستقيم 180° — الصدر قريب من الأرض</text>
-            <!-- Feet / Toes -->
             <line x1="65" y1="155" x2="65" y2="132" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
-            <!-- Legs -->
             <line x1="65" y1="132" x2="155" y2="122" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
-            <!-- Torso -->
             <line x1="155" y1="122" x2="255" y2="112" stroke="#0f172a" stroke-width="15" stroke-linecap="round"/>
-            <!-- Head -->
             <circle cx="282" cy="107" r="14" fill="#0f172a"/>
-            <!-- Bent Arms (90 deg hold) -->
             <polyline points="245,114 232,135 252,155" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Hand -->
             <line x1="246" y1="155" x2="262" y2="155" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
-            <!-- Height Marker -->
             <line x1="215" y1="120" x2="215" y2="153" stroke="#dc2626" stroke-width="2"/>
             <text x="208" y="142" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="end">قبضة يد</text>
           </svg>
@@ -889,21 +1903,14 @@
           <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
             <rect width="360" height="200" fill="#ffffff"/>
             <line x1="25" y1="175" x2="335" y2="175" stroke="#0f172a" stroke-width="3"/>
-            <!-- Vertical Torso Guide -->
             <line x1="175" y1="25" x2="175" y2="125" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,4"/>
-            <!-- Head -->
             <circle cx="175" cy="40" r="14" fill="#0f172a"/>
-            <!-- Torso -->
             <line x1="175" y1="56" x2="175" y2="112" stroke="#0f172a" stroke-width="15" stroke-linecap="round"/>
-            <!-- Hands on hips -->
             <polyline points="175,68 193,90 178,108" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Front Leg (90 deg) -->
             <polyline points="175,112 242,112 242,173" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
             <line x1="242" y1="173" x2="262" y2="173" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
-            <!-- Back Leg (90 deg, knee hovering) -->
             <polyline points="175,112 175,158 112,158" fill="none" stroke="#334155" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
             <line x1="112" y1="158" x2="105" y2="173" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
-            <!-- Angle Labels -->
             <text x="255" y="106" fill="#dc2626" font-size="12" font-weight="bold">90°</text>
             <text x="155" y="152" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="end">90°</text>
             <text x="180" y="192" fill="#0284c7" font-size="11" font-weight="bold" text-anchor="middle">الركبة الخلفية مرتفعة عن الأرض بـ 3 سم</text>
@@ -921,21 +1928,15 @@
         svg: `
           <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
             <rect width="360" height="210" fill="#ffffff"/>
-            <!-- Pull-up Bar -->
             <line x1="60" y1="22" x2="300" y2="22" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
             <line x1="75" y1="10" x2="75" y2="22" stroke="#64748b" stroke-width="4"/>
             <line x1="285" y1="10" x2="285" y2="22" stroke="#64748b" stroke-width="4"/>
-            <!-- Arms extended straight -->
             <line x1="152" y1="22" x2="162" y2="72" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
             <line x1="208" y1="22" x2="198" y2="72" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
-            <!-- Head -->
             <circle cx="180" cy="60" r="13" fill="#0f172a"/>
-            <!-- Torso -->
             <line x1="180" y1="74" x2="180" y2="132" stroke="#0f172a" stroke-width="18" stroke-linecap="round"/>
-            <!-- Legs straight -->
             <line x1="173" y1="132" x2="173" y2="192" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
             <line x1="187" y1="132" x2="187" y2="192" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
-            <!-- Guidance -->
             <text x="235" y="52" fill="#0284c7" font-size="11" font-weight="bold">ذراعان مفرودتان</text>
             <text x="235" y="95" fill="#dc2626" font-size="11" font-weight="bold">كتفان مشدودتان للأسفل</text>
           </svg>
@@ -952,18 +1953,12 @@
         svg: `
           <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
             <rect width="360" height="180" fill="#ffffff"/>
-            <!-- Floor -->
             <line x1="20" y1="145" x2="340" y2="145" stroke="#0f172a" stroke-width="3"/>
-            <!-- Lower back contact highlight -->
             <line x1="150" y1="142" x2="215" y2="142" stroke="#dc2626" stroke-width="5"/>
             <text x="182" y="166" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">أسفل الظهر ملتصق بالأرض تماماً</text>
-            <!-- Curved Hollow Body -->
             <path d="M 105 112 Q 180 152 255 104" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round"/>
-            <!-- Head -->
             <circle cx="92" cy="105" r="13" fill="#0f172a"/>
-            <!-- Arms extended back -->
             <line x1="95" y1="110" x2="48" y2="95" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
-            <!-- Legs extended -->
             <line x1="255" y1="104" x2="318" y2="84" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
             <text x="180" y="65" fill="#0284c7" font-size="12" font-weight="bold" text-anchor="middle">شكل قوس خفيف مشدود (Banana Shape)</text>
           </svg>
@@ -980,22 +1975,14 @@
         svg: `
           <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
             <rect width="360" height="200" fill="#ffffff"/>
-            <!-- Wall & Floor -->
             <line x1="95" y1="20" x2="95" y2="175" stroke="#0f172a" stroke-width="5"/>
             <line x1="80" y1="175" x2="310" y2="175" stroke="#0f172a" stroke-width="3"/>
-            <!-- Head -->
             <circle cx="112" cy="48" r="14" fill="#0f172a"/>
-            <!-- Back flat against wall -->
             <line x1="110" y1="64" x2="110" y2="118" stroke="#0f172a" stroke-width="15" stroke-linecap="round"/>
-            <!-- Thighs horizontal (90 deg at hip & knee) -->
             <line x1="110" y1="118" x2="188" y2="118" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>
-            <!-- Shins vertical -->
             <line x1="188" y1="118" x2="188" y2="173" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>
-            <!-- Foot -->
             <line x1="188" y1="173" x2="210" y2="173" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
-            <!-- Arm resting by side -->
             <line x1="112" y1="74" x2="132" y2="112" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
-            <!-- Angle Indicators -->
             <text x="125" y="108" fill="#dc2626" font-size="12" font-weight="bold">90°</text>
             <text x="198" y="114" fill="#dc2626" font-size="12" font-weight="bold">90°</text>
             <text x="235" y="80" fill="#0284c7" font-size="11" font-weight="bold">الفخذان موازيان للأرض</text>
@@ -1013,26 +2000,29 @@
         svg: `
           <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
             <rect width="360" height="200" fill="#ffffff"/>
-            <!-- Floor -->
             <line x1="30" y1="175" x2="330" y2="175" stroke="#0f172a" stroke-width="3"/>
-            <!-- Support Blocks / Parallettes -->
             <rect x="122" y="145" width="36" height="30" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
-            <!-- Head -->
             <circle cx="135" cy="46" r="14" fill="#0f172a"/>
-            <!-- Vertical Torso -->
             <line x1="135" y1="62" x2="135" y2="122" stroke="#0f172a" stroke-width="15" stroke-linecap="round"/>
-            <!-- Straight Supporting Arms -->
             <line x1="140" y1="72" x2="140" y2="145" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
-            <!-- Extended Horizontal Legs (L shape) -->
             <line x1="135" y1="122" x2="245" y2="122" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
-            <!-- Feet -->
             <line x1="245" y1="122" x2="252" y2="108" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
-            <!-- L-Angle Highlight -->
             <text x="155" y="112" fill="#dc2626" font-size="13" font-weight="bold">زاوية 90° (حرف L)</text>
             <text x="235" y="158" fill="#0284c7" font-size="11" font-weight="bold">الحوض مرفوع بالكامل</text>
           </svg>
         `
       }
+    ];
+
+    const ACHIEVEMENTS_DEF = [
+      { id: "first_plan", icon: "📅", title: "انطلاقة منظمة", desc: "اختيار جدولك الرياضي وتحديد يوم البدء" },
+      { id: "first_session", icon: "🏅", title: "البداية القوية", desc: "إكمال أول جلسة تدريبية بالكامل" },
+      { id: "week_one", icon: "🔥", title: "التزام الأسبوع الأول", desc: "إكمال 3 جلسات تدريبية بنجاح" },
+      { id: "half_way", icon: "💪", title: "فولاذ الأوتار", desc: "إكمال 6 جلسات (نصف خطة الـ 4 أسابيع)" },
+      { id: "hold_500", icon: "⏱️", title: "صمود 500 ثانية", desc: "تجميع 500 ثانية من الثبات العضلي الكلي" },
+      { id: "first_physical", icon: "📏", title: "رصد الجسم", desc: "تسجيل أول قياس في المقاييس البدنية" },
+      { id: "daily_diet", icon: "🥗", title: "انضباط غذائي", desc: "الإجابة على الأسئلة اليومية لضبط النظام الغذائي" },
+      { id: "champion_12", icon: "👑", title: "بطل IsoForce", desc: "إتمام جميع الـ 12 جلسة في الخطة" }
     ];
 
     const ARABIC_MONTHS = [
@@ -1047,24 +2037,72 @@
     let currentUserData = null;
     let authMode = "register";
     let navHistory = ["page-auth"];
+    let selectedCalendarDateISO = null;
     let activeSessionIdx = 0;
     let activeExerciseIdx = 0;
     let activeSetIdx = 0;
+    let activeVitalChart = "weight";
+    let activePhysicalSubTab = "metrics";
     let calViewYear = new Date().getFullYear();
     let calViewMonth = new Date().getMonth();
+    let isDarkTheme = false;
+
+    // Daily Check-in Form Temp Choices
+    let dqChoices = {
+      goal: "maintain",
+      activity: "moderate",
+      sleep: "normal",
+      hunger: "balanced",
+      adherence: "full"
+    };
 
     // Timer state
     let timerInterval = null;
-    let timerPhase = "idle"; // idle | prep | work
+    let timerPhase = "idle";
+    let timerTotal = 15;
     let timerRemaining = 0;
     let soundEnabled = true;
 
     // Rest timer state
     let restInterval = null;
+    let restTotal = 60;
     let restRemaining = 0;
-    let lastCompletedInfo = null; // { sessionIdx, exIdx, setIdx }
+    let lastCompletedInfo = null;
 
-    /* ==================== HELPERS ==================== */
+    /* ==================== THEME (DAY / NIGHT) ==================== */
+    function applyTheme(dark) {
+      isDarkTheme = Boolean(dark);
+      document.body.classList.toggle("dark-theme", isDarkTheme);
+      const meta = document.getElementById("meta-theme-color");
+      if (meta) meta.setAttribute("content", isDarkTheme ? "#060913" : "#f1f5f9");
+
+      document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+        btn.textContent = isDarkTheme ? "☀️ نهاري" : "🌙 ليلي";
+      });
+
+      try {
+        localStorage.setItem(STORAGE_THEME_KEY, isDarkTheme ? "dark" : "light");
+      } catch (e) {}
+
+      if (currentUserData && navHistory[navHistory.length - 1] === "page-vitals") {
+        renderVitalsChart();
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(!isDarkTheme);
+      showToast(isDarkTheme ? "🌙 تم تفعيل الوضع الليلي" : "☀️ تم تفعيل وضع النهار");
+    }
+
+    function initTheme() {
+      let saved = "light";
+      try {
+        saved = localStorage.getItem(STORAGE_THEME_KEY) || "light";
+      } catch (e) {}
+      applyTheme(saved === "dark");
+    }
+
+    /* ==================== STORAGE HELPERS ==================== */
     function getUsersDB() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || "{}");
@@ -1086,9 +2124,26 @@
       saveUsersDB(db);
     }
 
+    function ensureUserSchema(user) {
+      if (!user) return user;
+      if (typeof user.scheduleChosen !== "boolean") {
+        const hasProgress = Array.isArray(user.sessions) && user.sessions.some((s) =>
+          Object.values(s.progress || {}).some((arr) => arr.some(Boolean))
+        );
+        user.scheduleChosen = hasProgress || Boolean(user.startDate);
+      }
+      if (!Array.isArray(user.sessions)) {
+        user.sessions = generateTwelveSessions(user.startDate || getTodayISO());
+      }
+      if (!Array.isArray(user.vitals)) user.vitals = [];
+      if (!Array.isArray(user.dailyCheckins)) user.dailyCheckins = [];
+      if (!user.profile) user.profile = { heightCm: "", targetWeight: "" };
+      if (!user.notifications) user.notifications = { enabled: true, time: "18:00", lastNotifiedDate: "" };
+      return user;
+    }
+
     function getTodayISO() {
-      const d = new Date();
-      return formatDateISO(d);
+      return formatDateISO(new Date());
     }
 
     function formatDateISO(dateObj) {
@@ -1126,12 +2181,13 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => {
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
         el.classList.remove("show");
       }, 3200);
     }
 
-    /* ==================== WEB AUDIO API (SAFE) ==================== */
+    /* ==================== WEB AUDIO API ==================== */
     function playBeep(freq = 660, duration = 0.16, type = "sine") {
       if (!soundEnabled) return;
       try {
@@ -1165,9 +2221,8 @@
       showToast(soundEnabled ? "تم تفعيل التنبيهات الصوتية" : "تم كتم الصوت");
     }
 
-    /* ==================== PLAN GENERATION (4 WEEKS / 12 SESSIONS) ==================== */
+    /* ==================== PLAN GENERATION ==================== */
     function generateTwelveSessions(startDateISO) {
-      // 4 weeks, 3 sessions per week (Day offsets: 0, 2, 4 in each 7-day week)
       const weekConfigs = [
         { week: 1, holdSec: 15, sets: 2, restSec: 60 },
         { week: 2, holdSec: 25, sets: 2, restSec: 60 },
@@ -1213,7 +2268,41 @@
       return EXERCISES.every((ex) => isExerciseCompleted(session, ex.id));
     }
 
-    /* ==================== NAVIGATION & BACK BUTTON ==================== */
+    function getTotalHoldSecondsCompleted() {
+      if (!currentUserData) return 0;
+      let totalSec = 0;
+      currentUserData.sessions.forEach((s) => {
+        EXERCISES.forEach((ex) => {
+          const arr = s.progress[ex.id] || [];
+          const doneSets = arr.filter(Boolean).length;
+          totalSec += doneSets * s.holdSec;
+        });
+      });
+      return totalSec;
+    }
+
+    /* ==================== NAVIGATION & BOTTOM BAR HIGHLIGHT ==================== */
+    function updateBottomNavState(pageId) {
+      const isAuth = pageId === "page-auth" || !currentUserData;
+      document.body.classList.toggle("auth-mode", isAuth);
+
+      const navHome = document.getElementById("nav-btn-home");
+      const navVitals = document.getElementById("nav-btn-vitals");
+      const navProfile = document.getElementById("nav-btn-profile");
+
+      if (navHome) navHome.classList.remove("active");
+      if (navVitals) navVitals.classList.remove("active");
+      if (navProfile) navProfile.classList.remove("active");
+
+      if (["page-home", "page-day-details", "page-all-sessions", "page-session", "page-exercise", "page-rest"].includes(pageId)) {
+        if (navHome) navHome.classList.add("active");
+      } else if (["page-vitals", "page-vital-form"].includes(pageId)) {
+        if (navVitals) navVitals.classList.add("active");
+      } else if (["page-profile", "page-profile-edit", "page-notifications"].includes(pageId)) {
+        if (navProfile) navProfile.classList.add("active");
+      }
+    }
+
     function navigateTo(pageId, pushState = true) {
       stopAllTimers();
       if (!currentUserData && pageId !== "page-auth") pageId = "page-auth";
@@ -1229,12 +2318,18 @@
         } catch (e) {}
       }
 
+      updateBottomNavState(pageId);
       window.scrollTo({ top: 0, behavior: "smooth" });
 
       if (pageId === "page-home") renderHomePage();
+      if (pageId === "page-day-details") renderDayDetailsPage();
+      if (pageId === "page-all-sessions") renderAllSessionsPage();
       if (pageId === "page-session") renderSessionPage();
       if (pageId === "page-exercise") renderExercisePage();
       if (pageId === "page-rest") renderRestPage();
+      if (pageId === "page-vitals") renderVitalsPage();
+      if (pageId === "page-profile") renderProfilePage();
+      if (pageId === "page-profile-edit") renderProfileEditPage();
       if (pageId === "page-notifications") renderNotificationsPage();
     }
 
@@ -1275,7 +2370,7 @@
       document.getElementById("tab-login").classList.toggle("active", mode === "login");
       document.getElementById("group-name").style.display = mode === "register" ? "block" : "none";
       document.getElementById("auth-submit-btn").textContent =
-        mode === "register" ? "إنشاء الحساب وبدء الخطة" : "تسجيل الدخول ومتابعة التقدم";
+        mode === "register" ? "إنشاء الحساب والدخول للتطبيق" : "تسجيل الدخول ومتابعة التقدم";
       document.getElementById("auth-error").classList.remove("show");
     }
 
@@ -1316,12 +2411,16 @@
           email,
           passHash: await hashPass(pass),
           startDate: today,
+          scheduleChosen: false,
           sessions: generateTwelveSessions(today),
+          vitals: [],
+          dailyCheckins: [],
+          profile: { heightCm: "", targetWeight: "" },
           notifications: { enabled: true, time: "18:00", lastNotifiedDate: "" }
         };
         saveUsersDB(db);
         setLoggedInUser(email);
-        showToast("تم إنشاء حسابك وتجهيز خطة الـ 4 أسابيع!");
+        showToast("أهلاً بك! اختر بداية جدولك من التقويم أو اضغط (ابدأ من اليوم)");
       } else {
         const u = db[email];
         const h = await hashPass(pass);
@@ -1337,7 +2436,7 @@
           return;
         }
         setLoggedInUser(email);
-        showToast("مرحباً بعودتك! تم استرجاع تقدمك.");
+        showToast("مرحباً بعودتك! تم استرجاع بياناتك.");
       }
     }
 
@@ -1351,7 +2450,11 @@
           email: demoEmail,
           passHash: await hashPass("1234"),
           startDate: today,
+          scheduleChosen: false,
           sessions: generateTwelveSessions(today),
+          vitals: [],
+          dailyCheckins: [],
+          profile: { heightCm: "", targetWeight: "" },
           notifications: { enabled: true, time: "18:00", lastNotifiedDate: "" }
         };
         saveUsersDB(db);
@@ -1363,7 +2466,9 @@
     function setLoggedInUser(email) {
       const db = getUsersDB();
       currentUserEmail = email;
-      currentUserData = db[email];
+      currentUserData = ensureUserSchema(db[email]);
+      saveUsersDB(db);
+
       try {
         localStorage.setItem(STORAGE_CURRENT_KEY, email);
       } catch (e) {}
@@ -1387,20 +2492,36 @@
       navigateTo("page-auth", false);
     }
 
-    /* ==================== HOME & CALENDAR RENDERING ==================== */
+    /* ==================== SCHEDULE SELECTION & HOME PAGE ==================== */
+    function startFromToday() {
+      const todayISO = getTodayISO();
+      if (currentUserData.scheduleChosen && currentUserData.startDate === todayISO) {
+        showToast("جدولك الرياضي يبدأ من اليوم بالفعل ومفعّل!");
+        renderHomePage();
+        return;
+      }
+      setPlanStartDate(todayISO);
+    }
+
     function setPlanStartDate(newStartISO) {
-      if (!currentUserData || currentUserData.startDate === newStartISO) return;
-      const hasAnyProgress = currentUserData.sessions.some((s) =>
+      if (!currentUserData) return;
+      const hasAnyProgress = currentUserData.scheduleChosen && currentUserData.sessions.some((s) =>
         Object.values(s.progress).some((arr) => arr.some(Boolean))
       );
-      const msg = hasAnyProgress
-        ? "تغيير يوم البدء سيعيد توزيع الجدول من التاريخ الجديد ويصفّر التقدم السابق. هل تريد المتابعة؟"
-        : `سيتم ضبط يوم البدء على ${formatArabicDate(newStartISO)} وإعادة توزيع الجلسات. هل تريد المتابعة؟`;
-      askConfirm(msg, () => applyPlanStartDate(newStartISO));
+
+      if (hasAnyProgress) {
+        askConfirm(
+          `تغيير بداية الجدول إلى ${formatArabicDate(newStartISO)} سيعيد توزيع الجلسات ويصفّر التقدم السابق. هل تريد المتابعة؟`,
+          () => applyPlanStartDate(newStartISO)
+        );
+      } else {
+        applyPlanStartDate(newStartISO);
+      }
     }
 
     function applyPlanStartDate(newStartISO) {
       currentUserData.startDate = newStartISO;
+      currentUserData.scheduleChosen = true;
       currentUserData.sessions = generateTwelveSessions(newStartISO);
       saveCurrentUser();
 
@@ -1408,8 +2529,28 @@
       calViewYear = parts[0];
       calViewMonth = parts[1] - 1;
 
-      renderHomePage();
-      showToast(`تم ضبط يوم البدء: ${formatArabicDate(newStartISO)}`);
+      if (navHistory[navHistory.length - 1] === "page-home") {
+        renderHomePage();
+      } else if (navHistory[navHistory.length - 1] === "page-day-details") {
+        renderDayDetailsPage();
+      }
+      showToast(`✅ تم تفعيل جدولك الرياضي بدءاً من ${formatArabicDate(newStartISO)}`);
+    }
+
+    function handleStartTodayWorkout() {
+      if (!currentUserData || !currentUserData.scheduleChosen) {
+        showToast("يرجى اختيار بداية جدولك الرياضي أولاً");
+        return;
+      }
+
+      const todayISO = getTodayISO();
+      const todaySessionIdx = currentUserData.sessions.findIndex((s) => s.date === todayISO);
+
+      if (todaySessionIdx !== -1) {
+        openSession(todaySessionIdx);
+      } else {
+        openDayDetails(todayISO);
+      }
     }
 
     function changeCalMonth(delta) {
@@ -1428,36 +2569,48 @@
       if (!currentUserData) return;
       document.getElementById("user-greeting").textContent = `أهلاً، ${currentUserData.name}`;
 
-      // Progress calculation
       const totalSessions = currentUserData.sessions.length;
       const completedCount = currentUserData.sessions.filter(isSessionCompleted).length;
-      const pct = Math.round((completedCount / totalSessions) * 100);
+      const pct = currentUserData.scheduleChosen ? Math.round((completedCount / totalSessions) * 100) : 0;
 
-      document.getElementById("progress-subtitle").textContent =
-        `${completedCount} من ${totalSessions} جلسة مكتملة • تاريخ البدء: ${formatArabicDate(currentUserData.startDate)}`;
+      if (currentUserData.scheduleChosen) {
+        document.getElementById("progress-subtitle").textContent =
+          `${completedCount} من ${totalSessions} جلسة مكتملة • البداية: ${formatArabicDate(currentUserData.startDate)}`;
+      } else {
+        document.getElementById("progress-subtitle").textContent =
+          "لم يتم تحديد جدول رياضي بعد — اضغط (ابدأ من اليوم) أو اختر يوماً من التقويم";
+      }
+
       document.getElementById("progress-percent").textContent = `${pct}%`;
       document.getElementById("progress-bar").style.width = `${pct}%`;
 
-      // Reminder banner check
+      const ctaBtn = document.getElementById("btn-start-today-workout");
+      const ctaHint = document.getElementById("cta-helper-text");
       const todayISO = getTodayISO();
-      const todaySessionIdx = currentUserData.sessions.findIndex((s) => s.date === todayISO);
-      const banner = document.getElementById("home-reminder-banner");
 
-      if (todaySessionIdx !== -1) {
-        const s = currentUserData.sessions[todaySessionIdx];
-        if (isSessionCompleted(s)) {
-          banner.className = "alert-box alert-green show";
-          banner.innerHTML = `🎉 أحسنت! أنهيت <strong>الجلسة ${s.id}</strong> المقررة لليوم بالكامل.`;
-        } else {
-          banner.className = "alert-box alert-info show";
-          banner.innerHTML = `⏰ تذكير اليوم: لديك <strong>الجلسة ${s.id} (الأسبوع ${s.week})</strong> بمدة ثبات ${s.holdSec} ثانية. <button type="button" class="btn btn-primary" style="padding: 5px 12px; font-size: 0.8rem; margin-right: 8px;" onclick="openSession(${todaySessionIdx})">ابدأ الجلسة الآن</button>`;
-        }
+      if (!currentUserData.scheduleChosen) {
+        ctaBtn.disabled = true;
+        ctaBtn.textContent = "🔒 ابدأ تمرين اليوم";
+        ctaHint.textContent = "اختر يوم البدء من التقويم أو اضغط (ابدأ من اليوم) بالأعلى لتفعيل الزر";
       } else {
-        banner.classList.remove("show");
+        ctaBtn.disabled = false;
+        const todaySession = currentUserData.sessions.find((s) => s.date === todayISO);
+        if (todaySession) {
+          const done = isSessionCompleted(todaySession);
+          ctaBtn.textContent = done
+            ? `✅ تمرين اليوم مكتمل (الجلسة ${todaySession.id})`
+            : `⚡ ابدأ تمرين اليوم — الجلسة ${todaySession.id}`;
+          ctaHint.textContent = `مقرر اليوم: ثبات ${todaySession.holdSec} ثانية × ${todaySession.sets} مجموعات`;
+        } else {
+          const nextUnfinished = currentUserData.sessions.find((s) => !isSessionCompleted(s));
+          ctaBtn.textContent = "⚡ عرض أنشطة وتمرين اليوم";
+          ctaHint.textContent = nextUnfinished
+            ? `اليوم راحة حسب الجدول • الجلسة القادمة: الجلسة ${nextUnfinished.id} (${formatArabicDate(nextUnfinished.date)})`
+            : "🎉 أتممت جميع جلسات الخطة بنجاح!";
+        }
       }
 
       renderCalendar();
-      renderSessionsList();
     }
 
     function renderCalendar() {
@@ -1473,11 +2626,12 @@
       const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
       const todayISO = getTodayISO();
 
-      // Map sessions by date
       const sessionByDate = {};
-      currentUserData.sessions.forEach((s, idx) => {
-        sessionByDate[s.date] = { session: s, idx };
-      });
+      if (currentUserData.scheduleChosen) {
+        currentUserData.sessions.forEach((s, idx) => {
+          sessionByDate[s.date] = { session: s, idx };
+        });
+      }
 
       const planStart = currentUserData.startDate;
       const planEnd = currentUserData.sessions[currentUserData.sessions.length - 1].date;
@@ -1498,26 +2652,165 @@
           const done = isSessionCompleted(entry.session);
           cls += done ? " done" : " scheduled";
           tag = done ? `✓ ج${entry.session.id}` : `جلسة ${entry.session.id}`;
-          html += `<button type="button" class="${cls}" onclick="openSession(${entry.idx})">
-            <span>${day}</span>
-            <span class="cal-tag">${tag}</span>
-          </button>`;
-        } else {
-          if (iso >= planStart && iso <= planEnd) {
-            cls += " rest";
-            tag = "راحة";
-          }
-          html += `<button type="button" class="${cls}" onclick="setPlanStartDate('${iso}')">
-            <span>${day}</span>
-            <span class="cal-tag">${tag}</span>
-          </button>`;
+        } else if (currentUserData.scheduleChosen && iso >= planStart && iso <= planEnd) {
+          cls += " rest";
+          tag = "راحة";
         }
+
+        html += `<button type="button" class="${cls}" onclick="openDayDetails('${iso}')">
+          <span>${day}</span>
+          <span class="cal-tag">${tag}</span>
+        </button>`;
       }
 
       grid.innerHTML = html;
     }
 
-    function renderSessionsList() {
+    /* ==================== PAGE 3: DAY DETAILS (ANY DAY CLICKED) ==================== */
+    function openDayDetails(dateISO) {
+      selectedCalendarDateISO = dateISO;
+      navigateTo("page-day-details", true);
+    }
+
+    function renderDayDetailsPage() {
+      if (!currentUserData || !selectedCalendarDateISO) return;
+      const iso = selectedCalendarDateISO;
+      const formattedDate = formatArabicDate(iso);
+
+      document.getElementById("day-page-title").textContent = "أنشطة اليوم";
+      document.getElementById("day-date-badge").textContent = `📅 ${formattedDate}`;
+
+      const sessionIdx = currentUserData.scheduleChosen
+        ? currentUserData.sessions.findIndex((s) => s.date === iso)
+        : -1;
+
+      const planStart = currentUserData.startDate;
+      const planEnd = currentUserData.sessions[currentUserData.sessions.length - 1].date;
+      const isRestDay = currentUserData.scheduleChosen && sessionIdx === -1 && iso >= planStart && iso <= planEnd;
+
+      const heroCard = document.getElementById("day-hero-card");
+      const headingEl = document.getElementById("day-heading");
+      const statusBadge = document.getElementById("day-status-badge");
+      const descEl = document.getElementById("day-description");
+      const dynContainer = document.getElementById("day-dynamic-content");
+
+      heroCard.classList.remove("completed");
+      let html = "";
+
+      if (sessionIdx !== -1) {
+        const s = currentUserData.sessions[sessionIdx];
+        const done = isSessionCompleted(s);
+        if (done) heroCard.classList.add("completed");
+
+        headingEl.textContent = `الجلسة التدريبية ${s.id} (الأسبوع ${s.week})`;
+        statusBadge.className = done ? "badge badge-green" : "badge badge-blue";
+        statusBadge.textContent = done ? "مكتملة بالكامل ✓" : "يوم تمرين مجدول";
+        descEl.textContent = `مدة الثبات: ${s.holdSec} ثانية لكل تمرين • ${s.sets} مجموعات • راحة ${s.restSec} ثانية بين المجموعات.`;
+
+        html += `
+          <div class="card">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+              <button type="button" class="btn btn-primary btn-block" onclick="openSession(${sessionIdx})">
+                ${done ? "📋 مراجعة تمارين الجلسة" : "▶ ابدأ تمرين هذه الجلسة الآن"}
+              </button>
+            </div>
+            <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 10px;">التمارين المقررة في هذا اليوم:</h3>
+        `;
+
+        EXERCISES.forEach((ex, exIdx) => {
+          const exDone = isExerciseCompleted(s, ex.id);
+          const doneCount = s.progress[ex.id].filter(Boolean).length;
+          html += `
+            <div class="session-row ${exDone ? "done" : ""}" onclick="activeSessionIdx=${sessionIdx}; openExercise(${exIdx});">
+              <div>
+                <strong style="font-size: 0.92rem;">${exDone ? "✓ " : ""}${ex.name}</strong>
+                <div class="muted" style="font-size: 0.78rem;">المجموعات المنجزة: ${doneCount} / ${s.sets}</div>
+              </div>
+              <span class="badge ${exDone ? "badge-green" : "badge-blue"}">ابدأ ←</span>
+            </div>
+          `;
+        });
+
+        html += `</div>`;
+      } else if (isRestDay) {
+        headingEl.textContent = "🌿 يوم راحة واستشفاء عضلي";
+        statusBadge.className = "badge badge-indigo";
+        statusBadge.textContent = "استشفاء الأوتار";
+        descEl.textContent = "تحتاج الأوتار والأربطة إلى 48 ساعة من الراحة بعد التمارين الأيزومترية لبناء الصلابة والقوة دون إجهاد.";
+
+        const nextSessionIdx = currentUserData.sessions.findIndex((s) => s.date > iso && !isSessionCompleted(s));
+        html += `
+          <div class="card">
+            <h3 style="font-size: 0.98rem; font-weight: 800; margin-bottom: 8px;">توصيات يوم الراحة والتغذية:</h3>
+            <ul style="padding-right: 18px; color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 14px;">
+              <li>الالتزام بحصتك اليومية من البروتين لدعم استشفاء الألياف العضلية.</li>
+              <li>شرب 2.5 إلى 3 لتر من الماء لدعم مرونة الأوتار والمفاصل.</li>
+              <li>تسجيل قياساتك البدنية أو إجابة الأسئلة اليومية لمتابعة التطور.</li>
+            </ul>
+            ${nextSessionIdx !== -1 ? `
+              <button type="button" class="btn btn-primary btn-block" onclick="openSession(${nextSessionIdx})">
+                الانتقال للجلسة القادمة (الجلسة ${currentUserData.sessions[nextSessionIdx].id}) ←
+              </button>
+            ` : ""}
+          </div>
+        `;
+      } else {
+        headingEl.textContent = currentUserData.scheduleChosen ? "يوم خارج نطاق الجدول الحالي" : "ابدأ جدولك من هذا اليوم";
+        statusBadge.className = "badge badge-amber";
+        statusBadge.textContent = "غير مجدول";
+        descEl.textContent = "يمكنك اعتماد هذا التاريخ ليكون اليوم الأول في خطة الـ 4 أسابيع (12 جلسة تدريبية).";
+
+        html += `
+          <div class="card">
+            <button type="button" class="btn btn-primary btn-block" onclick="setPlanStartDate('${iso}')">
+              ✨ اعتمد ${formattedDate} كبداية الجدول الرياضي
+            </button>
+          </div>
+        `;
+      }
+
+      if (currentUserData.scheduleChosen && currentUserData.startDate !== iso) {
+        html += `
+          <div class="card" style="text-align: center;">
+            <p class="muted" style="font-size: 0.82rem; margin-bottom: 10px;">هل ترغب في إعادة ضبط بداية الخطة لتبدأ من هذا اليوم؟</p>
+            <button type="button" class="btn btn-outline btn-block" onclick="setPlanStartDate('${iso}')">
+              📅 اجعل هذا اليوم هو بداية الجدول
+            </button>
+          </div>
+        `;
+      }
+
+      const dayVitals = (currentUserData.vitals || []).filter((v) => v.date === iso);
+      html += `
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <strong style="font-size: 0.96rem;">📏 المقاييس البدنية في هذا اليوم</strong>
+            <button type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;" onclick="openVitalForm('${iso}')">+ إضافة قياس</button>
+          </div>
+      `;
+
+      if (dayVitals.length === 0) {
+        html += `<p class="muted" style="font-size: 0.84rem;">لا توجد قياسات بدنية مسجلة في هذا التاريخ.</p>`;
+      } else {
+        dayVitals.forEach((v) => {
+          html += `
+            <div style="background: var(--surface-inset); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.86rem;">
+              ${v.weight ? `<span>⚖️ الوزن: <strong>${v.weight} كجم</strong></span> • ` : ""}
+              ${v.waist ? `<span>📐 الخصر: <strong>${v.waist} سم</strong></span> • ` : ""}
+              ${v.chest ? `<span>🫁 الصدر: <strong>${v.chest} سم</strong></span> • ` : ""}
+              ${v.arm ? `<span>💪 الذراع: <strong>${v.arm} سم</strong></span>` : ""}
+              ${v.notes ? `<div class="muted" style="font-size: 0.78rem; margin-top: 4px;">${v.notes}</div>` : ""}
+            </div>
+          `;
+        });
+      }
+      html += `</div>`;
+
+      dynContainer.innerHTML = html;
+    }
+
+    /* ==================== ALL 12 SESSIONS PAGE ==================== */
+    function renderAllSessionsPage() {
       const container = document.getElementById("sessions-list");
       let html = "";
 
@@ -1533,12 +2826,12 @@
                 <span class="badge ${done ? "badge-green" : "badge-blue"}">الأسبوع ${s.week}</span>
                 ${done ? `<span class="badge badge-green">مكتملة ✓</span>` : ""}
               </div>
-              <div class="muted" style="font-size: 0.83rem; margin-top: 4px;">
+              <div class="muted" style="font-size: 0.82rem; margin-top: 4px;">
                 📅 ${formatArabicDate(s.date)} • ثبات ${s.holdSec}ث × ${s.sets} مجموعات
               </div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span style="font-weight:800; font-size:0.88rem; color:${done ? "#34d399" : "#94a3b8"};">
+              <span style="font-weight:800; font-size:0.86rem; color:${done ? "var(--green)" : "var(--text-muted)"};">
                 ${completedExCount}/${EXERCISES.length}
               </span>
               ${done ? `<button type="button" class="btn btn-undo" onclick="event.stopPropagation(); undoSession(${idx})">إلغاء ↺</button>` : `<span style="color:var(--primary); font-weight:900;">←</span>`}
@@ -1561,11 +2854,11 @@
         s.progress[ex.id] = Array(s.sets).fill(false);
       });
       saveCurrentUser();
-      renderHomePage();
+      renderAllSessionsPage();
       showToast(`تم إلغاء إنهاء الجلسة ${s.id}`);
     }
 
-    /* ==================== SESSION PAGE ==================== */
+    /* ==================== SESSION DETAILS PAGE ==================== */
     function renderSessionPage() {
       const s = currentUserData.sessions[activeSessionIdx];
       if (!s) return;
@@ -1575,7 +2868,7 @@
       document.getElementById("session-week-badge").textContent = `الأسبوع ${s.week} من 4`;
       document.getElementById("session-title").textContent = `الجلسة ${s.id} (${formatArabicDate(s.date)})`;
       document.getElementById("session-meta").textContent =
-        `مدة الثبات المطلوبة: ${s.holdSec} ثانية • عدد المجموعات: ${s.sets} • الراحة: ${s.restSec} ثانية`;
+        `مدة الثبات: ${s.holdSec} ثانية • عدد المجموعات: ${s.sets} • الراحة: ${s.restSec} ثانية`;
 
       const headerCard = document.getElementById("session-header-card");
       headerCard.classList.toggle("completed", done);
@@ -1600,17 +2893,17 @@
         });
 
         html += `
-          <div class="card ${exDone ? "completed" : ""}" style="cursor:pointer;" onclick="openExercise(${exIdx})">
+          <div class="card interactive ${exDone ? "completed" : ""}" style="cursor:pointer;" onclick="openExercise(${exIdx})">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div>
-                <h3 style="font-size:1.05rem; font-weight:800; color:${exDone ? "#6ee7b7" : "#f8fafc"};">
+                <h3 style="font-size:1rem; font-weight:800; color:${exDone ? "var(--green)" : "var(--text)"};">
                   ${exDone ? "✓ " : ""}${ex.name}
                 </h3>
-                <p class="muted" style="font-size:0.82rem; margin-top:2px;">${ex.muscles}</p>
+                <p class="muted" style="font-size:0.8rem; margin-top:2px;">${ex.muscles}</p>
               </div>
               <div style="display:flex; gap:6px; align-items:center;">
-                ${setsArr.some(Boolean) ? `<button type="button" class="btn btn-undo" onclick="event.stopPropagation(); undoExercise(${exIdx})">إلغاء الإنهاء ↺</button>` : ""}
-                <span class="btn btn-primary" style="padding:7px 12px; font-size:0.82rem;">ابدأ ←</span>
+                ${setsArr.some(Boolean) ? `<button type="button" class="btn btn-undo" onclick="event.stopPropagation(); undoExercise(${exIdx})">إلغاء ↺</button>` : ""}
+                <span class="btn btn-primary" style="padding:7px 12px; font-size:0.8rem;">ابدأ ←</span>
               </div>
             </div>
             <div class="set-pills">${pillsHtml}</div>
@@ -1656,7 +2949,15 @@
       navigateTo("page-exercise", true);
     }
 
-    /* ==================== EXERCISE & FINITE TIMER PAGE ==================== */
+    /* ==================== EXERCISE & CIRCULAR TIMER ==================== */
+    function setRingProgress(circleId, remaining, total) {
+      const circle = document.getElementById(circleId);
+      if (!circle) return;
+      const ratio = total > 0 ? Math.max(0, Math.min(1, remaining / total)) : 0;
+      const offset = RING_CIRCUMFERENCE * (1 - ratio);
+      circle.style.strokeDashoffset = offset;
+    }
+
     function renderExercisePage() {
       const s = currentUserData.sessions[activeSessionIdx];
       const ex = EXERCISES[activeExerciseIdx];
@@ -1664,7 +2965,7 @@
 
       document.getElementById("ex-top-title").textContent = `الجلسة ${s.id} • تمرين ${activeExerciseIdx + 1}/${EXERCISES.length}`;
       document.getElementById("ex-title").textContent = ex.name;
-      document.getElementById("ex-muscles").textContent = `العضلات المستهدفة: ${ex.muscles}`;
+      document.getElementById("ex-muscles").textContent = `العضلات: ${ex.muscles}`;
       document.getElementById("ex-set-badge").textContent = `المجموعة ${activeSetIdx + 1} من ${s.sets}`;
       document.getElementById("ex-set-badge").className = isSetDone ? "badge badge-green" : "badge badge-blue";
 
@@ -1689,13 +2990,16 @@
       stopAllTimers();
       const s = currentUserData.sessions[activeSessionIdx];
       timerPhase = "idle";
+      timerTotal = s.holdSec;
       timerRemaining = s.holdSec;
 
       const panel = document.getElementById("timer-panel");
       panel.className = "timer-panel prep";
-      document.getElementById("timer-phase-label").textContent = `الهدف المحدد للجلسة: ${s.holdSec} ثانية`;
+      document.getElementById("timer-phase-label").textContent = `الهدف المحدد: ${s.holdSec} ثانية`;
       document.getElementById("timer-digits").textContent = formatMMSS(s.holdSec);
+      document.getElementById("timer-ring-sub").textContent = "ثانية ثبات";
       document.getElementById("timer-sub-hint").textContent = "عند الضغط على ابدأ: 5 ثوانٍ للاستعداد ثم العد التنازلي للثبات";
+      setRingProgress("ex-ring-circle", 1, 1);
 
       document.getElementById("btn-timer-start").style.display = "inline-flex";
       document.getElementById("btn-timer-start").textContent = "▶ ابدأ المؤقت";
@@ -1709,11 +3013,14 @@
 
       if (timerPhase === "idle") {
         timerPhase = "prep";
+        timerTotal = 5;
         timerRemaining = 5;
         panel.className = "timer-panel prep";
         document.getElementById("timer-phase-label").textContent = "⏳ استعد واتخذ الوضعية الصحيحة...";
         document.getElementById("timer-digits").textContent = formatMMSS(timerRemaining);
+        document.getElementById("timer-ring-sub").textContent = "استعداد";
         document.getElementById("timer-sub-hint").textContent = "سيبدأ عدّ الثبات تلقائياً بعد 5 ثوانٍ";
+        setRingProgress("ex-ring-circle", timerRemaining, timerTotal);
         playBeep(440, 0.12);
       } else {
         document.getElementById("timer-phase-label").textContent =
@@ -1729,29 +3036,31 @@
         if (timerPhase === "prep") {
           if (timerRemaining > 0) {
             document.getElementById("timer-digits").textContent = formatMMSS(timerRemaining);
+            setRingProgress("ex-ring-circle", timerRemaining, timerTotal);
             if (timerRemaining <= 3) playBeep(520, 0.1);
           } else {
-            // Switch to active hold phase
             timerPhase = "work";
+            timerTotal = s.holdSec;
             timerRemaining = s.holdSec;
             panel.className = "timer-panel work";
             document.getElementById("timer-phase-label").textContent = "🔥 اثبت الآن — استمر في الزفير ببطء!";
             document.getElementById("timer-digits").textContent = formatMMSS(timerRemaining);
+            document.getElementById("timer-ring-sub").textContent = "ثبات عضلي";
             document.getElementById("timer-sub-hint").textContent = "حافظ على شد العضلات وتجنب كتم النفس";
+            setRingProgress("ex-ring-circle", timerRemaining, timerTotal);
             playBeep(880, 0.25);
           }
         } else if (timerPhase === "work") {
           if (timerRemaining > 0) {
             document.getElementById("timer-digits").textContent = formatMMSS(timerRemaining);
+            setRingProgress("ex-ring-circle", timerRemaining, timerTotal);
             if (timerRemaining === Math.floor(s.holdSec / 2)) {
               document.getElementById("timer-sub-hint").textContent = "🌬️ منتصف الوقت — واصل التنفس بهدوء";
               playBeep(600, 0.1);
             }
-            if (timerRemaining <= 3) {
-              playBeep(660, 0.1);
-            }
+            if (timerRemaining <= 3) playBeep(660, 0.1);
           } else {
-            // Timer finished automatically!
+            setRingProgress("ex-ring-circle", 0, timerTotal);
             stopAllTimers();
             playSuccessChime();
             completeCurrentSet(true);
@@ -1784,15 +3093,13 @@
       };
       saveCurrentUser();
 
-      // Check if whole session is now complete
       if (isSessionCompleted(s)) {
-        showToast(`🎉 مبروك! أنهيت الجلسة ${s.id} بالكامل وتحولت للأخضر!`);
+        showToast(`🎉 مبروك! أنهيت الجلسة ${s.id} بالكامل!`);
         navHistory = ["page-home", "page-session"];
         navigateTo("page-session", false);
         return;
       }
 
-      // Otherwise exit automatically to Rest Page!
       navHistory = ["page-home", "page-session"];
       navigateTo("page-rest", true);
     }
@@ -1806,41 +3113,27 @@
       showToast("تم إلغاء إنهاء هذه المجموعة");
     }
 
-    /* ==================== REST PAGE & AUTO TRANSITION ==================== */
+    /* ==================== REST PAGE ==================== */
     function getNextStepTarget() {
       const s = currentUserData.sessions[activeSessionIdx];
       const ex = EXERCISES[activeExerciseIdx];
       const setsArr = s.progress[ex.id];
 
-      // 1. Check next uncompleted set in current exercise
       for (let i = activeSetIdx + 1; i < setsArr.length; i++) {
-        if (!setsArr[i]) {
-          return { exIdx: activeExerciseIdx, setIdx: i, isNewExercise: false };
-        }
+        if (!setsArr[i]) return { exIdx: activeExerciseIdx, setIdx: i, isNewExercise: false };
       }
-      const anyRemainingInCurrent = setsArr.findIndex((v) => !v);
-      if (anyRemainingInCurrent !== -1) {
-        return { exIdx: activeExerciseIdx, setIdx: anyRemainingInCurrent, isNewExercise: false };
-      }
+      const anyRemaining = setsArr.findIndex((v) => !v);
+      if (anyRemaining !== -1) return { exIdx: activeExerciseIdx, setIdx: anyRemaining, isNewExercise: false };
 
-      // 2. Check next exercise in session
       for (let eIdx = activeExerciseIdx + 1; eIdx < EXERCISES.length; eIdx++) {
-        const nextEx = EXERCISES[eIdx];
-        const nextSet = s.progress[nextEx.id].findIndex((v) => !v);
-        if (nextSet !== -1) {
-          return { exIdx: eIdx, setIdx: nextSet, isNewExercise: true };
-        }
+        const nextSet = s.progress[EXERCISES[eIdx].id].findIndex((v) => !v);
+        if (nextSet !== -1) return { exIdx: eIdx, setIdx: nextSet, isNewExercise: true };
       }
 
-      // 3. Wrap around to any earlier uncompleted exercise
       for (let eIdx = 0; eIdx < EXERCISES.length; eIdx++) {
-        const nextEx = EXERCISES[eIdx];
-        const nextSet = s.progress[nextEx.id].findIndex((v) => !v);
-        if (nextSet !== -1) {
-          return { exIdx: eIdx, setIdx: nextSet, isNewExercise: true };
-        }
+        const nextSet = s.progress[EXERCISES[eIdx].id].findIndex((v) => !v);
+        if (nextSet !== -1) return { exIdx: eIdx, setIdx: nextSet, isNewExercise: true };
       }
-
       return null;
     }
 
@@ -1859,20 +3152,24 @@
         nextInfoEl.textContent = "أنهيت جميع تمارين الجلسة!";
       } else if (nextTarget.isNewExercise) {
         const nextExObj = EXERCISES[nextTarget.exIdx];
-        nextInfoEl.textContent = `الخطوة التالية: الانتقال إلى التمرين التالي ← ${nextExObj.name} (المجموعة ${nextTarget.setIdx + 1})`;
+        nextInfoEl.textContent = `التالي: ${nextExObj.name} (المجموعة ${nextTarget.setIdx + 1})`;
       } else {
-        nextInfoEl.textContent = `الخطوة التالية: المجموعة ${nextTarget.setIdx + 1} من ${s.sets} لنفس التمرين (${completedEx.shortName})`;
+        nextInfoEl.textContent = `التالي: المجموعة ${nextTarget.setIdx + 1} من ${s.sets} لنفس التمرين (${completedEx.shortName})`;
       }
 
+      restTotal = s.restSec;
       restRemaining = s.restSec;
       document.getElementById("rest-digits").textContent = formatMMSS(restRemaining);
+      setRingProgress("rest-ring-circle", restRemaining, restTotal);
 
       restInterval = setInterval(() => {
         restRemaining--;
         if (restRemaining > 0) {
           document.getElementById("rest-digits").textContent = formatMMSS(restRemaining);
+          setRingProgress("rest-ring-circle", restRemaining, restTotal);
           if (restRemaining <= 3) playBeep(550, 0.1);
         } else {
+          setRingProgress("rest-ring-circle", 0, restTotal);
           stopAllTimers();
           playBeep(820, 0.22);
           proceedFromRest();
@@ -1912,7 +3209,622 @@
       }
     }
 
-    /* ==================== NOTIFICATIONS PAGE ==================== */
+    /* ==================== PHYSICAL METRICS, DAILY QUESTIONS & DIET (CENTER NAV) ==================== */
+    function switchPhysicalSubTab(tab) {
+      activePhysicalSubTab = tab;
+      document.getElementById("subtab-metrics").classList.toggle("active", tab === "metrics");
+      document.getElementById("subtab-questions").classList.toggle("active", tab === "questions");
+      document.getElementById("subtab-diet").classList.toggle("active", tab === "diet");
+
+      document.getElementById("subview-metrics").style.display = tab === "metrics" ? "block" : "none";
+      document.getElementById("subview-questions").style.display = tab === "questions" ? "block" : "none";
+      document.getElementById("subview-diet").style.display = tab === "diet" ? "block" : "none";
+
+      if (tab === "metrics") renderPhysicalMetricsView();
+      if (tab === "questions") renderDailyQuestionsView();
+      if (tab === "diet") renderDietPlanView();
+    }
+
+    function clearInlineVitalInputs() {
+      const dateEl = document.getElementById("inline-vital-date");
+      if (dateEl) dateEl.value = getTodayISO();
+      ["inline-vital-weight", "inline-vital-bodyfat", "inline-vital-waist", "inline-vital-chest", "inline-vital-arm", "inline-vital-thigh", "inline-vital-neck", "inline-vital-maxhold", "inline-vital-notes"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+    }
+
+    function openVitalForm(presetDateISO = null) {
+      document.getElementById("vital-date").value = presetDateISO || getTodayISO();
+      document.getElementById("vital-weight").value = "";
+      document.getElementById("vital-bodyfat").value = "";
+      document.getElementById("vital-waist").value = "";
+      document.getElementById("vital-chest").value = "";
+      document.getElementById("vital-arm").value = "";
+      document.getElementById("vital-thigh").value = "";
+      document.getElementById("vital-neck").value = "";
+      document.getElementById("vital-maxhold").value = "";
+      document.getElementById("vital-notes").value = "";
+      navigateTo("page-vital-form", true);
+    }
+
+    function estimateBodyFatNavy(waistCm, neckCm, heightCm) {
+      if (!waistCm || !neckCm || !heightCm || waistCm <= neckCm) return null;
+      const bf = 495 / (1.0324 - 0.19077 * Math.log10(waistCm - neckCm) + 0.15456 * Math.log10(heightCm)) - 450;
+      if (isNaN(bf) || bf < 3 || bf > 60) return null;
+      return Number(bf.toFixed(1));
+    }
+
+    function saveVitalEntry(e, isInline = false) {
+      e.preventDefault();
+      const prefix = isInline ? "inline-" : "";
+      const date = document.getElementById(`${prefix}vital-date`).value || getTodayISO();
+      const weight = Number(document.getElementById(`${prefix}vital-weight`).value) || null;
+      let bodyFat = Number(document.getElementById(`${prefix}vital-bodyfat`).value) || null;
+      const waist = Number(document.getElementById(`${prefix}vital-waist`).value) || null;
+      const chest = Number(document.getElementById(`${prefix}vital-chest`).value) || null;
+      const arm = Number(document.getElementById(`${prefix}vital-arm`).value) || null;
+      const thigh = Number(document.getElementById(`${prefix}vital-thigh`).value) || null;
+      const neck = Number(document.getElementById(`${prefix}vital-neck`).value) || null;
+      const maxHold = Number(document.getElementById(`${prefix}vital-maxhold`).value) || null;
+      const notes = document.getElementById(`${prefix}vital-notes`).value.trim();
+
+      if (!weight && !bodyFat && !waist && !chest && !arm && !thigh && !maxHold) {
+        showToast("يرجى إدخال مقياس بدني واحد على الأقل");
+        return;
+      }
+
+      if (!bodyFat && waist && neck) {
+        const hCm = Number(currentUserData.profile?.heightCm);
+        if (hCm > 0) {
+          bodyFat = estimateBodyFatNavy(waist, neck, hCm);
+        }
+      }
+
+      currentUserData.vitals.push({
+        id: Date.now(),
+        date,
+        weight,
+        bodyFat,
+        waist,
+        chest,
+        arm,
+        thigh,
+        neck,
+        maxHold,
+        notes
+      });
+
+      currentUserData.vitals.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+      saveCurrentUser();
+      showToast("✅ تم حفظ القياس البدني وتحديث البيانات");
+
+      if (isInline) {
+        clearInlineVitalInputs();
+        renderPhysicalMetricsView();
+      } else {
+        goBack();
+      }
+    }
+
+    function deleteVitalEntry(id) {
+      askConfirm("هل تريد حذف هذا القياس البدني من السجل؟", () => {
+        currentUserData.vitals = currentUserData.vitals.filter((v) => v.id !== id);
+        saveCurrentUser();
+        renderPhysicalMetricsView();
+        showToast("تم حذف القياس");
+      });
+    }
+
+    function switchVitalChart(type) {
+      activeVitalChart = type;
+      document.querySelectorAll(".chart-tab").forEach((t) => t.classList.remove("active"));
+      document.getElementById(`ctab-${type}`).classList.add("active");
+      renderVitalsChart();
+    }
+
+    function renderVitalsPage() {
+      clearInlineVitalInputs();
+      switchPhysicalSubTab(activePhysicalSubTab);
+    }
+
+    function renderPhysicalMetricsView() {
+      if (!currentUserData) return;
+      const dateEl = document.getElementById("inline-vital-date");
+      if (dateEl && !dateEl.value) dateEl.value = getTodayISO();
+
+      const list = currentUserData.vitals || [];
+      const latestW = [...list].reverse().find((v) => v.weight);
+      const latestBF = [...list].reverse().find((v) => v.bodyFat);
+      const latestTorso = [...list].reverse().find((v) => v.waist || v.chest);
+      const latestLimbs = [...list].reverse().find((v) => v.arm || v.thigh);
+      const latestHold = [...list].reverse().find((v) => v.maxHold);
+
+      const hCm = Number(currentUserData.profile?.heightCm);
+      const targetW = Number(currentUserData.profile?.targetWeight);
+      let bmiBadge = `<span class="badge badge-blue">أضف الطول لحساب BMI</span>`;
+      if (latestW && hCm > 0) {
+        const bmi = (latestW.weight / Math.pow(hCm / 100, 2)).toFixed(1);
+        const cls = bmi < 18.5 ? "badge-amber" : bmi < 25 ? "badge-green" : "badge-amber";
+        const status = bmi < 18.5 ? "نحافة" : bmi < 25 ? "وزن مثالي ✓" : "زيادة وزن";
+        bmiBadge = `<span class="badge ${cls}">BMI: ${bmi} (${status})</span>`;
+      }
+
+      document.getElementById("vitals-kpi-grid").innerHTML = `
+        <div class="vital-kpi">
+          <span class="muted" style="font-size:0.78rem;">⚖️ الوزن الحالي</span>
+          <div class="vital-kpi-val">${latestW ? `${latestW.weight} <small style="font-size:0.75rem;">كجم</small>` : "--"}</div>
+          <div>${bmiBadge}</div>
+        </div>
+        <div class="vital-kpi">
+          <span class="muted" style="font-size:0.78rem;">🔥 نسبة الدهون / الثبات</span>
+          <div class="vital-kpi-val">${latestBF ? `${latestBF.bodyFat}%` : latestHold ? `${latestHold.maxHold} <small style="font-size:0.75rem;">ث</small>` : "--"}</div>
+          <span class="muted" style="font-size:0.74rem;">${targetW ? `الوزن المستهدف: ${targetW} كجم` : (latestHold ? `أقصى ثبات: ${latestHold.maxHold} ثانية` : "تكوين الجسم")}</span>
+        </div>
+        <div class="vital-kpi">
+          <span class="muted" style="font-size:0.78rem;">📐 الخصر والصدر</span>
+          <div class="vital-kpi-val" style="font-size:1.18rem;">
+            ${latestTorso ? `${latestTorso.waist || "--"} / ${latestTorso.chest || "--"} <small style="font-size:0.72rem;">سم</small>` : "--"}
+          </div>
+          <span class="muted" style="font-size:0.74rem;">خصر / صدر</span>
+        </div>
+        <div class="vital-kpi">
+          <span class="muted" style="font-size:0.78rem;">💪 الذراع والفخذ</span>
+          <div class="vital-kpi-val" style="font-size:1.18rem;">
+            ${latestLimbs ? `${latestLimbs.arm || "--"} / ${latestLimbs.thigh || "--"} <small style="font-size:0.72rem;">سم</small>` : "--"}
+          </div>
+          <span class="muted" style="font-size:0.74rem;">ذراع / فخذ</span>
+        </div>
+      `;
+
+      renderVitalsChart();
+
+      const histEl = document.getElementById("vitals-history-list");
+      if (list.length === 0) {
+        histEl.innerHTML = `<p class="muted" style="text-align:center; padding:12px 0;">لا توجد قياسات مسجلة بعد — أدخل أرقامك في النموذج بالأعلى.</p>`;
+        return;
+      }
+
+      let histHtml = "";
+      [...list].reverse().forEach((v) => {
+        histHtml += `
+          <div style="background: var(--surface-inset); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <strong style="font-size:0.86rem;">📅 ${formatArabicDate(v.date)}</strong>
+                ${v.bodyFat ? `<span class="badge badge-blue">دهون ${v.bodyFat}%</span>` : ""}
+                ${v.maxHold ? `<span class="badge badge-green">ثبات ${v.maxHold}ث</span>` : ""}
+              </div>
+              <div style="font-size: 0.84rem; color: var(--text-secondary);">
+                ${v.weight ? `⚖️ الوزن: <strong>${v.weight} كجم</strong> • ` : ""}
+                ${v.waist ? `📐 الخصر: <strong>${v.waist} سم</strong> • ` : ""}
+                ${v.chest ? `🫁 الصدر: <strong>${v.chest} سم</strong> • ` : ""}
+                ${v.arm ? `💪 الذراع: <strong>${v.arm} سم</strong> • ` : ""}
+                ${v.thigh ? `🦵 الفخذ: <strong>${v.thigh} سم</strong>` : ""}
+              </div>
+              ${v.notes ? `<div class="muted" style="font-size:0.78rem; margin-top:4px;">📝 ${v.notes}</div>` : ""}
+            </div>
+            <button type="button" class="btn btn-danger-ghost" style="padding: 5px 9px; font-size: 0.76rem;" onclick="deleteVitalEntry(${v.id})">حذف</button>
+          </div>
+        `;
+      });
+      histEl.innerHTML = histHtml;
+    }
+
+    function renderVitalsChart() {
+      const container = document.getElementById("vitals-chart-container");
+      const list = currentUserData.vitals || [];
+
+      let filtered = [];
+      if (activeVitalChart === "weight") filtered = list.filter((v) => v.weight).slice(-8);
+      if (activeVitalChart === "torso") filtered = list.filter((v) => v.waist || v.chest).slice(-8);
+      if (activeVitalChart === "limbs") filtered = list.filter((v) => v.arm || v.thigh).slice(-8);
+      if (activeVitalChart === "bodyfat") filtered = list.filter((v) => v.bodyFat).slice(-8);
+
+      if (filtered.length < 2) {
+        container.innerHTML = `<p class="muted" style="text-align:center; padding: 18px 8px; font-size:0.82rem;">سجّل قياسين على الأقل لهذا المؤشر لعرض الرسم البياني التفاعلي.</p>`;
+        return;
+      }
+
+      const w = 340;
+      const h = 135;
+      const padX = 24;
+      const padY = 20;
+
+      let vals1 = [];
+      let vals2 = [];
+      if (activeVitalChart === "weight") vals1 = filtered.map((v) => v.weight);
+      if (activeVitalChart === "bodyfat") vals1 = filtered.map((v) => v.bodyFat);
+      if (activeVitalChart === "torso") {
+        vals1 = filtered.filter((v) => v.chest).map((v) => v.chest);
+        vals2 = filtered.filter((v) => v.waist).map((v) => v.waist);
+      }
+      if (activeVitalChart === "limbs") {
+        vals1 = filtered.filter((v) => v.thigh).map((v) => v.thigh);
+        vals2 = filtered.filter((v) => v.arm).map((v) => v.arm);
+      }
+
+      const allVals = [...vals1, ...vals2];
+      if (allVals.length < 2) {
+        container.innerHTML = `<p class="muted" style="text-align:center; padding: 18px 8px; font-size:0.82rem;">سجّل قياسين على الأقل لهذا المؤشر لعرض المنحنى.</p>`;
+        return;
+      }
+
+      const minV = Math.min(...allVals) - 3;
+      const maxV = Math.max(...allVals) + 3;
+      const span = Math.max(1, maxV - minV);
+
+      const getCoords = (arr) => arr.map((val, i) => {
+        const x = arr.length === 1 ? w / 2 : padX + (i * (w - padX * 2)) / (arr.length - 1);
+        const y = h - padY - ((val - minV) / span) * (h - padY * 2);
+        return { x, y, val };
+      });
+
+      const textFill1 = isDarkTheme ? "#e0f2fe" : "#0369a1";
+      const textFill2 = isDarkTheme ? "#a7f3d0" : "#047857";
+      const strokeBg = isDarkTheme ? "#060913" : "#ffffff";
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;">`;
+      svg += `<line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="rgba(148,163,184,0.2)" stroke-dasharray="3,3"/>`;
+      svg += `<line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(148,163,184,0.2)"/>`;
+
+      if (vals1.length > 0) {
+        const pts1 = getCoords(vals1);
+        const poly1 = pts1.map((p) => `${p.x},${p.y}`).join(" ");
+        svg += `<polyline fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${poly1}"/>`;
+        pts1.forEach((p) => {
+          svg += `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#0284c7" stroke="${strokeBg}" stroke-width="1.5"/>`;
+          svg += `<text x="${p.x}" y="${p.y - 8}" fill="${textFill1}" font-size="10" font-weight="bold" text-anchor="middle">${p.val}</text>`;
+        });
+      }
+
+      if (vals2.length > 0) {
+        const pts2 = getCoords(vals2);
+        const poly2 = pts2.map((p) => `${p.x},${p.y}`).join(" ");
+        svg += `<polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly2}"/>`;
+        pts2.forEach((p) => {
+          svg += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#10b981" stroke="${strokeBg}" stroke-width="1.5"/>`;
+          svg += `<text x="${p.x}" y="${p.y + 14}" fill="${textFill2}" font-size="9.5" font-weight="bold" text-anchor="middle">${p.val}</text>`;
+        });
+      }
+
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    /* ==================== DAILY CHECK-IN QUESTIONS ==================== */
+    function selectChoiceChip(groupName, val) {
+      dqChoices[groupName] = val;
+      const container = document.getElementById(`chips-${groupName}`);
+      if (!container) return;
+      container.querySelectorAll(".choice-chip").forEach((btn) => {
+        btn.classList.toggle("selected", btn.getAttribute("data-val") === val);
+      });
+    }
+
+    function loadDailyCheckinForDate(dateISO) {
+      const existing = (currentUserData.dailyCheckins || []).find((c) => c.date === dateISO);
+      const latest = (currentUserData.dailyCheckins || []).slice(-1)[0];
+      const src = existing || latest || {
+        goal: "maintain",
+        activity: "moderate",
+        sleep: "normal",
+        hunger: "balanced",
+        meals: 3,
+        water: "",
+        adherence: "full"
+      };
+
+      selectChoiceChip("goal", src.goal || "maintain");
+      selectChoiceChip("activity", src.activity || "moderate");
+      selectChoiceChip("sleep", src.sleep || "normal");
+      selectChoiceChip("hunger", src.hunger || "balanced");
+      selectChoiceChip("adherence", src.adherence || "full");
+      document.getElementById("dq-meals").value = String(src.meals || 3);
+      document.getElementById("dq-water").value = existing && existing.water ? existing.water : "";
+    }
+
+    function renderDailyQuestionsView() {
+      if (!currentUserData) return;
+      const dateInput = document.getElementById("dq-date");
+      if (!dateInput.value) dateInput.value = getTodayISO();
+      loadDailyCheckinForDate(dateInput.value);
+
+      const listEl = document.getElementById("daily-checkins-list");
+      const checkins = currentUserData.dailyCheckins || [];
+      if (checkins.length === 0) {
+        listEl.innerHTML = `<p class="muted" style="font-size:0.84rem;">لم تسجل إجابات يومية بعد. املأ النموذج بالأعلى لضبط نظامك الغذائي.</p>`;
+        return;
+      }
+
+      const goalNames = { cut: "🔥 تنشيف", maintain: "⚖️ ثبات وشد", bulk: "💪 تضخيم عضلي" };
+      const adhNames = { full: "✅ التزام كامل", partial: "⚠️ التزام جزئي", off: "❌ خارج النظام" };
+
+      let html = "";
+      [...checkins].reverse().slice(0, 7).forEach((c) => {
+        html += `
+          <div style="background: var(--surface-inset); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div>
+              <strong style="font-size:0.84rem;">📅 ${formatArabicDate(c.date)}</strong>
+              <div class="muted" style="font-size:0.78rem;">${goalNames[c.goal] || ""} • ${c.meals} وجبات • 💧 ${c.water || 0} أكواب ماء</div>
+            </div>
+            <span class="badge badge-blue">${adhNames[c.adherence] || ""}</span>
+          </div>
+        `;
+      });
+      listEl.innerHTML = html;
+    }
+
+    function saveDailyCheckin(e) {
+      e.preventDefault();
+      const date = document.getElementById("dq-date").value || getTodayISO();
+      const meals = Number(document.getElementById("dq-meals").value) || 3;
+      const water = Number(document.getElementById("dq-water").value) || 0;
+
+      const entry = {
+        date,
+        goal: dqChoices.goal,
+        activity: dqChoices.activity,
+        sleep: dqChoices.sleep,
+        hunger: dqChoices.hunger,
+        meals,
+        water,
+        adherence: dqChoices.adherence
+      };
+
+      const idx = currentUserData.dailyCheckins.findIndex((c) => c.date === date);
+      if (idx !== -1) {
+        currentUserData.dailyCheckins[idx] = entry;
+      } else {
+        currentUserData.dailyCheckins.push(entry);
+        currentUserData.dailyCheckins.sort((a, b) => a.date.localeCompare(b.date));
+      }
+
+      saveCurrentUser();
+      showToast("✅ تم حفظ إجاباتك وضبط النظام الغذائي المناسب لك!");
+      switchPhysicalSubTab("diet");
+    }
+
+    /* ==================== PERSONALIZED NUTRITION PLAN CALCULATOR ==================== */
+    function renderDietPlanView() {
+      if (!currentUserData) return;
+      const latestWObj = [...(currentUserData.vitals || [])].reverse().find((v) => v.weight);
+      const weight = latestWObj ? latestWObj.weight : 67;
+      const height = Number(currentUserData.profile?.heightCm) || 172;
+      const latestCheckin = (currentUserData.dailyCheckins || []).slice(-1)[0] || {
+        goal: "maintain",
+        activity: "moderate",
+        sleep: "normal",
+        hunger: "balanced",
+        meals: 3,
+        water: 8,
+        adherence: "full"
+      };
+
+      const bmr = 10 * weight + 6.25 * height - 5 * 20 + 5;
+      const actMult = latestCheckin.activity === "low" ? 1.35 : latestCheckin.activity === "high" ? 1.72 : 1.55;
+      let tdee = Math.round(bmr * actMult);
+
+      let targetCalories = tdee;
+      let proteinPerKg = 1.8;
+      let goalTitle = "⚖️ ثبات وشد الجسم";
+
+      if (latestCheckin.goal === "cut") {
+        targetCalories = Math.max(1500, tdee - 420);
+        proteinPerKg = 2.1;
+        goalTitle = "🔥 تنشيف وخسارة الدهون";
+      } else if (latestCheckin.goal === "bulk") {
+        targetCalories = tdee + 320;
+        proteinPerKg = 1.9;
+        goalTitle = "💪 بناء العضلات وزيادة الوزن";
+      }
+
+      const proteinGrams = Math.round(weight * proteinPerKg);
+      const fatGrams = Math.round((targetCalories * 0.26) / 9);
+      const carbGrams = Math.max(80, Math.round((targetCalories - proteinGrams * 4 - fatGrams * 9) / 4));
+      const waterLiters = ((weight * 35) / 1000).toFixed(1);
+
+      document.getElementById("diet-basis-subtitle").textContent = latestWObj
+        ? `محسوب لوزنك المسجل ${weight} كجم وطول ${height} سم (${latestCheckin.meals} وجبات يومياً)`
+        : `تقدير مبدئي — سجّل وزنك في تبويب المقاييس البدنية لحساب دقيق لك`;
+      document.getElementById("diet-goal-badge").textContent = goalTitle;
+
+      document.getElementById("diet-macros-grid").innerHTML = `
+        <div class="macro-pill">
+          <span class="muted" style="font-size:0.74rem;">🔥 السعرات</span>
+          <strong>${targetCalories}</strong>
+          <span class="muted" style="font-size:0.7rem;">سعرة/يوم</span>
+        </div>
+        <div class="macro-pill">
+          <span class="muted" style="font-size:0.74rem;">🥩 البروتين</span>
+          <strong>${proteinGrams} جم</strong>
+          <span class="muted" style="font-size:0.7rem;">لبناء العضلات</span>
+        </div>
+        <div class="macro-pill">
+          <span class="muted" style="font-size:0.74rem;">🍚 الكارب</span>
+          <strong>${carbGrams} جم</strong>
+          <span class="muted" style="font-size:0.7rem;">للطاقة والثبات</span>
+        </div>
+        <div class="macro-pill">
+          <span class="muted" style="font-size:0.74rem;">💧 الماء</span>
+          <strong>${waterLiters} لتر</strong>
+          <span class="muted" style="font-size:0.7rem;">~${Math.round(waterLiters * 4)} أكواب</span>
+        </div>
+      `;
+
+      let tips = [];
+      if (latestCheckin.sleep === "short") {
+        tips.push("😴 بما أن نومك كان أقل من 6 ساعات، ركّز على شرب الماء وتناول بروتين كافٍ في الإفطار لتقليل الرغبة في السكريات.");
+      }
+      if (latestCheckin.hunger === "high") {
+        tips.push("🥗 مستوى الجوع مرتفع اليوم: أضف طبق سلطة كبير وخضروات ورقية مع الغداء، وتناول جبن قريش أو زبادي يوناني قبل النوم لزيادة الشبع.");
+      }
+      if (latestCheckin.goal === "cut") {
+        tips.push("🔥 في مرحلة التنشيف: حافظ على البروتين مرتفعاً لحماية الكتلة العضلية أثناء تمارين الثبات الأيزومترية.");
+      } else if (latestCheckin.goal === "bulk") {
+        tips.push("💪 في مرحلة التضخيم: أضف وجبة خفيفة غنية بالكربوهيدرات (موز + شوفان أو تمر) قبل التمرين بـ 45 دقيقة.");
+      } else {
+        tips.push("✨ حافظ على توزيع البروتين بالتساوي على وجباتك لدعم صلابة الأوتار والأربطة.");
+      }
+
+      document.getElementById("diet-smart-tip").innerHTML = tips.join("<br>");
+
+      const mealsCount = Number(latestCheckin.meals) || 3;
+      const isCut = latestCheckin.goal === "cut";
+      const isBulk = latestCheckin.goal === "bulk";
+
+      const mealTemplates = [
+        {
+          title: "🍳 الوجبة 1 — الإفطار (بداية اليوم)",
+          cal: Math.round(targetCalories * (mealsCount === 2 ? 0.45 : 0.3)),
+          items: isCut
+            ? "3 بيضات مسلوقة أو أومليت + رغيف خبز بلدي صغير + خيار وطماطم + كوب شاي أو قهوة بدون سكر."
+            : isBulk
+            ? "4 بيضات كاملة + 80 جم شوفان بالحليب وموزة + ملعقة زبدة فول سوداني."
+            : "3 بيضات + 5 ملاعق فول بزيت الزيتون + رغيف خبز بلدي + سلطة خضراء."
+        },
+        {
+          title: "🍗 الوجبة 2 — الغداء الرئيسي (الوجبة البنائية)",
+          cal: Math.round(targetCalories * (mealsCount === 2 ? 0.55 : 0.4)),
+          items: isCut
+            ? "200 جم صدور دجاج أو سمك مشوي + 6 ملاعق أرز مطبوخ + طبق سلطة كبير."
+            : isBulk
+            ? "220 جم أوراك أو صدور دجاج + 12 ملعقة أرز أو مكرونة + خضار سوتيه وسلطة."
+            : "200 جم دجاج أو لحم أو تونة + 8 ملاعق أرز + طبق خضار وسلطة."
+        },
+        {
+          title: "🧀 الوجبة 3 — العشاء الخفيف (الاستشفاء الليلي)",
+          cal: Math.round(targetCalories * 0.2),
+          items: isCut
+            ? "150 جم جبن قريش أو علبة تونة مصفاة + خيار وخس + ثمرة فاكهة."
+            : isBulk
+            ? "150 جم جبن قريش بزيت الزيتون + رغيف بلدي + كوب زبادي بالعسل."
+            : "150 جم جبن قريش أو زبادي + 2 بيضة مسلوقة + خضروات."
+        },
+        {
+          title: "🍌 الوجبة 4 — سناك ما قبل / بعد التمرين",
+          cal: Math.round(targetCalories * 0.1),
+          items: isBulk
+            ? "موزة + 3 تمرات + كوب حليب أو زبادي قبل التمرين بـ 45 دقيقة."
+            : "ثمرة تفاح أو موزة صغيرة + كوب قهوة أو شاي أخضر قبل التمرين."
+        }
+      ];
+
+      const selectedMeals = mealTemplates.slice(0, mealsCount === 2 ? 2 : mealsCount === 4 ? 4 : 3);
+      let mealsHtml = "";
+      selectedMeals.forEach((m) => {
+        mealsHtml += `
+          <div class="meal-card">
+            <div class="meal-card-header">
+              <strong style="font-size:0.92rem;">${m.title}</strong>
+              <span class="badge badge-blue">~${m.cal} سعرة</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:4px;">${m.items}</p>
+          </div>
+        `;
+      });
+
+      document.getElementById("diet-meals-container").innerHTML = mealsHtml;
+    }
+
+    /* ==================== PROFILE & ACHIEVEMENTS (3RD NAV) ==================== */
+    function evaluateAchievements() {
+      if (!currentUserData) return [];
+      const completedSessions = currentUserData.sessions.filter(isSessionCompleted).length;
+      const totalHoldSec = getTotalHoldSecondsCompleted();
+      const physicalCount = (currentUserData.vitals || []).length;
+      const checkinsCount = (currentUserData.dailyCheckins || []).length;
+
+      const unlockedMap = {
+        first_plan: Boolean(currentUserData.scheduleChosen),
+        first_session: completedSessions >= 1,
+        week_one: completedSessions >= 3,
+        half_way: completedSessions >= 6,
+        hold_500: totalHoldSec >= 500,
+        first_physical: physicalCount >= 1,
+        daily_diet: checkinsCount >= 1,
+        champion_12: completedSessions >= 12
+      };
+
+      return ACHIEVEMENTS_DEF.map((def) => ({
+        ...def,
+        unlocked: Boolean(unlockedMap[def.id])
+      }));
+    }
+
+    function renderProfilePage() {
+      if (!currentUserData) return;
+      document.getElementById("profile-name").textContent = currentUserData.name;
+      document.getElementById("profile-email").textContent = currentUserData.email;
+      document.getElementById("profile-avatar").textContent = (currentUserData.name || "U").trim().charAt(0).toUpperCase();
+
+      const completedSessions = currentUserData.sessions.filter(isSessionCompleted).length;
+      const totalHoldSec = getTotalHoldSecondsCompleted();
+      const physicalCount = (currentUserData.vitals || []).length;
+      const achievements = evaluateAchievements();
+      const unlockedCount = achievements.filter((a) => a.unlocked).length;
+
+      document.getElementById("profile-stats-grid").innerHTML = `
+        <div class="vital-kpi">
+          <span class="muted" style="font-size:0.78rem;">🏋️ الجلسات المكتملة</span>
+          <div class="vital-kpi-val">${completedSessions} / 12</div>
+          <span class="muted" style="font-size:0.74rem;">خطة الـ 4 أسابيع</span>
+        </div>
+        <div class="vital-kpi">
+          <span class="muted" style="font-size:0.78rem;">⏱️ إجمالي الثبات</span>
+          <div class="vital-kpi-val">${totalHoldSec} <small style="font-size:0.75rem;">ثانية</small></div>
+          <span class="muted" style="font-size:0.74rem;">${(totalHoldSec / 60).toFixed(1)} دقيقة عضلية</span>
+        </div>
+        <div class="vital-kpi">
+          <span class="muted" style="font-size:0.78rem;">📏 القياسات البدنية</span>
+          <div class="vital-kpi-val">${physicalCount}</div>
+          <span class="muted" style="font-size:0.74rem;">قياس مسجل</span>
+        </div>
+        <div class="vital-kpi">
+          <span class="muted" style="font-size:0.78rem;">🎖️ الأوسمة المفتوحة</span>
+          <div class="vital-kpi-val">${unlockedCount} / ${achievements.length}</div>
+          <span class="muted" style="font-size:0.74rem;">نسبة الإنجاز ${Math.round((unlockedCount / achievements.length) * 100)}%</span>
+        </div>
+      `;
+
+      document.getElementById("achievements-count-badge").textContent = `${unlockedCount} / ${achievements.length}`;
+
+      let achHtml = "";
+      achievements.forEach((a) => {
+        achHtml += `
+          <div class="ach-card ${a.unlocked ? "unlocked" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <div class="ach-icon">${a.icon}</div>
+              <span class="badge ${a.unlocked ? "badge-green" : "badge-blue"}">${a.unlocked ? "مفتوح ✓" : "مقفل"}</span>
+            </div>
+            <strong style="font-size:0.92rem; display:block; margin-bottom:3px;">${a.title}</strong>
+            <p class="muted" style="font-size:0.78rem; line-height:1.45;">${a.desc}</p>
+          </div>
+        `;
+      });
+      document.getElementById("achievements-grid").innerHTML = achHtml;
+    }
+
+    function renderProfileEditPage() {
+      if (!currentUserData) return;
+      document.getElementById("edit-name").value = currentUserData.name || "";
+      document.getElementById("edit-height").value = currentUserData.profile?.heightCm || "";
+      document.getElementById("edit-target-weight").value = currentUserData.profile?.targetWeight || "";
+    }
+
+    function saveProfileEdits(e) {
+      e.preventDefault();
+      currentUserData.name = document.getElementById("edit-name").value.trim() || currentUserData.name;
+      currentUserData.profile = {
+        heightCm: document.getElementById("edit-height").value.trim(),
+        targetWeight: document.getElementById("edit-target-weight").value.trim()
+      };
+      saveCurrentUser();
+      showToast("✅ تم تحديث البيانات البدنية");
+      goBack();
+    }
+
+    /* ==================== NOTIFICATIONS ==================== */
     function renderNotificationsPage() {
       if (!currentUserData) return;
       const cfg = currentUserData.notifications || { enabled: true, time: "18:00" };
@@ -1934,11 +3846,7 @@
       if (!currentUserData) return;
       const enabled = document.getElementById("notif-enabled").checked;
       const time = document.getElementById("notif-time").value || "18:00";
-      currentUserData.notifications = {
-        ...currentUserData.notifications,
-        enabled,
-        time
-      };
+      currentUserData.notifications = { ...currentUserData.notifications, enabled, time };
       saveCurrentUser();
       showToast(`تم حفظ التذكير اليومي الساعة ${time}`);
     }
@@ -1951,10 +3859,8 @@
       try {
         Promise.resolve(Notification.requestPermission())
           .then(() => renderNotificationsPage())
-          .catch(() => showToast("تعذّر طلب إذن الإشعارات هنا، سيعمل التنبيه داخل التطبيق."));
-      } catch (e) {
-        showToast("تعذّر طلب إذن الإشعارات هنا، سيعمل التنبيه داخل التطبيق.");
-      }
+          .catch(() => showToast("تعذّر طلب إذن الإشعارات هنا."));
+      } catch (e) {}
     }
 
     function triggerTestNotification() {
@@ -1968,17 +3874,14 @@
       }
     }
 
-    // Background reminder check every 30 seconds while open
     setInterval(() => {
       if (!currentUserData || !currentUserData.notifications || !currentUserData.notifications.enabled) return;
+      if (!currentUserData.scheduleChosen) return;
       const now = new Date();
       const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       const todayISO = getTodayISO();
 
-      if (
-        hhmm === currentUserData.notifications.time &&
-        currentUserData.notifications.lastNotifiedDate !== todayISO
-      ) {
+      if (hhmm === currentUserData.notifications.time && currentUserData.notifications.lastNotifiedDate !== todayISO) {
         const todaySession = currentUserData.sessions.find((s) => s.date === todayISO && !isSessionCompleted(s));
         if (todaySession) {
           currentUserData.notifications.lastNotifiedDate = todayISO;
@@ -1988,8 +3891,9 @@
       }
     }, 30000);
 
-    /* ==================== INITIALIZE APP ==================== */
+    /* ==================== INIT APP ==================== */
     (function initApp() {
+      initTheme();
       let savedEmail = null;
       try {
         savedEmail = localStorage.getItem(STORAGE_CURRENT_KEY);
