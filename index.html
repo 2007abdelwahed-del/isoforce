@@ -835,7 +835,8 @@
       position: relative;
     }
 
-    .ex-card-banner img {
+    .ex-card-banner img,
+    .ex-card-banner svg {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1235,6 +1236,149 @@
       transform: scale(0.94);
     }
 
+
+    /* Multi-Month & Hybrid Extension Styles */
+    .plan-config-box {
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 13px;
+      margin-bottom: 14px;
+    }
+
+    .plan-config-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 460px) {
+      .plan-config-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .month-pill-group {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .month-pill-btn {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .month-pill-btn.active {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+
+    .science-accordion {
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+    }
+
+    .science-accordion summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .science-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .month-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      margin: 14px 0 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(79, 70, 229, 0.1));
+      border: 1px solid var(--border-strong);
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .month-section-header:first-child {
+      margin-top: 0;
+    }
+
+    .timer-panel.reps-mode {
+      border-color: rgba(79, 70, 229, 0.65);
+    }
+
+    .timer-panel.reps-mode .ring-progress {
+      stroke: var(--indigo);
+    }
+
+    .rep-tap-btn {
+      min-width: 145px;
+      padding: 13px 22px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 8px 22px -4px rgba(79, 70, 229, 0.45);
+    }
+
+    .extend-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(79, 70, 229, 0.14));
+      border: 1.5px solid var(--green-border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .active-cycle-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), rgba(2, 132, 199, 0.08));
+      border: 1.5px solid var(--green-border);
+      border-radius: 15px;
+      padding: 12px 13px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .new-plan-divider {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--border-strong);
+    }
+
     /* Modals & Toast */
     .modal-backdrop {
       position: fixed;
@@ -1350,18 +1494,86 @@
         </div>
       </div>
 
-      <!-- Progress Overview -->
+      <!-- Progress Overview & Multi-Month Controls -->
       <div class="card">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
           <div>
-            <div style="font-weight: 800; font-size: 1rem;">📊 تقدم خطة الـ 4 أسابيع</div>
-            <div class="muted" id="progress-subtitle" style="font-size: 0.82rem;">لم يتم اختيار جدول بعد</div>
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <span style="font-weight: 900; font-size: 1rem;" id="plan-overview-title">📊 تقدم الخطة التدريبية</span>
+              <span class="badge badge-indigo" id="plan-duration-badge">شهر واحد (12 جلسة)</span>
+            </div>
+            <div class="muted" id="progress-subtitle" style="font-size: 0.82rem; margin-top: 2px;">لم يتم اختيار جدول بعد</div>
           </div>
           <span class="badge badge-blue" id="progress-percent">0%</span>
         </div>
         <div class="progress-wrap">
           <div class="progress-fill" id="progress-bar"></div>
         </div>
+
+        <!-- BOX 1: EXTEND CURRENT ACTIVE CYCLE (Shown ONLY when a previous schedule is active) -->
+        <div id="active-cycle-extend-box" class="active-cycle-box" style="display: none;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 2px;">
+              <strong style="font-size: 0.88rem; color: var(--green);">🔄 تمديد الدورة الحالية</strong>
+              <span class="badge badge-green" id="active-cycle-badge">نشطة</span>
+            </div>
+            <p class="muted" id="active-cycle-info" style="font-size: 0.78rem;">
+              أضف شهراً جديداً (+12 جلسة) بعد نهاية دورتك الحالية مع الحفاظ الكامل على تقدمك
+            </p>
+          </div>
+          <button type="button" class="btn btn-accent" id="btn-extend-month-home" style="padding: 8px 13px; font-size: 0.8rem;" onclick="openExtendPlanModal()">
+            ➕ تمديد الدورة (+ شهر)
+          </button>
+        </div>
+
+        <!-- BOX 2: CHOOSE NEW SYSTEM & SELECT NUMBER OF MONTHS (Completely separated) -->
+        <div class="plan-config-box" id="new-plan-config-box" style="margin-top: 12px; margin-bottom: 0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+            <strong style="font-size: 0.86rem;" id="new-plan-box-title">🆕 اختيار نظام جديد وتحديد عدد الأشهر:</strong>
+            <span class="badge badge-blue" id="new-plan-selected-badge">شهر واحد (12 جلسة)</span>
+          </div>
+          <p class="muted" id="new-plan-box-hint" style="font-size: 0.77rem; margin-top: 3px;">
+            حدد عدد الأشهر والمنهج التدريبي لبدء دورة جديدة منظمة من البداية
+          </p>
+
+          <div class="month-pill-group" id="plan-months-selector">
+            <button type="button" class="month-pill-btn active" data-months="1" onclick="selectPlanMonthsOption(1)">شهر واحد<br><small style="font-weight:600; opacity:0.85;">12 جلسة</small></button>
+            <button type="button" class="month-pill-btn" data-months="2" onclick="selectPlanMonthsOption(2)">شهران<br><small style="font-weight:600; opacity:0.85;">24 جلسة</small></button>
+            <button type="button" class="month-pill-btn" data-months="3" onclick="selectPlanMonthsOption(3)">3 شهور<br><small style="font-weight:600; opacity:0.85;">36 جلسة</small></button>
+            <button type="button" class="month-pill-btn" data-months="4" onclick="selectPlanMonthsOption(4)">4 شهور<br><small style="font-weight:600; opacity:0.85;">48 جلسة</small></button>
+          </div>
+
+          <div id="ext-mode-wrapper" style="margin-top: 10px; display: none;">
+            <label for="select-ext-mode" style="display:block; font-size:0.78rem; font-weight:800; color:var(--text-secondary); margin-bottom:4px;">
+              منهج الأشهر الإضافية للنظام الجديد (بعد الشهر الأول 15ث←60ث):
+            </label>
+            <select id="select-ext-mode" class="form-control" style="padding: 8px 10px; font-size: 0.82rem;" onchange="handleExtModeChange(this.value)">
+              <option value="hybrid">⚡ المنهج الهجين العلمي (موصى به): ثبات 30ث←35ث←40ث + تمارين ضغط وعقلة بالعدّات</option>
+              <option value="isometric_only">⏱️ تمديد الثبات الأيزومتري فقط: زيادة وقت الثبات تدريجياً (65ث←70ث←75ث←80ث)</option>
+            </select>
+          </div>
+
+          <!-- Dedicated button to start the newly configured system (shown when replacing an existing schedule) -->
+          <div id="start-new-system-btn-wrap" class="new-plan-divider" style="display: none;">
+            <button type="button" class="btn btn-outline btn-block" style="border-color: var(--primary); color: var(--primary); font-weight: 800; font-size: 0.84rem;" onclick="startNewConfiguredPlan()">
+              🆕 بدء النظام الجديد المحدد (من اليوم)
+            </button>
+          </div>
+
+          <details class="science-accordion">
+            <summary>
+              <span>🔬 المنهج العلمي للتدرج في الشهور المتعددة</span>
+              <span style="font-size: 0.74rem;">عرض التفاصيل ▾</span>
+            </summary>
+            <div style="margin-top: 8px; color: var(--text-secondary); line-height: 1.7; font-size: 0.8rem;">
+              <p style="margin-bottom: 6px;">• <strong>الشهر الأول (الأسابيع 1–4 — ثابت كما هو):</strong> تأسيس صلابة الأوتار والأربطة بالتدرج الأصلي (<strong>15ث ← 25ث ← 40ث ← 60ث</strong>).</p>
+              <p style="margin-bottom: 6px;">• <strong>لماذا ندمج الثبات (30ث ← 35ث ← 40ث...) مع تمارين العدّات في الشهر الثاني+؟</strong> علمياً، بعد الوصول إلى 60 ثانية ثبات، يُعدّ دمج <strong>ثبات أيزومتري متوسط (30–45ث)</strong> لتنشيط الوحدات الحركية مع <strong>تمارين ديناميكية تُحسب بعدد العدّات</strong> (الضغط، العقلة، السكوات، الطعن، المتوازي) أقوى محفز لبناء القوة العضلية والضخامة دون إجهاد المفاصل.</p>
+              <p>• <strong>حساب العدّات مقابل الوقت:</strong> تمارين الثبات تُحسب بالمؤقت الدائري بالثواني، بينما التمارين الديناميكية المدمجة تُحسب <strong>بعدد العدّات</strong> لضمان المدى الحركي الكامل والتحكم في الحركة.</p>
+            </div>
+          </details>
+        </div>
+
+        <div id="month-complete-extend-banner" style="display: none;"></div>
       </div>
 
       <!-- Interactive Calendar with "ابدأ من اليوم" ABOVE and "ابدأ تمرين اليوم" BELOW -->
@@ -1403,11 +1615,11 @@
         </div>
       </div>
 
-      <!-- Quick Navigation Card to Full 12-Session Plan -->
+      <!-- Quick Navigation Card to Full Plan -->
       <div class="card interactive" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between;" onclick="navigateTo('page-all-sessions')">
         <div>
-          <strong style="font-size: 0.98rem;">📋 استعراض جميع الجلسات (12 جلسة)</strong>
-          <p class="muted" style="font-size: 0.8rem;">عرض الأسابيع الأربعة بالتفصيل والتنقل بين الجلسات</p>
+          <strong style="font-size: 0.98rem;" id="home-all-sessions-title">📋 استعراض جميع الجلسات (12 جلسة)</strong>
+          <p class="muted" style="font-size: 0.8rem;" id="home-all-sessions-sub">عرض جميع الأسابيع والشهور بالتفصيل والتنقل بين الجلسات</p>
         </div>
         <span class="btn btn-outline" style="padding: 7px 12px; font-size: 0.84rem;">عرض ←</span>
       </div>
@@ -1435,17 +1647,24 @@
       <div id="day-dynamic-content"></div>
     </section>
 
-    <!-- ==================== PAGE 4: ALL 12 SESSIONS OVERVIEW ==================== -->
+    <!-- ==================== PAGE 4: ALL SESSIONS OVERVIEW ==================== -->
     <section id="page-all-sessions" class="page">
       <div class="topbar">
         <button type="button" class="btn btn-back" onclick="goBack()">→ رجوع</button>
-        <div class="topbar-title">جدول الـ 12 جلسة</div>
+        <div class="topbar-title" id="all-sessions-topbar-title">جدول الجلسات التدريبية</div>
         <button type="button" class="theme-toggle-btn" data-theme-btn onclick="toggleTheme()">🌙 ليلي</button>
       </div>
 
       <div class="card">
-        <h2 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 4px;">خطة الـ 4 أسابيع المتدرجة</h2>
-        <p class="muted" style="font-size: 0.82rem; margin-bottom: 14px;">اضغط على أي جلسة لفتح تمارينها الستة والبدء فوراً</p>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <div>
+            <h2 style="font-size: 1.05rem; font-weight: 900;" id="all-sessions-heading">الخطة التدريبية المتدرجة</h2>
+            <p class="muted" style="font-size: 0.82rem;">اضغط على أي جلسة لفتح التمارين والبدء فوراً</p>
+          </div>
+          <button type="button" class="btn btn-accent" id="btn-extend-all-sessions" style="padding: 8px 13px; font-size: 0.82rem;" onclick="openExtendPlanModal()">
+            ➕ تمديد الدورة (+ شهر)
+          </button>
+        </div>
         <div id="sessions-list"></div>
       </div>
     </section>
@@ -1494,7 +1713,7 @@
           <div class="pose-caption" id="ex-pose-caption">الوضعية الصحيحة للثبات</div>
         </div>
 
-        <!-- Circular Progress Timer -->
+        <!-- Circular Progress Timer / Repetition Counter -->
         <div class="timer-panel prep" id="timer-panel">
           <div class="timer-phase" id="timer-phase-label">جاهز للبدء</div>
 
@@ -1511,10 +1730,18 @@
 
           <div class="muted" id="timer-sub-hint" style="font-size: 0.82rem;">عند الضغط على ابدأ: 5 ثوانٍ للاستعداد ثم العد التنازلي للثبات</div>
 
-          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px;">
+          <!-- Timed Mode Controls -->
+          <div id="timed-controls-wrap" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px;">
             <button type="button" class="btn btn-primary" id="btn-timer-start" onclick="startOrResumeTimer()">▶ ابدأ المؤقت</button>
             <button type="button" class="btn btn-outline" id="btn-timer-pause" onclick="pauseTimer()" style="display:none;">⏸ إيقاف مؤقت</button>
             <button type="button" class="btn btn-outline" onclick="resetExerciseTimer()">↺ إعادة</button>
+          </div>
+
+          <!-- Rep-Based Mode Controls (Hidden for timed isometric holds) -->
+          <div id="reps-controls-wrap" style="display: none; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 14px;">
+            <button type="button" class="btn btn-outline" style="padding: 12px 15px; font-weight: 900;" onclick="adjustRepCount(-1)">−1</button>
+            <button type="button" class="btn rep-tap-btn" id="btn-rep-plus" onclick="adjustRepCount(1)">+1 عدّة</button>
+            <button type="button" class="btn btn-outline" style="padding: 12px 14px;" onclick="resetRepCounter()">↺ تصفير</button>
           </div>
         </div>
 
@@ -1529,7 +1756,7 @@
           <div class="alert-box alert-info show" style="margin-bottom: 0; font-size: 0.82rem;" id="ex-beginner"></div>
         </div>
 
-        <div class="safety-strip">
+        <div class="safety-strip" id="ex-safety-strip">
           <div class="safety-item">🌬️ استمر في الزفير<br><span class="muted" style="font-size:0.68rem;">لا تكتم نفسك</span></div>
           <div class="safety-item">⚡ جهد 5–6 / 10<br><span class="muted" style="font-size:0.68rem;">مجهود متوسط</span></div>
           <div class="safety-item">🛑 ألم المفصل<br><span class="muted" style="font-size:0.68rem;">توقف فوراً</span></div>
@@ -2003,6 +2230,34 @@
     </div>
   </div>
 
+  <!-- Extend Plan (+1 Month) Modal -->
+  <div id="extend-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 450px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+        <h3 style="font-size: 1.08rem; font-weight: 900;">➕ تمديد الخطة (+ شهر إضافي)</h3>
+        <span class="badge badge-green" id="extend-next-month-badge">الشهر 2</span>
+      </div>
+      <p class="muted" id="extend-modal-desc" style="font-size: 0.84rem; margin-bottom: 12px;">
+        سيتم إضافة 4 أسابيع جديدة (12 جلسة) بعد آخر جلسة في جدولك الحالي دون تغيير أي وقت ثبات في الشهر الأول أو مسح تقدمك السابق.
+      </p>
+
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label for="extend-mode-select">اختر المنهج العلمي للشهر الإضافي:</label>
+        <select id="extend-mode-select" class="form-control" style="font-size: 0.84rem;" onchange="updateExtendModalPreview()">
+          <option value="hybrid">⚡ المنهج الهجين العلمي (موصى به): ثبات متدرج + تمارين ضغط وعقلة بالعدّات</option>
+          <option value="isometric_only">⏱️ تمديد الثبات الأيزومتري فقط: زيادة وقت الثبات تدريجياً</option>
+        </select>
+      </div>
+
+      <div id="extend-preview-box" class="alert-box alert-info show" style="font-size: 0.8rem; margin-bottom: 14px;"></div>
+
+      <div class="modal-actions" style="justify-content: space-between;">
+        <button type="button" class="btn btn-accent" style="flex: 1;" onclick="confirmExtendPlan()">✅ إضافة الشهر الجديد الآن</button>
+        <button type="button" class="btn btn-outline" onclick="closeExtendPlanModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* ==================== DATA & CONSTANTS ==================== */
     const STORAGE_USERS_KEY = "isoforce_users_db_v3";
@@ -2010,9 +2265,11 @@
     const STORAGE_THEME_KEY = "isoforce_theme_mode_v3";
     const RING_CIRCUMFERENCE = 2 * Math.PI * 80;
 
+    // Original Month 1 Isometric Exercises (Preserved 100% intact)
     const EXERCISES = [
       {
         id: "pushup",
+        mode: "time",
         name: "1. ثبات الضغط (Push-Up Hold)",
         shortName: "ثبات الضغط",
         muscles: "الصدر، الكتف الأمامي، الترايسبس، عضلات الجذع",
@@ -2023,6 +2280,7 @@
       },
       {
         id: "squat",
+        mode: "time",
         name: "2. ثبات الطعن المنقسم (Split Squat Hold)",
         shortName: "ثبات الطعن المنقسم",
         muscles: "عضلات الفخذ الأمامية والخلفية، الأرداف، التوازن",
@@ -2033,6 +2291,7 @@
       },
       {
         id: "hang",
+        mode: "time",
         name: "3. التعلق الثابت (Dead Hang)",
         shortName: "التعلق الثابت",
         muscles: "عضلات الساعدين وقوة القبضة، الظهر العريض (اللاتس)، الكتفين",
@@ -2043,6 +2302,7 @@
       },
       {
         id: "hollow",
+        mode: "time",
         name: "4. وضعية الجسم المشدود (Hollow Body Hold)",
         shortName: "وضعية الجسم المشدود",
         muscles: "عضلات البطن العميقة، عضلات الجذع الأساسية (Core)",
@@ -2053,6 +2313,7 @@
       },
       {
         id: "wallsit",
+        mode: "time",
         name: "5. الجلوس على الحائط (Wall Sit)",
         shortName: "الجلوس على الحائط",
         muscles: "عضلات الفخذ الأمامية (الكوادريسبس)، الأرداف",
@@ -2063,6 +2324,7 @@
       },
       {
         id: "lsit",
+        mode: "time",
         name: "6. الجلوس على شكل حرف L (L-Sit)",
         shortName: "الجلوس على شكل حرف L",
         muscles: "عضلات البطن السفلية، عضلات الفخذ، الكتفين، الترايسبس",
@@ -2073,15 +2335,542 @@
       }
     ];
 
+    // Dynamic Rep-Based Exercises for Month 2+ Scientific Hybrid Mode (Dark-Studio Sculpted Anatomical Models + Lightweight CSS Down->Up Loop)
+    const DYNAMIC_EXERCISES = [
+      {
+        id: "dyn_pushup",
+        mode: "reps",
+        baseReps: 8,
+        repStep: 2,
+        name: "تمرين الضغط الكامل (Push-Ups — عدّات)",
+        shortName: "تمرين الضغط",
+        muscles: "الصدر، الكتف الأمامي، الترايسبس (تكرارات ديناميكية)",
+        caption: "يُحسب بعدد العدّات • نزول متحكم للأسفل ثم دفع قوي للأعلى",
+        instructions: "بعد ثبات الضغط، ابدأ أداء عدّات الضغط الكاملة بمدى حركي كامل: انزل بصدرك حتى يقترب من الأرض مع إبقاء المرفقين بزاوية 45 درجة بجانب الجسم، ثم ادفع للأعلى مع الزفير دون استعجال.",
+        beginner: "بديل المبتدئين: أداء عدّات الضغط على الركبتين أو على سطح مائل ثابت بنفس عدد العدّات المطلوب.",
+        svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="st-bg-pu" cx="52%" cy="46%" r="62%">
+              <stop offset="0%" stop-color="#182030"/>
+              <stop offset="68%" stop-color="#07090f"/>
+              <stop offset="100%" stop-color="#030407"/>
+            </radialGradient>
+            <linearGradient id="st-body-pu" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e2e8f0"/>
+              <stop offset="55%" stop-color="#94a3b8"/>
+              <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+            <linearGradient id="st-mus-pu" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff7a7a"/>
+              <stop offset="50%" stop-color="#ff3b4e"/>
+              <stop offset="100%" stop-color="#b91c1c"/>
+            </linearGradient>
+            <filter id="glow-pu" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <style>
+              @keyframes animPushupBody {
+                0%, 100% { transform: rotate(0deg); }
+                50% { transform: rotate(10.5deg); }
+              }
+              @keyframes animPushupUpperArm {
+                0%, 100% { transform: rotate(0deg); }
+                50% { transform: rotate(-42deg); }
+              }
+              @keyframes animPushupForearm {
+                0%, 100% { transform: rotate(0deg); }
+                50% { transform: rotate(14deg); }
+              }
+              .pu-body-grp { transform-origin: 205px 358px; animation: animPushupBody 2.8s ease-in-out infinite; }
+              .pu-uarm-grp { transform-origin: 536px 294px; animation: animPushupUpperArm 2.8s ease-in-out infinite; }
+              .pu-farm-grp { transform-origin: 552px 358px; animation: animPushupForearm 2.8s ease-in-out infinite; }
+            </style>
+          </defs>
+          <rect width="800" height="450" fill="url(#st-bg-pu)"/>
+          <ellipse cx="400" cy="368" rx="285" ry="18" fill="rgba(0,0,0,0.68)"/>
+          <line x1="90" y1="366" x2="710" y2="366" stroke="rgba(148,163,184,0.22)" stroke-width="2"/>
+
+          <!-- Planted Feet -->
+          <path d="M192 364 L214 364 L212 342 L198 346 Z" fill="#64748b"/>
+
+          <!-- Sculpted Body Pivoting Around Toes (Down -> Up -> Repeat) -->
+          <g class="pu-body-grp">
+            <!-- Far Leg & Glutes -->
+            <path d="M210 346 L312 312 L404 282 L416 298 L318 330 L214 360 Z" fill="#64748b"/>
+            <!-- Near Sculpted Calf, Knee, Thigh & Hip -->
+            <path d="M208 350 C248 332, 282 318, 314 308 C352 294, 384 280, 416 276 C426 286, 424 302, 410 306 C376 312, 344 322, 314 332 C280 342, 245 352, 212 360 Z" fill="url(#st-body-pu)"/>
+            <!-- Sculpted Torso & Core -->
+            <path d="M408 276 C448 264, 492 246, 536 234 C548 244, 548 266, 534 278 C494 292, 448 302, 410 306 Z" fill="url(#st-body-pu)"/>
+            <!-- Active Glowing Pectorals (Chest) -->
+            <path d="M482 262 C504 252, 526 248, 538 258 C536 274, 514 282, 488 278 Z" fill="url(#st-mus-pu)" filter="url(#glow-pu)"/>
+            <!-- Neck & Sculpted Head -->
+            <path d="M538 238 L560 228 L566 244 L544 254 Z" fill="#94a3b8"/>
+            <ellipse cx="584" cy="224" rx="24" ry="20" transform="rotate(-16 584 224)" fill="url(#st-body-pu)"/>
+            <!-- Active Glowing Anterior Deltoid (Shoulder) -->
+            <ellipse cx="526" cy="248" rx="19" ry="15" transform="rotate(-18 526 248)" fill="url(#st-mus-pu)" filter="url(#glow-pu)"/>
+            <!-- Upper Arm (pivots at elbow) -->
+            <g class="pu-uarm-grp">
+              <path d="M518 246 L534 244 L544 296 L528 298 Z" fill="url(#st-body-pu)"/>
+              <!-- Active Glowing Triceps -->
+              <ellipse cx="525" cy="272" rx="7" ry="19" transform="rotate(-10 525 272)" fill="url(#st-mus-pu)" filter="url(#glow-pu)"/>
+            </g>
+          </g>
+
+          <!-- Forearm & Planted Hand -->
+          <g class="pu-farm-grp">
+            <path d="M528 294 L543 294 L554 358 L540 358 Z" fill="url(#st-body-pu)"/>
+          </g>
+          <path d="M536 358 L572 358 C576 358, 578 365, 572 366 L534 366 Z" fill="#cbd5e1"/>
+        </svg>`
+      },
+      {
+        id: "dyn_squat",
+        mode: "reps",
+        baseReps: 10,
+        repStep: 2,
+        name: "تمرين السكوات الديناميكي (Bodyweight Squats — عدّات)",
+        shortName: "تمرين السكوات",
+        muscles: "الفخذ الأمامي والخلفي، الأرداف، عضلات الجذع",
+        caption: "يُحسب بعدد العدّات • نزول عميق مع استقامة الظهر وصعود قوي",
+        instructions: "قف مع فتح القدمين بعرض الكتفين، ادفع الحوض للخلف وانزل ببطء حتى يصبح الفخذان موازيين للأرض مع إبقاء الركبتين في اتجاه أصابع القدمين، ثم اصعد بقوة للأعلى.",
+        beginner: "بديل المبتدئين: النزول حتى ملامسة مقعد كرسي خلفك ثم الصعود مباشرة.",
+        svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="st-bg-sq" cx="50%" cy="46%" r="62%">
+              <stop offset="0%" stop-color="#182030"/>
+              <stop offset="68%" stop-color="#07090f"/>
+              <stop offset="100%" stop-color="#030407"/>
+            </radialGradient>
+            <linearGradient id="st-body-sq" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#64748b"/>
+              <stop offset="45%" stop-color="#cbd5e1"/>
+              <stop offset="100%" stop-color="#94a3b8"/>
+            </linearGradient>
+            <linearGradient id="st-mus-sq" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff7a7a"/>
+              <stop offset="50%" stop-color="#ff3b4e"/>
+              <stop offset="100%" stop-color="#b91c1c"/>
+            </linearGradient>
+            <filter id="glow-sq" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <style>
+              @keyframes animSquatHips {
+                0%, 100% { transform: translate(0px, 0px); }
+                50% { transform: translate(-28px, 84px); }
+              }
+              @keyframes animSquatThigh {
+                0%, 100% { transform: rotate(0deg); }
+                50% { transform: rotate(62deg); }
+              }
+              @keyframes animSquatShin {
+                0%, 100% { transform: rotate(0deg); }
+                50% { transform: rotate(-14deg); }
+              }
+              .sq-upper-grp { animation: animSquatHips 2.8s ease-in-out infinite; }
+              .sq-thigh-grp { transform-origin: 416px 302px; animation: animSquatThigh 2.8s ease-in-out infinite; }
+              .sq-shin-grp  { transform-origin: 396px 384px; animation: animSquatShin 2.8s ease-in-out infinite; }
+            </style>
+          </defs>
+          <rect width="800" height="450" fill="url(#st-bg-sq)"/>
+          <ellipse cx="400" cy="394" rx="220" ry="18" fill="rgba(0,0,0,0.68)"/>
+          <line x1="140" y1="392" x2="660" y2="392" stroke="rgba(148,163,184,0.22)" stroke-width="2"/>
+
+          <!-- Planted Foot -->
+          <path d="M384 382 L434 382 C440 382, 442 391, 434 391 L382 391 Z" fill="#cbd5e1"/>
+
+          <!-- Lower Leg (Shin) -->
+          <g class="sq-shin-grp">
+            <path d="M386 302 L408 302 L406 384 L388 384 Z" fill="url(#st-body-sq)"/>
+          </g>
+
+          <!-- Thigh & Glowing Quadriceps/Hamstrings -->
+          <g class="sq-thigh-grp">
+            <path d="M382 214 C396 212, 412 214, 418 224 L416 304 L386 304 Z" fill="url(#st-body-sq)"/>
+            <!-- Glowing Quadriceps -->
+            <ellipse cx="406" cy="258" rx="10" ry="34" fill="url(#st-mus-sq)" filter="url(#glow-sq)"/>
+            <!-- Glowing Glutes -->
+            <ellipse cx="384" cy="222" rx="14" ry="18" fill="url(#st-mus-sq)" filter="url(#glow-sq)"/>
+          </g>
+
+          <!-- Upper Torso, Head & Counterbalance Arms -->
+          <g class="sq-upper-grp">
+            <!-- Torso -->
+            <path d="M378 126 C394 122, 414 126, 420 140 L414 222 L380 222 Z" fill="url(#st-body-sq)"/>
+            <!-- Neck & Head -->
+            <rect x="392" y="106" width="15" height="22" rx="6" fill="#94a3b8"/>
+            <circle cx="402" cy="84" r="22" fill="url(#st-body-sq)"/>
+            <!-- Extended Balance Arm -->
+            <path d="M406 136 L472 152 L470 166 L402 152 Z" fill="#cbd5e1"/>
+          </g>
+        </svg>`
+      },
+      {
+        id: "dyn_pullup",
+        mode: "reps",
+        baseReps: 5,
+        repStep: 1,
+        name: "تمرين العقلة / السحب الأفقي (Pull-Ups — عدّات)",
+        shortName: "تمرين العقلة",
+        muscles: "الظهر العريض (اللاتس)، البايسبس، الساعدين",
+        caption: "يُحسب بعدد العدّات • سحب الصدر نحو العقلة ونزول بطيء متحكم",
+        instructions: "أمسك العقلة بقبضة محكمة بعرض الكتفين، اسحب كتفيك للأسفل ثم ارفع جسمك بقوة حتى يتجاوز ذقنك مستوى العقلة، وانزل ببطء (2–3 ثوانٍ) حتى فرد الذراعين بالكامل.",
+        beginner: "بديل المبتدئين: العقلة السلبية (اقفز لأعلى العقلة وانزل ببطء شديد لمدة 4 ثوانٍ لكل عدّة) أو السحب الأفقي تحت عقلة منخفضة.",
+        svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="st-bg-pl" cx="50%" cy="46%" r="62%">
+              <stop offset="0%" stop-color="#182030"/>
+              <stop offset="68%" stop-color="#07090f"/>
+              <stop offset="100%" stop-color="#030407"/>
+            </radialGradient>
+            <linearGradient id="st-body-pl" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#64748b"/>
+              <stop offset="50%" stop-color="#cbd5e1"/>
+              <stop offset="100%" stop-color="#64748b"/>
+            </linearGradient>
+            <linearGradient id="st-mus-pl" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff7a7a"/>
+              <stop offset="50%" stop-color="#ff3b4e"/>
+              <stop offset="100%" stop-color="#b91c1c"/>
+            </linearGradient>
+            <filter id="glow-pl" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <style>
+              @keyframes animPullupBody {
+                0%, 100% { transform: translateY(48px); }
+                50% { transform: translateY(-20px); }
+              }
+              @keyframes animPullupArmL {
+                0%, 100% { transform: rotate(0deg); }
+                50% { transform: rotate(28deg); }
+              }
+              @keyframes animPullupArmR {
+                0%, 100% { transform: rotate(0deg); }
+                50% { transform: rotate(-28deg); }
+              }
+              .pl-body-grp { animation: animPullupBody 2.8s ease-in-out infinite; }
+              .pl-arm-l { transform-origin: 344px 58px; animation: animPullupArmL 2.8s ease-in-out infinite; }
+              .pl-arm-r { transform-origin: 456px 58px; animation: animPullupArmR 2.8s ease-in-out infinite; }
+            </style>
+          </defs>
+          <rect width="800" height="450" fill="url(#st-bg-pl)"/>
+          <!-- Studio Pull-up Frame & Bar -->
+          <line x1="230" y1="58" x2="230" y2="415" stroke="rgba(148,163,184,0.22)" stroke-width="6" stroke-linecap="round"/>
+          <line x1="570" y1="58" x2="570" y2="415" stroke="rgba(148,163,184,0.22)" stroke-width="6" stroke-linecap="round"/>
+          <line x1="215" y1="58" x2="585" y2="58" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+
+          <!-- Dynamic Forearms / Elbows -->
+          <g class="pl-arm-l">
+            <path d="M337 58 L351 58 L345 124 L331 124 Z" fill="url(#st-body-pl)"/>
+            <ellipse cx="340" cy="92" rx="6" ry="20" fill="url(#st-mus-pl)" filter="url(#glow-pl)"/>
+          </g>
+          <g class="pl-arm-r">
+            <path d="M449 58 L463 58 L469 124 L455 124 Z" fill="url(#st-body-pl)"/>
+            <ellipse cx="460" cy="92" rx="6" ry="20" fill="url(#st-mus-pl)" filter="url(#glow-pl)"/>
+          </g>
+
+          <!-- Hands Gripping Bar -->
+          <rect x="334" y="50" width="20" height="16" rx="6" fill="#f8fafc"/>
+          <rect x="446" y="50" width="20" height="16" rx="6" fill="#f8fafc"/>
+
+          <!-- Moving Sculpted Body (Pulls Up Above Bar -> Lowers Down -> Repeat) -->
+          <g class="pl-body-grp">
+            <!-- Upper Arms connecting shoulders to elbows -->
+            <path d="M332 108 L352 106 L368 124 L354 136 Z" fill="#94a3b8"/>
+            <path d="M468 108 L448 106 L432 124 L446 136 Z" fill="#94a3b8"/>
+            <!-- Head & Neck -->
+            <circle cx="400" cy="84" r="22" fill="url(#st-body-pl)"/>
+            <rect x="392" y="104" width="16" height="16" rx="6" fill="#94a3b8"/>
+            <!-- Sculpted V-Taper Torso -->
+            <path d="M352 120 L448 120 L432 224 L368 224 Z" fill="url(#st-body-pl)"/>
+            <!-- Active Glowing Latissimus Dorsi (Lats) -->
+            <path d="M355 128 L388 142 L382 212 L367 204 Z" fill="url(#st-mus-pl)" filter="url(#glow-pl)"/>
+            <path d="M445 128 L412 142 L418 212 L433 204 Z" fill="url(#st-mus-pl)" filter="url(#glow-pl)"/>
+            <!-- Active Glowing Biceps -->
+            <ellipse cx="348" cy="116" rx="11" ry="8" transform="rotate(-24 348 116)" fill="url(#st-mus-pl)" filter="url(#glow-pl)"/>
+            <ellipse cx="452" cy="116" rx="11" ry="8" transform="rotate(24 452 116)" fill="url(#st-mus-pl)" filter="url(#glow-pl)"/>
+            <!-- Sculpted Legs -->
+            <path d="M370 224 L396 224 L394 358 L374 358 Z" fill="url(#st-body-pl)"/>
+            <path d="M404 224 L430 224 L426 358 L406 358 Z" fill="url(#st-body-pl)"/>
+          </g>
+        </svg>`
+      },
+      {
+        id: "dyn_legraise",
+        mode: "reps",
+        baseReps: 10,
+        repStep: 2,
+        name: "تمرين رفع الساقين للبطن (Leg Raises — عدّات)",
+        shortName: "رفع الساقين للبطن",
+        muscles: "عضلات البطن السفلية والعميقة، مثنيات الورك",
+        caption: "يُحسب بعدد العدّات • أسفل الظهر ملتصق بالأرض طوال الحركة",
+        instructions: "استلقِ على ظهرك وضع يديك بجانبك أو أسفل الحوض، ارفع ساقيك مفرودتين ومضمومتين حتى زاوية 90 درجة مع الزفير، ثم أنزلهما ببطء دون أن يلمسا الأرض.",
+        beginner: "بديل المبتدئين: ثني الركبتين أثناء الرفع والخفض لتقليل الحمل على أسفل الظهر.",
+        svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="st-bg-lr" cx="50%" cy="48%" r="62%">
+              <stop offset="0%" stop-color="#182030"/>
+              <stop offset="68%" stop-color="#07090f"/>
+              <stop offset="100%" stop-color="#030407"/>
+            </radialGradient>
+            <linearGradient id="st-body-lr" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e2e8f0"/>
+              <stop offset="55%" stop-color="#94a3b8"/>
+              <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+            <linearGradient id="st-mus-lr" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff7a7a"/>
+              <stop offset="50%" stop-color="#ff3b4e"/>
+              <stop offset="100%" stop-color="#b91c1c"/>
+            </linearGradient>
+            <filter id="glow-lr" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <style>
+              @keyframes animLegRaise {
+                0%, 100% { transform: rotate(-4deg); }
+                50% { transform: rotate(-84deg); }
+              }
+              .lr-legs-grp { transform-origin: 396px 344px; animation: animLegRaise 2.8s ease-in-out infinite; }
+            </style>
+          </defs>
+          <rect width="800" height="450" fill="url(#st-bg-lr)"/>
+          <ellipse cx="400" cy="368" rx="280" ry="16" fill="rgba(0,0,0,0.68)"/>
+          <line x1="95" y1="366" x2="705" y2="366" stroke="rgba(148,163,184,0.22)" stroke-width="2"/>
+
+          <!-- Supine Upper Body Flat on Floor -->
+          <circle cx="195" cy="336" r="22" fill="url(#st-body-lr)"/>
+          <rect x="215" y="334" width="20" height="15" rx="6" fill="#94a3b8"/>
+          <path d="M232 328 C286 326, 344 330, 402 332 L402 362 L232 362 Z" fill="url(#st-body-lr)"/>
+
+          <!-- Active Glowing Rectus Abdominis (Six-Pack & Lower Abs) -->
+          <rect x="286" y="328" width="96" height="13" rx="6" fill="url(#st-mus-lr)" filter="url(#glow-lr)"/>
+
+          <!-- Arm Resting Flat on Floor for Support -->
+          <path d="M254 348 L398 352 C404 352, 404 363, 398 363 L254 362 Z" fill="#cbd5e1"/>
+
+          <!-- Pivoting Straight Legs (Lowered -> Raised 90° -> Repeat) -->
+          <g class="lr-legs-grp">
+            <!-- Active Hip Flexor Accent -->
+            <ellipse cx="412" cy="342" rx="18" ry="10" fill="url(#st-mus-lr)" filter="url(#glow-lr)"/>
+            <!-- Sculpted Thigh & Calf -->
+            <path d="M394 330 C456 330, 524 334, 594 338 L594 354 C524 356, 456 358, 394 358 Z" fill="url(#st-body-lr)"/>
+            <!-- Foot -->
+            <path d="M592 336 L604 316 L614 320 L604 354 L592 354 Z" fill="#cbd5e1"/>
+          </g>
+        </svg>`
+      },
+      {
+        id: "dyn_lunge",
+        mode: "reps",
+        baseReps: 12,
+        repStep: 2,
+        name: "تمرين الطعن المتبادل (Alternating Lunges — عدّات)",
+        shortName: "الطعن المتبادل",
+        muscles: "عضلات الفخذ الأمامية والخلفية، الأرداف، التوازن",
+        caption: "يُحسب بعدد العدّات • خطوة ثابتة ونزول عمودي متوازن لكل رجل",
+        instructions: "اخطُ للأمام بإحدى قدميك، انزل بحوضك عمودياً حتى تشكل الركبتان زاوية 90 درجة، ثم ادفع بكعب القدم الأمامية للعودة لوضع البداية وبدّل الرجل في العدّة التالية.",
+        beginner: "بديل المبتدئين: الطعن الثابت في المكان مع الاستناد الخفيف باليد على حائط.",
+        svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="st-bg-lg" cx="50%" cy="46%" r="62%">
+              <stop offset="0%" stop-color="#182030"/>
+              <stop offset="68%" stop-color="#07090f"/>
+              <stop offset="100%" stop-color="#030407"/>
+            </radialGradient>
+            <linearGradient id="st-body-lg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#64748b"/>
+              <stop offset="50%" stop-color="#cbd5e1"/>
+              <stop offset="100%" stop-color="#94a3b8"/>
+            </linearGradient>
+            <linearGradient id="st-mus-lg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff7a7a"/>
+              <stop offset="50%" stop-color="#ff3b4e"/>
+              <stop offset="100%" stop-color="#b91c1c"/>
+            </linearGradient>
+            <filter id="glow-lg" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <style>
+              @keyframes animLungeTorso {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(68px); }
+              }
+              @keyframes animLungeFrontThigh {
+                0%, 100% { transform: rotate(0deg); }
+                50% { transform: rotate(42deg); }
+              }
+              @keyframes animLungeRearLeg {
+                0%, 100% { transform: rotate(0deg); }
+                50% { transform: rotate(-34deg); }
+              }
+              .lg-upper-grp { animation: animLungeTorso 2.8s ease-in-out infinite; }
+              .lg-fthigh-grp { transform-origin: 486px 302px; animation: animLungeFrontThigh 2.8s ease-in-out infinite; }
+              .lg-rleg-grp   { transform-origin: 274px 384px; animation: animLungeRearLeg 2.8s ease-in-out infinite; }
+            </style>
+          </defs>
+          <rect width="800" height="450" fill="url(#st-bg-lg)"/>
+          <ellipse cx="400" cy="394" rx="250" ry="18" fill="rgba(0,0,0,0.68)"/>
+          <line x1="120" y1="392" x2="680" y2="392" stroke="rgba(148,163,184,0.22)" stroke-width="2"/>
+
+          <!-- Planted Front & Rear Feet -->
+          <path d="M474 382 L522 382 C528 382, 530 391, 522 391 L472 391 Z" fill="#cbd5e1"/>
+          <path d="M262 382 L294 382 L294 391 L262 391 Z" fill="#64748b"/>
+
+          <!-- Front Shin (Vertical Anchor) -->
+          <path d="M476 300 L496 300 L494 384 L476 384 Z" fill="url(#st-body-lg)"/>
+
+          <!-- Rear Leg Pivoting Down Toward Floor -->
+          <g class="lg-rleg-grp">
+            <path d="M268 384 L322 318 L392 222 L410 232 L338 332 L282 388 Z" fill="#64748b"/>
+            <ellipse cx="356" cy="276" rx="11" ry="30" transform="rotate(36 356 276)" fill="url(#st-mus-lg)" filter="url(#glow-lg)"/>
+          </g>
+
+          <!-- Front Thigh Pivoting to 90° Parallel -->
+          <g class="lg-fthigh-grp">
+            <path d="M396 220 C414 214, 434 224, 492 296 L476 308 C422 252, 402 242, 392 232 Z" fill="url(#st-body-lg)"/>
+            <!-- Glowing Front Quadriceps & Glutes -->
+            <ellipse cx="446" cy="260" rx="11" ry="34" transform="rotate(-44 446 260)" fill="url(#st-mus-lg)" filter="url(#glow-lg)"/>
+            <ellipse cx="394" cy="226" rx="15" ry="18" fill="url(#st-mus-lg)" filter="url(#glow-lg)"/>
+          </g>
+
+          <!-- Upright Torso & Head Moving Vertically Down -> Up -->
+          <g class="lg-upper-grp">
+            <path d="M382 126 C398 122, 416 126, 422 140 L416 228 L382 228 Z" fill="url(#st-body-lg)"/>
+            <rect x="394" y="106" width="15" height="22" rx="6" fill="#94a3b8"/>
+            <circle cx="402" cy="84" r="22" fill="url(#st-body-lg)"/>
+            <path d="M394 140 L410 140 L412 204 L396 204 Z" fill="#cbd5e1"/>
+          </g>
+        </svg>`
+      },
+      {
+        id: "dyn_dips",
+        mode: "reps",
+        baseReps: 6,
+        repStep: 2,
+        name: "تمرين المتوازي / غطس الترايسبس (Dips — عدّات)",
+        shortName: "تمرين المتوازي",
+        muscles: "الترايسبس، الصدر السفلي، الكتف الأمامي",
+        caption: "يُحسب بعدد العدّات • ثني المرفقين للخلف حتى زاوية 90° ثم الدفع",
+        instructions: "ضع يديك على متوازي أو حافة مقعدين ثابتين خلفك، أنزل جسمك عمودياً بثني المرفقين للخلف حتى تصل الذراعان لزاوية 90 درجة، ثم ادفع بقوة للأعلى.",
+        beginner: "بديل المبتدئين: غطس المقعد (Bench Dips) مع ثني الركبتين والقدمين على الأرض لتخفيف الحمل.",
+        svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="st-bg-dp" cx="50%" cy="46%" r="62%">
+              <stop offset="0%" stop-color="#182030"/>
+              <stop offset="68%" stop-color="#07090f"/>
+              <stop offset="100%" stop-color="#030407"/>
+            </radialGradient>
+            <linearGradient id="st-body-dp" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#64748b"/>
+              <stop offset="50%" stop-color="#cbd5e1"/>
+              <stop offset="100%" stop-color="#64748b"/>
+            </linearGradient>
+            <linearGradient id="st-mus-dp" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff7a7a"/>
+              <stop offset="50%" stop-color="#ff3b4e"/>
+              <stop offset="100%" stop-color="#b91c1c"/>
+            </linearGradient>
+            <filter id="glow-dp" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <style>
+              @keyframes animDipsBody {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(62px); }
+              }
+              @keyframes animDipsUpperArmL {
+                0%, 100% { transform: rotate(0deg); }
+                50% { transform: rotate(-42deg); }
+              }
+              @keyframes animDipsUpperArmR {
+                0%, 100% { transform: rotate(0deg); }
+                50% { transform: rotate(42deg); }
+              }
+              .dp-body-grp { animation: animDipsBody 2.8s ease-in-out infinite; }
+              .dp-uarm-l { transform-origin: 336px 176px; animation: animDipsUpperArmL 2.8s ease-in-out infinite; }
+              .dp-uarm-r { transform-origin: 464px 176px; animation: animDipsUpperArmR 2.8s ease-in-out infinite; }
+            </style>
+          </defs>
+          <rect width="800" height="450" fill="url(#st-bg-dp)"/>
+          <!-- Studio Parallel Dip Bars -->
+          <line x1="250" y1="226" x2="352" y2="226" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+          <line x1="448" y1="226" x2="550" y2="226" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+          <line x1="265" y1="226" x2="265" y2="415" stroke="rgba(148,163,184,0.22)" stroke-width="6" stroke-linecap="round"/>
+          <line x1="535" y1="226" x2="535" y2="415" stroke="rgba(148,163,184,0.22)" stroke-width="6" stroke-linecap="round"/>
+
+          <!-- Forearms Anchored on Bars -->
+          <path d="M332 174 L346 174 L344 226 L330 226 Z" fill="url(#st-body-dp)"/>
+          <path d="M454 174 L468 174 L470 226 L456 226 Z" fill="url(#st-body-dp)"/>
+          <rect x="326" y="218" width="24" height="14" rx="6" fill="#f8fafc"/>
+          <rect x="450" y="218" width="24" height="14" rx="6" fill="#f8fafc"/>
+
+          <!-- Pivoting Upper Arms + Glowing Triceps -->
+          <g class="dp-uarm-l">
+            <path d="M332 124 L348 124 L346 178 L330 178 Z" fill="url(#st-body-dp)"/>
+            <ellipse cx="334" cy="150" rx="7" ry="20" fill="url(#st-mus-dp)" filter="url(#glow-dp)"/>
+          </g>
+          <g class="dp-uarm-r">
+            <path d="M452 124 L468 124 L470 178 L454 178 Z" fill="url(#st-body-dp)"/>
+            <ellipse cx="466" cy="150" rx="7" ry="20" fill="url(#st-mus-dp)" filter="url(#glow-dp)"/>
+          </g>
+
+          <!-- Moving Sculpted Torso, Head & Legs (Down -> Up -> Repeat) -->
+          <g class="dp-body-grp">
+            <circle cx="400" cy="78" r="22" fill="url(#st-body-dp)"/>
+            <rect x="392" y="98" width="16" height="18" rx="6" fill="#94a3b8"/>
+            <path d="M350 116 L450 116 L434 224 L366 224 Z" fill="url(#st-body-dp)"/>
+            <!-- Glowing Anterior Deltoids & Lower Pectorals -->
+            <ellipse cx="352" cy="126" rx="14" ry="12" fill="url(#st-mus-dp)" filter="url(#glow-dp)"/>
+            <ellipse cx="448" cy="126" rx="14" ry="12" fill="url(#st-mus-dp)" filter="url(#glow-dp)"/>
+            <path d="M366 156 C380 166, 394 166, 398 156 L396 170 C382 174, 368 170, 364 162 Z" fill="url(#st-mus-dp)" filter="url(#glow-dp)"/>
+            <path d="M434 156 C420 166, 406 166, 402 156 L404 170 C418 174, 432 170, 436 162 Z" fill="url(#st-mus-dp)" filter="url(#glow-dp)"/>
+            <!-- Legs -->
+            <path d="M370 224 L396 224 L394 358 L374 358 Z" fill="url(#st-body-dp)"/>
+            <path d="M404 224 L430 224 L426 358 L406 358 Z" fill="url(#st-body-dp)"/>
+          </g>
+        </svg>`
+      }
+    ];
+
+    function getExerciseDef(id) {
+      return EXERCISES.find((e) => e.id === id) || DYNAMIC_EXERCISES.find((e) => e.id === id) || null;
+    }
+
+    function getSessionExercises(session) {
+      const ids = Array.isArray(session.exerciseIds) && session.exerciseIds.length > 0
+        ? session.exerciseIds
+        : EXERCISES.map((e) => e.id);
+      return ids.map((id) => getExerciseDef(id)).filter(Boolean);
+    }
+
+    function renderExerciseVisual(ex, isCardBanner = false) {
+      if (ex.img) {
+        return isCardBanner
+          ? `<img src="${ex.img}" alt="${ex.shortName}" loading="lazy" />`
+          : `<img class="pose-img" src="${ex.img}" alt="${ex.shortName}" />`;
+      }
+      return ex.svg || "";
+    }
+
     const ACHIEVEMENTS_DEF = [
       { id: "first_plan", icon: "📅", title: "انطلاقة منظمة", desc: "اختيار جدولك الرياضي وتحديد يوم البدء" },
       { id: "first_session", icon: "🏅", title: "البداية القوية", desc: "إكمال أول جلسة تدريبية بالكامل" },
       { id: "week_one", icon: "🔥", title: "التزام الأسبوع الأول", desc: "إكمال 3 جلسات تدريبية بنجاح" },
-      { id: "half_way", icon: "💪", title: "فولاذ الأوتار", desc: "إكمال 6 جلسات (نصف خطة الـ 4 أسابيع)" },
+      { id: "half_way", icon: "💪", title: "فولاذ الأوتار", desc: "إكمال 6 جلسات (نصف الشهر الأول)" },
       { id: "hold_500", icon: "⏱️", title: "صمود 500 ثانية", desc: "تجميع 500 ثانية من الثبات العضلي الكلي" },
       { id: "first_physical", icon: "📏", title: "رصد الجسم", desc: "تسجيل أول قياس في المقاييس البدنية" },
       { id: "daily_diet", icon: "🥗", title: "انضباط غذائي", desc: "الإجابة على الأسئلة اليومية لضبط النظام الغذائي" },
-      { id: "champion_12", icon: "👑", title: "بطل IsoForce", desc: "إتمام جميع الـ 12 جلسة في الخطة" }
+      { id: "champion_12", icon: "👑", title: "إتمام الشهر الأول", desc: "إكمال 12 جلسة كاملة في الخطة" },
+      { id: "extended_plan", icon: "🚀", title: "تحدي الشهور المتعددة", desc: "تمديد الخطة أو اختيار برنامج لشهرين أو أكثر" },
+      { id: "hybrid_master", icon: "⚡", title: "قوة هجينة متكاملة", desc: "إكمال جلسة تجمع بين الثبات الأيزومتري والعدّات" }
     ];
 
     const ARABIC_MONTHS = [
@@ -2106,6 +2895,10 @@
     let calViewMonth = new Date().getMonth();
     let isDarkTheme = false;
 
+    // Selected plan options before or during schedule creation
+    let selectedPlanMonths = 1;
+    let selectedExtMode = "hybrid";
+
     let dqChoices = {
       goal: "maintain",
       activity: "moderate",
@@ -2119,6 +2912,8 @@
     let timerTotal = 15;
     let timerRemaining = 0;
     let soundEnabled = true;
+
+    let currentRepCount = 0;
 
     let restInterval = null;
     let restTotal = 60;
@@ -2188,8 +2983,14 @@
         );
         user.scheduleChosen = hasProgress || Boolean(user.startDate);
       }
-      if (!Array.isArray(user.sessions)) {
-        user.sessions = generateTwelveSessions(user.startDate || getTodayISO());
+      if (!Array.isArray(user.sessions) || user.sessions.length === 0) {
+        user.sessions = generatePlanSessions(user.startDate || getTodayISO(), 1, "hybrid");
+      }
+      if (!user.planMonths) {
+        user.planMonths = Math.max(1, Math.round(user.sessions.length / 12));
+      }
+      if (!user.extMode) {
+        user.extMode = "hybrid";
       }
       if (!Array.isArray(user.vitals)) user.vitals = [];
       if (!Array.isArray(user.dailyCheckins)) user.dailyCheckins = [];
@@ -2240,7 +3041,7 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         el.classList.remove("show");
-      }, 3200);
+      }, 3400);
     }
 
     /* ==================== WEB AUDIO API ==================== */
@@ -2277,42 +3078,104 @@
       showToast(soundEnabled ? "تم تفعيل التنبيهات الصوتية" : "تم كتم الصوت");
     }
 
-    /* ==================== PLAN GENERATION ==================== */
-    function generateTwelveSessions(startDateISO) {
-      const weekConfigs = [
-        { week: 1, holdSec: 15, sets: 2, restSec: 60 },
-        { week: 2, holdSec: 25, sets: 2, restSec: 60 },
-        { week: 3, holdSec: 40, sets: 3, restSec: 75 },
-        { week: 4, holdSec: 60, sets: 3, restSec: 90 }
-      ];
+    /* ==================== SCIENTIFIC MULTI-MONTH PLAN GENERATION ==================== */
+    function getWeekConfig(weekNumber, extMode = "hybrid") {
+      // Month 1 (Weeks 1-4): Exact original hold times untouched!
+      if (weekNumber === 1) return { week: 1, holdSec: 15, sets: 2, restSec: 60, isHybrid: false, repLevel: 0 };
+      if (weekNumber === 2) return { week: 2, holdSec: 25, sets: 2, restSec: 60, isHybrid: false, repLevel: 0 };
+      if (weekNumber === 3) return { week: 3, holdSec: 40, sets: 3, restSec: 75, isHybrid: false, repLevel: 0 };
+      if (weekNumber === 4) return { week: 4, holdSec: 60, sets: 3, restSec: 90, isHybrid: false, repLevel: 0 };
 
+      // Month 2+ (Weeks 5+): Scientific Progression
+      const extraIdx = weekNumber - 5; // 0 = Week 5, 1 = Week 6, 2 = Week 7, 3 = Week 8...
+      if (extMode === "isometric_only") {
+        // Pure isometric hold progression beyond 60s (65s -> 70s -> 75s -> 80s -> capped safely at 90s)
+        const holdSec = Math.min(90, 65 + extraIdx * 5);
+        const sets = extraIdx >= 6 ? 4 : 3;
+        const restSec = extraIdx >= 6 ? 105 : 90;
+        return { week: weekNumber, holdSec, sets, restSec, isHybrid: false, repLevel: 0 };
+      }
+
+      // Scientific Hybrid Progression (Default recommended for Month 2+):
+      // Isometric pre-fatigue hold starts at 30s -> 35s -> 40s -> 45s in Month 2,
+      // then 45s -> 50s -> 55s -> 60s in Month 3, paired with rep-counted dynamic exercises!
+      let holdSec = 30;
+      if (extraIdx < 4) {
+        holdSec = 30 + extraIdx * 5; // Month 2: 30s, 35s, 40s, 45s
+      } else if (extraIdx < 8) {
+        holdSec = 45 + (extraIdx - 4) * 5; // Month 3: 45s, 50s, 55s, 60s
+      } else {
+        holdSec = Math.min(75, 60 + (extraIdx - 8) * 5); // Month 4+: 60s -> 75s
+      }
+      const sets = extraIdx >= 6 ? 4 : 3;
+      const restSec = extraIdx >= 2 ? 90 : 75;
+      return { week: weekNumber, holdSec, sets, restSec, isHybrid: true, repLevel: extraIdx };
+    }
+
+    function buildWeekSessions(weekStartDateISO, weekNumber, startSessionId, extMode = "hybrid") {
+      const cfg = getWeekConfig(weekNumber, extMode);
+      const dayOffsets = [0, 2, 4];
       const sessions = [];
-      let sessionNumber = 1;
+      let sid = startSessionId;
 
-      weekConfigs.forEach((cfg, wIdx) => {
-        const dayOffsets = [0, 2, 4];
-        dayOffsets.forEach((offset) => {
-          const totalOffset = wIdx * 7 + offset;
-          const dateISO = addDaysISO(startDateISO, totalOffset);
-          const progressMap = {};
-          EXERCISES.forEach((ex) => {
-            progressMap[ex.id] = Array(cfg.sets).fill(false);
-          });
+      // Build ordered exercise list and rep targets
+      const exerciseIds = [];
+      const repsMap = {};
+      if (cfg.isHybrid) {
+        EXERCISES.forEach((isoEx, idx) => {
+          exerciseIds.push(isoEx.id);
+          const dynEx = DYNAMIC_EXERCISES[idx];
+          if (dynEx) {
+            exerciseIds.push(dynEx.id);
+            repsMap[dynEx.id] = dynEx.baseReps + cfg.repLevel * dynEx.repStep;
+          }
+        });
+      } else {
+        EXERCISES.forEach((isoEx) => exerciseIds.push(isoEx.id));
+      }
 
-          sessions.push({
-            id: sessionNumber,
-            week: cfg.week,
-            date: dateISO,
-            holdSec: cfg.holdSec,
-            sets: cfg.sets,
-            restSec: cfg.restSec,
-            progress: progressMap
-          });
-          sessionNumber++;
+      dayOffsets.forEach((offset) => {
+        const dateISO = addDaysISO(weekStartDateISO, offset);
+        const progressMap = {};
+        exerciseIds.forEach((exId) => {
+          progressMap[exId] = Array(cfg.sets).fill(false);
+        });
+
+        sessions.push({
+          id: sid++,
+          week: cfg.week,
+          month: Math.ceil(cfg.week / 4),
+          date: dateISO,
+          holdSec: cfg.holdSec,
+          sets: cfg.sets,
+          restSec: cfg.restSec,
+          isHybrid: cfg.isHybrid,
+          exerciseIds,
+          repsMap,
+          progress: progressMap
         });
       });
 
       return sessions;
+    }
+
+    function generatePlanSessions(startDateISO, monthsCount = 1, extMode = "hybrid") {
+      const totalWeeks = Math.max(1, monthsCount) * 4;
+      let allSessions = [];
+      let nextSessionId = 1;
+
+      for (let w = 1; w <= totalWeeks; w++) {
+        const weekStartISO = addDaysISO(startDateISO, (w - 1) * 7);
+        const weekSessions = buildWeekSessions(weekStartISO, w, nextSessionId, extMode);
+        allSessions = allSessions.concat(weekSessions);
+        nextSessionId += weekSessions.length;
+      }
+      return allSessions;
+    }
+
+    // Keep alias for any legacy callers
+    function generateTwelveSessions(startDateISO) {
+      return generatePlanSessions(startDateISO, 1, "hybrid");
     }
 
     function isExerciseCompleted(session, exId) {
@@ -2321,20 +3184,246 @@
     }
 
     function isSessionCompleted(session) {
-      return EXERCISES.every((ex) => isExerciseCompleted(session, ex.id));
+      const exList = getSessionExercises(session);
+      return exList.every((ex) => isExerciseCompleted(session, ex.id));
     }
 
     function getTotalHoldSecondsCompleted() {
       if (!currentUserData) return 0;
       let totalSec = 0;
       currentUserData.sessions.forEach((s) => {
-        EXERCISES.forEach((ex) => {
+        getSessionExercises(s).forEach((ex) => {
+          if (ex.mode === "reps") return;
           const arr = s.progress[ex.id] || [];
           const doneSets = arr.filter(Boolean).length;
           totalSec += doneSets * s.holdSec;
         });
       });
       return totalSec;
+    }
+
+    function getTotalRepsCompleted() {
+      if (!currentUserData) return 0;
+      let totalReps = 0;
+      currentUserData.sessions.forEach((s) => {
+        getSessionExercises(s).forEach((ex) => {
+          if (ex.mode !== "reps") return;
+          const arr = s.progress[ex.id] || [];
+          const doneSets = arr.filter(Boolean).length;
+          const targetReps = (s.repsMap && s.repsMap[ex.id]) || ex.baseReps || 8;
+          totalReps += doneSets * targetReps;
+        });
+      });
+      return totalReps;
+    }
+
+    /* ==================== PLAN DURATION & EXTENSION CONTROLS ==================== */
+    function formatMonthsSummary(months) {
+      const total = months * 12;
+      return months === 1 ? `شهر واحد (${total} جلسة)` : `${months} شهور (${total} جلسة)`;
+    }
+
+    function syncPlanConfigUI() {
+      // selectedPlanMonths & selectedExtMode represent the configuration for a NEW system
+      document.querySelectorAll("#plan-months-selector .month-pill-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-months")) === selectedPlanMonths);
+      });
+
+      const newBadge = document.getElementById("new-plan-selected-badge");
+      if (newBadge) {
+        newBadge.textContent = formatMonthsSummary(selectedPlanMonths);
+      }
+
+      const extWrapper = document.getElementById("ext-mode-wrapper");
+      if (extWrapper) {
+        extWrapper.style.display = selectedPlanMonths > 1 ? "block" : "none";
+      }
+      const extSelect = document.getElementById("select-ext-mode");
+      if (extSelect) {
+        extSelect.value = selectedExtMode;
+      }
+
+      const hasActiveCycle = Boolean(currentUserData && currentUserData.scheduleChosen);
+      const extendBox = document.getElementById("active-cycle-extend-box");
+      const startNewBtnWrap = document.getElementById("start-new-system-btn-wrap");
+      const newBoxTitle = document.getElementById("new-plan-box-title");
+      const newBoxHint = document.getElementById("new-plan-box-hint");
+
+      if (extendBox) {
+        extendBox.style.display = hasActiveCycle ? "flex" : "none";
+      }
+      if (startNewBtnWrap) {
+        startNewBtnWrap.style.display = hasActiveCycle ? "block" : "none";
+      }
+      if (newBoxTitle && newBoxHint) {
+        if (hasActiveCycle) {
+          newBoxTitle.textContent = "🆕 اختيار نظام جديد وتحديد عدد الأشهر:";
+          newBoxHint.textContent = "إذا أردت بدء دورة جديدة كلياً بمدة مختلفة دون تمديد الدورة الحالية";
+        } else {
+          newBoxTitle.textContent = "🗓️ إعداد نظامك التدريبي وتحديد عدد الأشهر:";
+          newBoxHint.textContent = "اختر عدد الأشهر والمنهج المناسب، ثم اضغط (ابدأ من اليوم) بالأسفل";
+        }
+      }
+
+      if (hasActiveCycle) {
+        const totalSessions = currentUserData.sessions.length;
+        const activeMonths = Math.max(1, Math.round(totalSessions / 12));
+        const completedCount = currentUserData.sessions.filter(isSessionCompleted).length;
+        const activeBadge = document.getElementById("active-cycle-badge");
+        const activeInfo = document.getElementById("active-cycle-info");
+        if (activeBadge) {
+          activeBadge.textContent = formatMonthsSummary(activeMonths);
+        }
+        if (activeInfo) {
+          activeInfo.textContent = `المنجز: ${completedCount} من ${totalSessions} جلسة • أضف شهراً جديداً (+12 جلسة) مع حفظ تقدمك`;
+        }
+      }
+    }
+
+    function selectPlanMonthsOption(months) {
+      selectedPlanMonths = months;
+      // If user hasn't started a schedule yet, preview the selected duration immediately
+      if (currentUserData && !currentUserData.scheduleChosen) {
+        currentUserData.planMonths = months;
+        currentUserData.extMode = selectedExtMode;
+        currentUserData.sessions = generatePlanSessions(currentUserData.startDate || getTodayISO(), months, selectedExtMode);
+        saveCurrentUser();
+        renderHomePage();
+        return;
+      }
+      // If user already has an active cycle, DO NOT touch or reset it yet — just update the New System selector UI
+      syncPlanConfigUI();
+    }
+
+    function handleExtModeChange(mode) {
+      selectedExtMode = mode;
+      if (currentUserData && !currentUserData.scheduleChosen) {
+        currentUserData.extMode = mode;
+        currentUserData.sessions = generatePlanSessions(currentUserData.startDate || getTodayISO(), selectedPlanMonths, mode);
+        saveCurrentUser();
+        renderHomePage();
+        return;
+      }
+      syncPlanConfigUI();
+    }
+
+    function startNewConfiguredPlan() {
+      if (!currentUserData) return;
+      const todayISO = getTodayISO();
+      const monthLabel = formatMonthsSummary(selectedPlanMonths);
+      const modeLabel = selectedPlanMonths > 1
+        ? (selectedExtMode === "hybrid" ? "بالمنهج الهجين العلمي" : "بمنهج الثبات الأيزومتري فقط")
+        : "بالتدرج الأيزومتري الأصلي (15ث←60ث)";
+
+      askConfirm(
+        `هل تريد إلغاء الدورة الحالية وبدء نظام جديد مدته ${monthLabel} (${modeLabel}) بدءاً من اليوم؟`,
+        () => {
+          applyPlanStartDate(todayISO);
+        }
+      );
+    }
+
+    function appendOneMonthToCurrentPlan(extMode = "hybrid", notify = true) {
+      if (!currentUserData) return;
+      if (!currentUserData.scheduleChosen) {
+        currentUserData.startDate = getTodayISO();
+        currentUserData.scheduleChosen = true;
+        currentUserData.planMonths = 2;
+        currentUserData.extMode = extMode;
+        currentUserData.sessions = generatePlanSessions(currentUserData.startDate, 2, extMode);
+        if (notify) {
+          saveCurrentUser();
+          renderHomePage();
+          showToast("✅ تم تفعيل خطة شهرين (24 جلسة) بدءاً من اليوم!");
+        }
+        return;
+      }
+
+      const lastSession = currentUserData.sessions[currentUserData.sessions.length - 1];
+      // Each week starts at offset 0 and ends at offset 4, so next week starts 3 days after lastSession.date
+      const nextWeekStartISO = addDaysISO(lastSession.date, 3);
+      const nextStartWeek = lastSession.week + 1;
+      let nextSessionId = lastSession.id + 1;
+
+      let addedSessions = [];
+      for (let i = 0; i < 4; i++) {
+        const wNum = nextStartWeek + i;
+        const wStart = addDaysISO(nextWeekStartISO, i * 7);
+        const wSessions = buildWeekSessions(wStart, wNum, nextSessionId, extMode);
+        addedSessions = addedSessions.concat(wSessions);
+        nextSessionId += wSessions.length;
+      }
+
+      currentUserData.sessions = currentUserData.sessions.concat(addedSessions);
+      currentUserData.planMonths = Math.round(currentUserData.sessions.length / 12);
+      currentUserData.extMode = extMode;
+
+      if (notify) {
+        saveCurrentUser();
+        const curPage = navHistory[navHistory.length - 1];
+        if (curPage === "page-home") renderHomePage();
+        if (curPage === "page-all-sessions") renderAllSessionsPage();
+        if (curPage === "page-day-details") renderDayDetailsPage();
+        showToast(`🎉 تم تمديد الدورة الحالية بإضافة الشهر ${currentUserData.planMonths} (+12 جلسة) مع حفظ تقدمك!`);
+      }
+    }
+
+    function openExtendPlanModal() {
+      if (!currentUserData) return;
+      if (!currentUserData.scheduleChosen) {
+        showToast("اختر بداية نظامك التدريبي أولاً لتتمكن من تمديده لاحقاً");
+        return;
+      }
+      const currentMonths = Math.max(1, Math.round(currentUserData.sessions.length / 12));
+      const nextMonthNum = currentMonths + 1;
+      const startW = currentMonths * 4 + 1;
+      const endW = nextMonthNum * 4;
+
+      document.getElementById("extend-next-month-badge").textContent = `الشهر ${nextMonthNum} (الأسابيع ${startW}–${endW})`;
+      document.getElementById("extend-mode-select").value = currentUserData.extMode || "hybrid";
+      updateExtendModalPreview();
+      document.getElementById("extend-modal").classList.add("show");
+    }
+
+    function closeExtendPlanModal() {
+      document.getElementById("extend-modal").classList.remove("show");
+    }
+
+    function updateExtendModalPreview() {
+      const mode = document.getElementById("extend-mode-select").value;
+      const currentMonths = currentUserData && currentUserData.scheduleChosen
+        ? Math.max(1, Math.round(currentUserData.sessions.length / 12))
+        : 1;
+      const startW = currentMonths * 4 + 1;
+      const c1 = getWeekConfig(startW, mode);
+      const c2 = getWeekConfig(startW + 1, mode);
+      const c3 = getWeekConfig(startW + 2, mode);
+      const c4 = getWeekConfig(startW + 3, mode);
+
+      const previewEl = document.getElementById("extend-preview-box");
+      if (mode === "hybrid") {
+        previewEl.innerHTML = `
+          <strong>⚡ تفاصيل التدرج العلمي للشهر القادم (12 جلسة):</strong><br>
+          • <strong>الأسبوع ${startW}:</strong> ثبات <strong>${c1.holdSec}ث</strong> + ضغط (${8 + c1.repLevel * 2} عدّات)، عقلة (${5 + c1.repLevel} عدّات)، سكوات (${10 + c1.repLevel * 2} عدّات)...<br>
+          • <strong>الأسبوع ${startW + 1}:</strong> ثبات <strong>${c2.holdSec}ث</strong> + زيادة العدّات تدريجياً<br>
+          • <strong>الأسبوع ${startW + 2}:</strong> ثبات <strong>${c3.holdSec}ث</strong> + زيادة العدّات تدريجياً<br>
+          • <strong>الأسبوع ${startW + 3}:</strong> ثبات <strong>${c4.holdSec}ث</strong> + ذروة العدّات (${c4.sets} مجموعات)
+        `;
+      } else {
+        previewEl.innerHTML = `
+          <strong>⏱️ تفاصيل تمديد وقت الثبات الأيزومتري فقط (12 جلسة):</strong><br>
+          • <strong>الأسبوع ${startW}:</strong> ثبات <strong>${c1.holdSec} ثانية</strong> × ${c1.sets} مجموعات<br>
+          • <strong>الأسبوع ${startW + 1}:</strong> ثبات <strong>${c2.holdSec} ثانية</strong> × ${c2.sets} مجموعات<br>
+          • <strong>الأسبوع ${startW + 2}:</strong> ثبات <strong>${c3.holdSec} ثانية</strong> × ${c3.sets} مجموعات<br>
+          • <strong>الأسبوع ${startW + 3}:</strong> ثبات <strong>${c4.holdSec} ثانية</strong> × ${c4.sets} مجموعات
+        `;
+      }
+    }
+
+    function confirmExtendPlan() {
+      const mode = document.getElementById("extend-mode-select").value;
+      closeExtendPlanModal();
+      appendOneMonthToCurrentPlan(mode, true);
     }
 
     /* ==================== NAVIGATION & BOTTOM BAR HIGHLIGHT ==================== */
@@ -2468,7 +3557,9 @@
           passHash: await hashPass(pass),
           startDate: today,
           scheduleChosen: false,
-          sessions: generateTwelveSessions(today),
+          planMonths: 1,
+          extMode: "hybrid",
+          sessions: generatePlanSessions(today, 1, "hybrid"),
           vitals: [],
           dailyCheckins: [],
           profile: { heightCm: "", targetWeight: "" },
@@ -2476,7 +3567,7 @@
         };
         saveUsersDB(db);
         setLoggedInUser(email);
-        showToast("أهلاً بك! اختر بداية جدولك من التقويم أو اضغط (ابدأ من اليوم)");
+        showToast("أهلاً بك! اختر مدة خطتك ثم اضغط (ابدأ من اليوم)");
       } else {
         const u = db[email];
         const h = await hashPass(pass);
@@ -2507,7 +3598,9 @@
           passHash: await hashPass("1234"),
           startDate: today,
           scheduleChosen: false,
-          sessions: generateTwelveSessions(today),
+          planMonths: 1,
+          extMode: "hybrid",
+          sessions: generatePlanSessions(today, 1, "hybrid"),
           vitals: [],
           dailyCheckins: [],
           profile: { heightCm: "", targetWeight: "" },
@@ -2523,6 +3616,8 @@
       const db = getUsersDB();
       currentUserEmail = email;
       currentUserData = ensureUserSchema(db[email]);
+      selectedPlanMonths = currentUserData.planMonths || 1;
+      selectedExtMode = currentUserData.extMode || "hybrid";
       saveUsersDB(db);
 
       try {
@@ -2576,9 +3671,13 @@
     }
 
     function applyPlanStartDate(newStartISO) {
+      const months = selectedPlanMonths || currentUserData.planMonths || 1;
+      const extMode = selectedExtMode || currentUserData.extMode || "hybrid";
       currentUserData.startDate = newStartISO;
       currentUserData.scheduleChosen = true;
-      currentUserData.sessions = generateTwelveSessions(newStartISO);
+      currentUserData.planMonths = months;
+      currentUserData.extMode = extMode;
+      currentUserData.sessions = generatePlanSessions(newStartISO, months, extMode);
       saveCurrentUser();
 
       const parts = newStartISO.split("-").map(Number);
@@ -2590,7 +3689,8 @@
       } else if (navHistory[navHistory.length - 1] === "page-day-details") {
         renderDayDetailsPage();
       }
-      showToast(`✅ تم تفعيل جدولك الرياضي بدءاً من ${formatArabicDate(newStartISO)}`);
+      const monthLabel = months === 1 ? "شهر واحد (12 جلسة)" : `${months} شهور (${months * 12} جلسة)`;
+      showToast(`✅ تم تفعيل خطة ${monthLabel} بدءاً من ${formatArabicDate(newStartISO)}`);
     }
 
     function handleStartTodayWorkout() {
@@ -2624,21 +3724,50 @@
     function renderHomePage() {
       if (!currentUserData) return;
       document.getElementById("user-greeting").textContent = `أهلاً، ${currentUserData.name}`;
+      syncPlanConfigUI();
 
       const totalSessions = currentUserData.sessions.length;
+      const planMonths = Math.max(1, Math.round(totalSessions / 12));
       const completedCount = currentUserData.sessions.filter(isSessionCompleted).length;
       const pct = currentUserData.scheduleChosen ? Math.round((completedCount / totalSessions) * 100) : 0;
+
+      document.getElementById("plan-duration-badge").textContent =
+        planMonths === 1 ? `شهر واحد (${totalSessions} جلسة)` : `${planMonths} شهور (${totalSessions} جلسة)`;
+      document.getElementById("home-all-sessions-title").textContent =
+        `📋 استعراض جميع الجلسات (${totalSessions} جلسة)`;
+      document.getElementById("home-all-sessions-sub").textContent =
+        planMonths === 1
+          ? "عرض الأسابيع الأربعة بالتفصيل والتنقل بين الجلسات"
+          : `عرض خطة الـ ${planMonths} شهور (${planMonths * 4} أسبوعاً) بالتفصيل`;
 
       if (currentUserData.scheduleChosen) {
         document.getElementById("progress-subtitle").textContent =
           `${completedCount} من ${totalSessions} جلسة مكتملة • البداية: ${formatArabicDate(currentUserData.startDate)}`;
       } else {
         document.getElementById("progress-subtitle").textContent =
-          "لم يتم تحديد جدول رياضي بعد — اضغط (ابدأ من اليوم) أو اختر يوماً من التقويم";
+          "لم يتم تحديد جدول رياضي بعد — اختر مدة الخطة ثم اضغط (ابدأ من اليوم)";
       }
 
       document.getElementById("progress-percent").textContent = `${pct}%`;
       document.getElementById("progress-bar").style.width = `${pct}%`;
+
+      // Show prompt banner to extend plan when Month 1 (12 sessions) or all current sessions are completed
+      const extBanner = document.getElementById("month-complete-extend-banner");
+      if (currentUserData.scheduleChosen && completedCount >= 12 && completedCount === totalSessions) {
+        extBanner.style.display = "flex";
+        extBanner.className = "extend-banner";
+        extBanner.innerHTML = `
+          <div>
+            <strong style="font-size:0.92rem; color:var(--green);">🎉 أتممت ${planMonths === 1 ? "الشهر الأول" : `الشهر ${planMonths}`} بنجاح!</strong>
+            <div class="muted" style="font-size:0.78rem;">هل ترغب في تمديد الخطة بإضافة الشهر ${planMonths + 1} (ثبات متدرج + ضغط وعقلة بالعدّات)؟</div>
+          </div>
+          <button type="button" class="btn btn-accent" style="padding:8px 14px; font-size:0.82rem;" onclick="openExtendPlanModal()">
+            ➕ تمديد للشهر ${planMonths + 1}
+          </button>
+        `;
+      } else {
+        extBanner.style.display = "none";
+      }
 
       const ctaBtn = document.getElementById("btn-start-today-workout");
       const ctaHint = document.getElementById("cta-helper-text");
@@ -2670,10 +3799,14 @@
 
         if (todaySession) {
           const done = isSessionCompleted(todaySession);
+          const sessionTypeStr = todaySession.isHybrid
+            ? `ثبات ${todaySession.holdSec}ث + تمارين ديناميكية بالعدّات × ${todaySession.sets} مجموعات`
+            : `ثبات ${todaySession.holdSec} ثانية × ${todaySession.sets} مجموعات`;
+
           ctaBtn.textContent = done
             ? `✅ تمرين اليوم مكتمل (الجلسة ${todaySession.id})`
             : `⚡ ابدأ تمرين اليوم — الجلسة ${todaySession.id}`;
-          ctaHint.textContent = `مقرر اليوم: ثبات ${todaySession.holdSec} ثانية × ${todaySession.sets} مجموعات`;
+          ctaHint.textContent = `مقرر اليوم: ${sessionTypeStr}`;
 
           bannerEl.className = done ? "today-banner is-done" : "today-banner is-workout";
           bannerEl.innerHTML = `
@@ -2682,7 +3815,7 @@
                 <span class="badge ${done ? "badge-green" : "badge-blue"}">${done ? "✅ اليوم: تمرين مكتمل" : "🔥 اليوم: يوم تمرين"}</span>
                 <span class="muted" style="font-size:0.78rem; font-weight:700;">${todayFormatted}</span>
               </div>
-              <strong style="font-size:0.94rem;">الجلسة ${todaySession.id} (الأسبوع ${todaySession.week}) • ثبات ${todaySession.holdSec}ث × ${todaySession.sets} مجموعات</strong>
+              <strong style="font-size:0.92rem;">الجلسة ${todaySession.id} (الأسبوع ${todaySession.week}) • ${sessionTypeStr}</strong>
             </div>
             <button type="button" class="btn ${done ? "btn-outline" : "btn-primary"}" style="padding:7px 12px; font-size:0.8rem;" onclick="openSession(${todaySessionIdx})">
               ${done ? "مراجعة" : "ابدأ الآن ←"}
@@ -2695,7 +3828,7 @@
           ctaBtn.textContent = "⚡ عرض أنشطة وتمرين اليوم";
           ctaHint.textContent = nextUnfinished
             ? `اليوم راحة حسب الجدول • الجلسة القادمة: الجلسة ${nextUnfinished.id} (${formatArabicDate(nextUnfinished.date)})`
-            : "🎉 أتممت جميع جلسات الخطة بنجاح!";
+            : "🎉 أتممت جميع جلسات الخطة! يمكنك تمديد الخطة لشهر إضافي بالأعلى";
 
           bannerEl.className = inPlanRange ? "today-banner is-rest" : "today-banner is-unscheduled";
           bannerEl.innerHTML = `
@@ -2707,7 +3840,7 @@
               <strong style="font-size:0.92rem;">
                 ${inPlanRange
                   ? (nextUnfinished ? `راحة عضلية اليوم • الجلسة القادمة: الجلسة ${nextUnfinished.id} (${formatArabicDate(nextUnfinished.date)})` : "أتممت جميع الجلسات بنجاح!")
-                  : "اضغط (🚀 ابدأ من اليوم) لإعادة ضبط الخطة من اليوم"}
+                  : "اضغط (➕ تمديد الخطة) لإضافة شهر جديد أو (🚀 ابدأ من اليوم) لإعادة الضبط"}
               </strong>
             </div>
             <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.8rem;" onclick="openDayDetails('${todayISO}')">التفاصيل ←</button>
@@ -2808,13 +3941,17 @@
 
       if (sessionIdx !== -1) {
         const s = currentUserData.sessions[sessionIdx];
+        const sExercises = getSessionExercises(s);
         const done = isSessionCompleted(s);
         if (done) heroCard.classList.add("completed");
 
-        headingEl.textContent = `الجلسة التدريبية ${s.id} (الأسبوع ${s.week})`;
+        const monthNum = s.month || Math.ceil(s.week / 4);
+        headingEl.textContent = `الجلسة التدريبية ${s.id} (الأسبوع ${s.week} • الشهر ${monthNum})`;
         statusBadge.className = done ? "badge badge-green" : "badge badge-blue";
-        statusBadge.textContent = done ? "مكتملة بالكامل ✓" : "يوم تمرين مجدول";
-        descEl.textContent = `مدة الثبات: ${s.holdSec} ثانية لكل تمرين • ${s.sets} مجموعات • راحة ${s.restSec} ثانية بين المجموعات.`;
+        statusBadge.textContent = done ? "مكتملة بالكامل ✓" : (s.isHybrid ? "جلسة هجينة (ثبات + عدّات)" : "يوم تمرين مجدول");
+        descEl.textContent = s.isHybrid
+          ? `ثبات أيزومتري ${s.holdSec} ثانية + تمارين ديناميكية بعدد العدّات • ${s.sets} مجموعات • راحة ${s.restSec} ثانية.`
+          : `مدة الثبات: ${s.holdSec} ثانية لكل تمرين • ${s.sets} مجموعات • راحة ${s.restSec} ثانية بين المجموعات.`;
 
         html += `
           <div class="card">
@@ -2826,16 +3963,19 @@
             <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 10px;">التمارين المقررة في هذا اليوم:</h3>
         `;
 
-        EXERCISES.forEach((ex, exIdx) => {
+        sExercises.forEach((ex, exIdx) => {
           const exDone = isExerciseCompleted(s, ex.id);
-          const doneCount = s.progress[ex.id].filter(Boolean).length;
+          const doneCount = (s.progress[ex.id] || []).filter(Boolean).length;
+          const targetDesc = ex.mode === "reps"
+            ? `${(s.repsMap && s.repsMap[ex.id]) || ex.baseReps} عدّات لكل مجموعة`
+            : `ثبات ${s.holdSec} ثانية لكل مجموعة`;
           html += `
             <div class="session-row ${exDone ? "done" : ""}" onclick="activeSessionIdx=${sessionIdx}; openExercise(${exIdx});">
               <div>
-                <strong style="font-size: 0.92rem;">${exDone ? "✓ " : ""}${ex.name}</strong>
-                <div class="muted" style="font-size: 0.78rem;">المجموعات المنجزة: ${doneCount} / ${s.sets}</div>
+                <strong style="font-size: 0.9rem;">${exDone ? "✓ " : ""}${ex.name}</strong>
+                <div class="muted" style="font-size: 0.78rem;">${targetDesc} • المنجز: ${doneCount} / ${s.sets}</div>
               </div>
-              <span class="badge ${exDone ? "badge-green" : "badge-blue"}">ابدأ ←</span>
+              <span class="badge ${exDone ? "badge-green" : (ex.mode === "reps" ? "badge-indigo" : "badge-blue")}">ابدأ ←</span>
             </div>
           `;
         });
@@ -2867,10 +4007,17 @@
         headingEl.textContent = currentUserData.scheduleChosen ? "يوم خارج نطاق الجدول الحالي" : "ابدأ جدولك من هذا اليوم";
         statusBadge.className = "badge badge-amber";
         statusBadge.textContent = "غير مجدول";
-        descEl.textContent = "يمكنك اعتماد هذا التاريخ ليكون اليوم الأول في خطة الـ 4 أسابيع (12 جلسة تدريبية).";
+        descEl.textContent = currentUserData.scheduleChosen
+          ? "يمكنك تمديد خطتك الحالية بإضافة شهر جديد أو اعتماد هذا التاريخ كبداية جديدة."
+          : "يمكنك اعتماد هذا التاريخ ليكون اليوم الأول في خطتك التدريبية.";
 
         html += `
-          <div class="card">
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            ${currentUserData.scheduleChosen ? `
+              <button type="button" class="btn btn-accent btn-block" onclick="openExtendPlanModal()">
+                ➕ تمديد الخطة الحالية (+ شهر إضافي / 12 جلسة)
+              </button>
+            ` : ""}
             <button type="button" class="btn btn-primary btn-block" onclick="setPlanStartDate('${iso}')">
               ✨ اعتمد ${formattedDate} كبداية الجدول الرياضي
             </button>
@@ -2918,30 +4065,61 @@
       dynContainer.innerHTML = html;
     }
 
-    /* ==================== ALL 12 SESSIONS PAGE ==================== */
+    /* ==================== ALL SESSIONS PAGE ==================== */
     function renderAllSessionsPage() {
       const container = document.getElementById("sessions-list");
+      const totalSessions = currentUserData.sessions.length;
+      const planMonths = Math.max(1, Math.round(totalSessions / 12));
+
+      document.getElementById("all-sessions-topbar-title").textContent = `جدول الـ ${totalSessions} جلسة`;
+      document.getElementById("all-sessions-heading").textContent =
+        planMonths === 1 ? "خطة الشهر الأول (4 أسابيع — 12 جلسة)" : `خطة الـ ${planMonths} شهور (${totalSessions} جلسة)`;
+      const extAllBtn = document.getElementById("btn-extend-all-sessions");
+      if (extAllBtn) {
+        extAllBtn.style.display = currentUserData.scheduleChosen ? "inline-flex" : "none";
+      }
+
       let html = "";
 
       currentUserData.sessions.forEach((s, idx) => {
+        const monthNum = s.month || Math.ceil(s.week / 4);
+        if (idx % 12 === 0) {
+          const mTitle = monthNum === 1
+            ? "الشهر 1 — التأسيس الأيزومتري الأصلي (15ث ← 60ث)"
+            : (s.isHybrid
+              ? `الشهر ${monthNum} — المنهج الهجين العلمي (ثبات + تمارين بالعدّات)`
+              : `الشهر ${monthNum} — تمديد الثبات الأيزومتري المتدرج`);
+          html += `
+            <div class="month-section-header">
+              <span>🗓️ ${mTitle}</span>
+              <span class="badge badge-blue">12 جلسة</span>
+            </div>
+          `;
+        }
+
+        const sExercises = getSessionExercises(s);
         const done = isSessionCompleted(s);
-        const completedExCount = EXERCISES.filter((ex) => isExerciseCompleted(s, ex.id)).length;
+        const completedExCount = sExercises.filter((ex) => isExerciseCompleted(s, ex.id)).length;
+        const metaStr = s.isHybrid
+          ? `ثبات ${s.holdSec}ث + تمارين بالعدّات × ${s.sets} مجموعات`
+          : `ثبات ${s.holdSec}ث × ${s.sets} مجموعات`;
 
         html += `
           <div class="session-row ${done ? "done" : ""}" onclick="openSession(${idx})">
             <div>
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <strong>الجلسة ${s.id}</strong>
                 <span class="badge ${done ? "badge-green" : "badge-blue"}">الأسبوع ${s.week}</span>
+                ${s.isHybrid ? `<span class="badge badge-indigo">هجين</span>` : ""}
                 ${done ? `<span class="badge badge-green">مكتملة ✓</span>` : ""}
               </div>
-              <div class="muted" style="font-size: 0.82rem; margin-top: 4px;">
-                📅 ${formatArabicDate(s.date)} • ثبات ${s.holdSec}ث × ${s.sets} مجموعات
+              <div class="muted" style="font-size: 0.8rem; margin-top: 4px;">
+                📅 ${formatArabicDate(s.date)} • ${metaStr}
               </div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
               <span style="font-weight:800; font-size:0.86rem; color:${done ? "var(--green)" : "var(--text-muted)"};">
-                ${completedExCount}/${EXERCISES.length}
+                ${completedExCount}/${sExercises.length}
               </span>
               ${done ? `<button type="button" class="btn btn-undo" onclick="event.stopPropagation(); undoSession(${idx})">إلغاء ↺</button>` : `<span style="color:var(--primary); font-weight:900;">←</span>`}
             </div>
@@ -2959,7 +4137,7 @@
 
     function undoSession(idx) {
       const s = currentUserData.sessions[idx];
-      EXERCISES.forEach((ex) => {
+      getSessionExercises(s).forEach((ex) => {
         s.progress[ex.id] = Array(s.sets).fill(false);
       });
       saveCurrentUser();
@@ -2972,12 +4150,17 @@
       const s = currentUserData.sessions[activeSessionIdx];
       if (!s) return;
 
+      const sExercises = getSessionExercises(s);
       const done = isSessionCompleted(s);
+      const totalWeeks = Math.max(4, currentUserData.sessions.length / 3);
+      const monthNum = s.month || Math.ceil(s.week / 4);
+
       document.getElementById("session-top-title").textContent = `الجلسة ${s.id} — الأسبوع ${s.week}`;
-      document.getElementById("session-week-badge").textContent = `الأسبوع ${s.week} من 4`;
+      document.getElementById("session-week-badge").textContent = `الشهر ${monthNum} • الأسبوع ${s.week} من ${totalWeeks}`;
       document.getElementById("session-title").textContent = `الجلسة ${s.id} (${formatArabicDate(s.date)})`;
-      document.getElementById("session-meta").textContent =
-        `مدة الثبات: ${s.holdSec} ثانية • عدد المجموعات: ${s.sets} • الراحة: ${s.restSec} ثانية`;
+      document.getElementById("session-meta").textContent = s.isHybrid
+        ? `ثبات أيزومتري: ${s.holdSec}ث + تمارين ديناميكية بالعدّات • ${s.sets} مجموعات • راحة ${s.restSec}ث`
+        : `مدة الثبات: ${s.holdSec} ثانية • عدد المجموعات: ${s.sets} • الراحة: ${s.restSec} ثانية`;
 
       const headerCard = document.getElementById("session-header-card");
       headerCard.classList.toggle("completed", done);
@@ -2990,24 +4173,32 @@
       const listEl = document.getElementById("exercises-list");
       let html = "";
 
-      EXERCISES.forEach((ex, exIdx) => {
-        const setsArr = s.progress[ex.id];
+      sExercises.forEach((ex, exIdx) => {
+        const setsArr = s.progress[ex.id] || Array(s.sets).fill(false);
         const exDone = setsArr.every(Boolean);
+        const isReps = ex.mode === "reps";
+        const targetReps = isReps ? ((s.repsMap && s.repsMap[ex.id]) || ex.baseReps || 8) : 0;
 
         let pillsHtml = "";
         setsArr.forEach((isSetDone, sIdx) => {
-          pillsHtml += `<span class="set-pill ${isSetDone ? "done" : ""}">
-            ${isSetDone ? "✓ " : ""}المجموعة ${sIdx + 1} (${s.holdSec}ث)
-          </span>`;
+          const pillLabel = isReps
+            ? `${isSetDone ? "✓ " : ""}المجموعة ${sIdx + 1} (${targetReps} عدّات)`
+            : `${isSetDone ? "✓ " : ""}المجموعة ${sIdx + 1} (${s.holdSec}ث)`;
+          pillsHtml += `<span class="set-pill ${isSetDone ? "done" : ""}">${pillLabel}</span>`;
         });
 
         html += `
           <div class="card interactive ${exDone ? "completed" : ""}" style="cursor:pointer;" onclick="openExercise(${exIdx})">
             <div class="ex-card-banner">
-              <img src="${ex.img}" alt="${ex.shortName}" loading="lazy" />
+              ${renderExerciseVisual(ex, true)}
             </div>
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <div>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                  <span class="badge ${isReps ? "badge-indigo" : "badge-blue"}">
+                    ${isReps ? `🔢 بالعدّات (${targetReps} عدّات)` : `⏱️ ثبات (${s.holdSec} ثانية)`}
+                  </span>
+                </div>
                 <h3 style="font-size:1rem; font-weight:800; color:${exDone ? "var(--green)" : "var(--text)"};">
                   ${exDone ? "✓ " : ""}${ex.name}
                 </h3>
@@ -3028,7 +4219,7 @@
 
     function undoCurrentSessionInPage() {
       const s = currentUserData.sessions[activeSessionIdx];
-      EXERCISES.forEach((ex) => {
+      getSessionExercises(s).forEach((ex) => {
         s.progress[ex.id] = Array(s.sets).fill(false);
       });
       saveCurrentUser();
@@ -3038,7 +4229,7 @@
 
     function undoExercise(exIdx) {
       const s = currentUserData.sessions[activeSessionIdx];
-      const ex = EXERCISES[exIdx];
+      const ex = getSessionExercises(s)[exIdx];
       s.progress[ex.id] = Array(s.sets).fill(false);
       saveCurrentUser();
       renderSessionPage();
@@ -3048,8 +4239,8 @@
     function openExercise(exIdx, specificSetIdx = null) {
       activeExerciseIdx = exIdx;
       const s = currentUserData.sessions[activeSessionIdx];
-      const ex = EXERCISES[exIdx];
-      const setsArr = s.progress[ex.id];
+      const ex = getSessionExercises(s)[exIdx];
+      const setsArr = s.progress[ex.id] || Array(s.sets).fill(false);
 
       if (specificSetIdx !== null) {
         activeSetIdx = specificSetIdx;
@@ -3061,7 +4252,7 @@
       navigateTo("page-exercise", true);
     }
 
-    /* ==================== EXERCISE & CIRCULAR TIMER ==================== */
+    /* ==================== EXERCISE: CIRCULAR TIMER OR REP COUNTER ==================== */
     function setRingProgress(circleId, remaining, total) {
       const circle = document.getElementById(circleId);
       if (!circle) return;
@@ -3072,24 +4263,93 @@
 
     function renderExercisePage() {
       const s = currentUserData.sessions[activeSessionIdx];
-      const ex = EXERCISES[activeExerciseIdx];
-      const isSetDone = s.progress[ex.id][activeSetIdx];
+      const sExercises = getSessionExercises(s);
+      const ex = sExercises[activeExerciseIdx];
+      const isSetDone = (s.progress[ex.id] || [])[activeSetIdx];
+      const isReps = ex.mode === "reps";
 
-      document.getElementById("ex-top-title").textContent = `الجلسة ${s.id} • تمرين ${activeExerciseIdx + 1}/${EXERCISES.length}`;
+      document.getElementById("ex-top-title").textContent = `الجلسة ${s.id} • تمرين ${activeExerciseIdx + 1}/${sExercises.length}`;
       document.getElementById("ex-title").textContent = ex.name;
       document.getElementById("ex-muscles").textContent = `العضلات: ${ex.muscles}`;
       document.getElementById("ex-set-badge").textContent = `المجموعة ${activeSetIdx + 1} من ${s.sets}`;
-      document.getElementById("ex-set-badge").className = isSetDone ? "badge badge-green" : "badge badge-blue";
+      document.getElementById("ex-set-badge").className = isSetDone ? "badge badge-green" : (isReps ? "badge badge-indigo" : "badge badge-blue");
 
       document.getElementById("ex-main-card").classList.toggle("completed", isSetDone);
-      document.getElementById("ex-svg-container").innerHTML = `<img class="pose-img" src="${ex.img}" alt="${ex.shortName}" />`;
+      document.getElementById("ex-svg-container").innerHTML = renderExerciseVisual(ex, false);
       document.getElementById("ex-pose-caption").textContent = ex.caption;
       document.getElementById("ex-instructions").textContent = ex.instructions;
       document.getElementById("ex-beginner").textContent = ex.beginner;
 
       document.getElementById("btn-undo-current-set").style.display = isSetDone ? "inline-flex" : "none";
 
-      resetExerciseTimer();
+      const timedWrap = document.getElementById("timed-controls-wrap");
+      const repsWrap = document.getElementById("reps-controls-wrap");
+      const manualCompleteBtn = document.getElementById("btn-complete-set-manual");
+      const safetyStrip = document.getElementById("ex-safety-strip");
+
+      if (isReps) {
+        stopAllTimers();
+        const targetReps = (s.repsMap && s.repsMap[ex.id]) || ex.baseReps || 8;
+        currentRepCount = isSetDone ? targetReps : 0;
+
+        timedWrap.style.display = "none";
+        repsWrap.style.display = "flex";
+        manualCompleteBtn.textContent = `✓ أتممت الـ ${targetReps} عدّات بالكامل`;
+
+        safetyStrip.innerHTML = `
+          <div class="safety-item">⬇️ نزول بطيء (2ث)<br><span class="muted" style="font-size:0.68rem;">تحكم كامل</span></div>
+          <div class="safety-item">⬆️ صعود قوي (1ث)<br><span class="muted" style="font-size:0.68rem;">مدى حركي كامل</span></div>
+          <div class="safety-item">🔢 عدّات لا وقت<br><span class="muted" style="font-size:0.68rem;">ركّز على الجودة</span></div>
+        `;
+        updateRepCounterUI(targetReps);
+      } else {
+        timedWrap.style.display = "flex";
+        repsWrap.style.display = "none";
+        manualCompleteBtn.textContent = "✓ إنهاء هذه المجموعة يدوياً";
+
+        safetyStrip.innerHTML = `
+          <div class="safety-item">🌬️ استمر في الزفير<br><span class="muted" style="font-size:0.68rem;">لا تكتم نفسك</span></div>
+          <div class="safety-item">⚡ جهد 5–6 / 10<br><span class="muted" style="font-size:0.68rem;">مجهود متوسط</span></div>
+          <div class="safety-item">🛑 ألم المفصل<br><span class="muted" style="font-size:0.68rem;">توقف فوراً</span></div>
+        `;
+        resetExerciseTimer();
+      }
+    }
+
+    function updateRepCounterUI(targetReps) {
+      const panel = document.getElementById("timer-panel");
+      panel.className = "timer-panel reps-mode";
+      document.getElementById("timer-phase-label").textContent = `🔢 الهدف المطلوب: ${targetReps} عدّات (بدون مؤقت زمني)`;
+      document.getElementById("timer-digits").textContent = `${currentRepCount} / ${targetReps}`;
+      document.getElementById("timer-ring-sub").textContent = "عدّة منجزة";
+      document.getElementById("timer-sub-hint").textContent = "اضغط (+1 عدّة) مع كل تكرار أو اضغط (أتممت العدّات بالكامل) عند الانتهاء";
+      setRingProgress("ex-ring-circle", currentRepCount, targetReps);
+    }
+
+    function adjustRepCount(delta) {
+      const s = currentUserData.sessions[activeSessionIdx];
+      const ex = getSessionExercises(s)[activeExerciseIdx];
+      const targetReps = (s.repsMap && s.repsMap[ex.id]) || ex.baseReps || 8;
+
+      currentRepCount = Math.max(0, Math.min(targetReps, currentRepCount + delta));
+      updateRepCounterUI(targetReps);
+
+      if (delta > 0) {
+        if (currentRepCount >= targetReps) {
+          playSuccessChime();
+          completeCurrentSet(true);
+        } else {
+          playBeep(640 + currentRepCount * 15, 0.09);
+        }
+      }
+    }
+
+    function resetRepCounter() {
+      const s = currentUserData.sessions[activeSessionIdx];
+      const ex = getSessionExercises(s)[activeExerciseIdx];
+      const targetReps = (s.repsMap && s.repsMap[ex.id]) || ex.baseReps || 8;
+      currentRepCount = 0;
+      updateRepCounterUI(targetReps);
     }
 
     function formatMMSS(sec) {
@@ -3195,8 +4455,11 @@
     function completeCurrentSet(autoTriggered) {
       stopAllTimers();
       const s = currentUserData.sessions[activeSessionIdx];
-      const ex = EXERCISES[activeExerciseIdx];
+      const ex = getSessionExercises(s)[activeExerciseIdx];
 
+      if (!Array.isArray(s.progress[ex.id])) {
+        s.progress[ex.id] = Array(s.sets).fill(false);
+      }
       s.progress[ex.id][activeSetIdx] = true;
       lastCompletedInfo = {
         sessionIdx: activeSessionIdx,
@@ -3218,7 +4481,7 @@
 
     function undoCurrentSet() {
       const s = currentUserData.sessions[activeSessionIdx];
-      const ex = EXERCISES[activeExerciseIdx];
+      const ex = getSessionExercises(s)[activeExerciseIdx];
       s.progress[ex.id][activeSetIdx] = false;
       saveCurrentUser();
       renderExercisePage();
@@ -3228,8 +4491,9 @@
     /* ==================== REST PAGE ==================== */
     function getNextStepTarget() {
       const s = currentUserData.sessions[activeSessionIdx];
-      const ex = EXERCISES[activeExerciseIdx];
-      const setsArr = s.progress[ex.id];
+      const sExercises = getSessionExercises(s);
+      const ex = sExercises[activeExerciseIdx];
+      const setsArr = s.progress[ex.id] || [];
 
       for (let i = activeSetIdx + 1; i < setsArr.length; i++) {
         if (!setsArr[i]) return { exIdx: activeExerciseIdx, setIdx: i, isNewExercise: false };
@@ -3237,13 +4501,13 @@
       const anyRemaining = setsArr.findIndex((v) => !v);
       if (anyRemaining !== -1) return { exIdx: activeExerciseIdx, setIdx: anyRemaining, isNewExercise: false };
 
-      for (let eIdx = activeExerciseIdx + 1; eIdx < EXERCISES.length; eIdx++) {
-        const nextSet = s.progress[EXERCISES[eIdx].id].findIndex((v) => !v);
+      for (let eIdx = activeExerciseIdx + 1; eIdx < sExercises.length; eIdx++) {
+        const nextSet = (s.progress[sExercises[eIdx].id] || []).findIndex((v) => !v);
         if (nextSet !== -1) return { exIdx: eIdx, setIdx: nextSet, isNewExercise: true };
       }
 
-      for (let eIdx = 0; eIdx < EXERCISES.length; eIdx++) {
-        const nextSet = s.progress[EXERCISES[eIdx].id].findIndex((v) => !v);
+      for (let eIdx = 0; eIdx < sExercises.length; eIdx++) {
+        const nextSet = (s.progress[sExercises[eIdx].id] || []).findIndex((v) => !v);
         if (nextSet !== -1) return { exIdx: eIdx, setIdx: nextSet, isNewExercise: true };
       }
       return null;
@@ -3252,7 +4516,8 @@
     function renderRestPage() {
       stopAllTimers();
       const s = currentUserData.sessions[activeSessionIdx];
-      const completedEx = EXERCISES[activeExerciseIdx];
+      const sExercises = getSessionExercises(s);
+      const completedEx = sExercises[activeExerciseIdx];
 
       document.getElementById("rest-completed-msg").textContent =
         `✓ تم إكمال المجموعة ${activeSetIdx + 1} من (${completedEx.shortName}) بنجاح!`;
@@ -3263,8 +4528,11 @@
       if (!nextTarget) {
         nextInfoEl.textContent = "أنهيت جميع تمارين الجلسة!";
       } else if (nextTarget.isNewExercise) {
-        const nextExObj = EXERCISES[nextTarget.exIdx];
-        nextInfoEl.textContent = `التالي: ${nextExObj.name} (المجموعة ${nextTarget.setIdx + 1})`;
+        const nextExObj = sExercises[nextTarget.exIdx];
+        const nextTargetText = nextExObj.mode === "reps"
+          ? `${(s.repsMap && s.repsMap[nextExObj.id]) || nextExObj.baseReps} عدّات`
+          : `ثبات ${s.holdSec}ث`;
+        nextInfoEl.textContent = `التالي: ${nextExObj.name} (${nextTargetText} — المجموعة ${nextTarget.setIdx + 1})`;
       } else {
         nextInfoEl.textContent = `التالي: المجموعة ${nextTarget.setIdx + 1} من ${s.sets} لنفس التمرين (${completedEx.shortName})`;
       }
@@ -3307,7 +4575,7 @@
       if (lastCompletedInfo) {
         const { sessionIdx, exIdx, setIdx } = lastCompletedInfo;
         const s = currentUserData.sessions[sessionIdx];
-        const ex = EXERCISES[exIdx];
+        const ex = getSessionExercises(s)[exIdx];
         s.progress[ex.id][setIdx] = false;
         saveCurrentUser();
         activeSessionIdx = sessionIdx;
@@ -3846,6 +5114,8 @@
       const totalHoldSec = getTotalHoldSecondsCompleted();
       const physicalCount = (currentUserData.vitals || []).length;
       const checkinsCount = (currentUserData.dailyCheckins || []).length;
+      const isExtended = currentUserData.sessions.length > 12;
+      const completedHybridSession = currentUserData.sessions.some((s) => s.isHybrid && isSessionCompleted(s));
 
       const unlockedMap = {
         first_plan: Boolean(currentUserData.scheduleChosen),
@@ -3855,7 +5125,9 @@
         hold_500: totalHoldSec >= 500,
         first_physical: physicalCount >= 1,
         daily_diet: checkinsCount >= 1,
-        champion_12: completedSessions >= 12
+        champion_12: completedSessions >= 12,
+        extended_plan: isExtended,
+        hybrid_master: completedHybridSession
       };
 
       return ACHIEVEMENTS_DEF.map((def) => ({
@@ -3870,17 +5142,19 @@
       document.getElementById("profile-email").textContent = currentUserData.email;
       document.getElementById("profile-avatar").textContent = (currentUserData.name || "U").trim().charAt(0).toUpperCase();
 
+      const totalSessions = currentUserData.sessions.length;
+      const planMonths = Math.max(1, Math.round(totalSessions / 12));
       const completedSessions = currentUserData.sessions.filter(isSessionCompleted).length;
       const totalHoldSec = getTotalHoldSecondsCompleted();
-      const physicalCount = (currentUserData.vitals || []).length;
+      const totalReps = getTotalRepsCompleted();
       const achievements = evaluateAchievements();
       const unlockedCount = achievements.filter((a) => a.unlocked).length;
 
       document.getElementById("profile-stats-grid").innerHTML = `
         <div class="vital-kpi">
           <span class="muted" style="font-size:0.78rem;">🏋️ الجلسات المكتملة</span>
-          <div class="vital-kpi-val">${completedSessions} / 12</div>
-          <span class="muted" style="font-size:0.74rem;">خطة الـ 4 أسابيع</span>
+          <div class="vital-kpi-val">${completedSessions} / ${totalSessions}</div>
+          <span class="muted" style="font-size:0.74rem;">خطة ${planMonths === 1 ? "شهر واحد" : `${planMonths} شهور`}</span>
         </div>
         <div class="vital-kpi">
           <span class="muted" style="font-size:0.78rem;">⏱️ إجمالي الثبات</span>
@@ -3888,9 +5162,9 @@
           <span class="muted" style="font-size:0.74rem;">${(totalHoldSec / 60).toFixed(1)} دقيقة عضلية</span>
         </div>
         <div class="vital-kpi">
-          <span class="muted" style="font-size:0.78rem;">📏 القياسات البدنية</span>
-          <div class="vital-kpi-val">${physicalCount}</div>
-          <span class="muted" style="font-size:0.74rem;">قياس مسجل</span>
+          <span class="muted" style="font-size:0.78rem;">🔢 إجمالي العدّات</span>
+          <div class="vital-kpi-val">${totalReps} <small style="font-size:0.75rem;">عدّة</small></div>
+          <span class="muted" style="font-size:0.74rem;">التمارين الديناميكية المدمجة</span>
         </div>
         <div class="vital-kpi">
           <span class="muted" style="font-size:0.78rem;">🎖️ الأوسمة المفتوحة</span>
@@ -3977,7 +5251,7 @@
 
     function triggerTestNotification() {
       playSuccessChime();
-      const msg = "🔔 IsoForce: حان موعد جلستك الأيزومترية! ثبات 15–60 ثانية لبناء القوة.";
+      const msg = "🔔 IsoForce: حان موعد جلستك التدريبية! التزامك اليوم يصنع قوتك.";
       showToast(msg);
       if ("Notification" in window && Notification.permission === "granted") {
         try {
